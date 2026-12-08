@@ -94,7 +94,7 @@ export const QUESTIONS: QuizQuestion[] = [
   q('chat-late', 'chat', 'smp', 'You arrive late to meet a friend. What do you say?', 'Sorry I’m late. Thanks for waiting!', 'Why are you early?', 'Time is fake.', 'You should have come later too.'),
   q('chat-gift', 'chat', 'smp', 'A friend gives you a gift you don’t really like. What do you say?', 'Thank you, it was kind of you to think of me.', 'I would never use this.', 'Do you have the receipt?', 'My cousin has a better one.'),
   q('chat-left-out', 'chat', 'sd', 'A classmate is standing alone while others play. What do you do?', 'Ask them to join the game.', 'Walk past quickly.', 'Laugh at them.', 'Take the ball and leave.'),
-  q('chat-bags', 'chat', 'smp', 'An older neighbour is carrying heavy shopping bags. What do you say?', 'May I help you carry those?', 'Those look heavy.', 'You should have gone earlier.', 'Do you have a cat?'),
+  q('chat-bags', 'chat', 'smp', 'An older neighbour is carrying heavy shopping bags. What do you say?', 'May I help you carry those?', 'Not my problem.', 'You should have gone earlier.', 'Do you have a cat?'),
   q('chat-dont-know', 'chat', 'smp', 'The teacher asks something you don’t understand. What do you say?', 'Sorry, could you explain that once more?', 'That’s a silly question.', 'I wasn’t listening and I don’t care.', 'Can we have a snack instead?'),
 
   // Maths added in Task 6; each answer was worked out by hand and checked again.
@@ -189,7 +189,7 @@ export const QUESTIONS: QuizQuestion[] = [
   q('english-had-started', 'english', 'sma', '“By the time we arrived, the film ___.”', 'had started', 'has started', 'starts', 'was start'),
   q('english-reluctant', 'english', 'sma', 'What does “reluctant” mean?', 'Unwilling', 'Eager', 'Tired', 'Careless'),
   q('english-scarce', 'english', 'sma', 'Which word means the same as “scarce”?', 'rare', 'plentiful', 'bright', 'rough'),
-  q('english-good-at', 'english', 'sma', '“She is good ___ drawing.”', 'at', 'in', 'on', 'with'),
+  q('english-good-at', 'english', 'sma', '“She is good ___ drawing.”', 'at', 'in', 'on', 'for'),
   q('english-shrink', 'english', 'sma', 'What is the opposite of “expand”?', 'shrink', 'grow', 'stretch', 'widen'),
   q('english-written', 'english', 'sma', 'What is the past participle of “write”?', 'written', 'wrote', 'writed', 'writing'),
   q('english-simile', 'english', 'sma', 'Which of these is a simile?', 'as brave as a lion', 'Time is money', 'The wind whispered', 'I’m so hungry I could eat a horse'),
@@ -198,7 +198,7 @@ export const QUESTIONS: QuizQuestion[] = [
   // https://en.wikipedia.org/wiki/Lake_Toba
   q('indonesia-toba', 'indonesia', 'sd', 'Lake Toba, one of the largest lakes in Southeast Asia, is on which island?', 'Sumatra', 'Java', 'Bali', 'Sulawesi'),
   // https://en.wikipedia.org/wiki/Orangutan
-  q('indonesia-orangutan', 'indonesia', 'sd', 'Wild orangutans live on Sumatra and which other Indonesian island?', 'Borneo', 'Java', 'Bali', 'Lombok'),
+  q('indonesia-orangutan', 'indonesia', 'sd', 'Wild orangutans live on Sumatra and which other Indonesian island?', 'Borneo (Kalimantan)', 'Java', 'Bali', 'Lombok'),
   // https://ich.unesco.org/en/RL/indonesian-batik-00170
   q('indonesia-batik', 'indonesia', 'sd', 'How is traditional batik cloth patterned?', 'With wax and dye', 'With paint sprayed from a can', 'With a printing press', 'With glitter glue'),
   // https://ich.unesco.org/en/RL/angklung-in-indonesia-00393
@@ -209,16 +209,16 @@ export const QUESTIONS: QuizQuestion[] = [
   q('indonesia-wayang', 'indonesia', 'sd', 'Wayang kulit is a traditional show that uses?', 'Leather shadow puppets', 'Live horses', 'Fireworks', 'Paper boats'),
   // https://en.wikipedia.org/wiki/Rendang
   q('indonesia-rendang', 'indonesia', 'sd', 'The dish rendang comes originally from which region?', 'West Sumatra', 'Bali', 'Papua', 'Maluku'),
-  // https://kbbi.kemdikbud.go.id/
+  // https://kbbi.kemendikdasmen.go.id/
   q('indonesia-selamat-pagi', 'indonesia', 'sd', 'What does “Selamat pagi” mean?', 'Good morning', 'Good night', 'Goodbye', 'Thank you'),
   q('indonesia-terima-kasih', 'indonesia', 'sd', 'What does “Terima kasih” mean?', 'Thank you', 'Excuse me', 'You’re welcome', 'See you later'),
   q('indonesia-lima', 'indonesia', 'sd', 'In Bahasa Indonesia, what number is “lima”?', '5', '4', '6', '10'),
   q('indonesia-kucing', 'indonesia', 'sd', 'What animal is a “kucing”?', 'A cat', 'A dog', 'A bird', 'A fish'),
-  // https://www.bmkg.go.id/iklim/
+  // https://www.bmkg.go.id/
   q('indonesia-seasons', 'indonesia', 'sd', 'Which two seasons does most of Indonesia have?', 'Dry and rainy', 'Spring and autumn', 'Snowy and sunny', 'Windy and foggy'),
   // https://en.wikipedia.org/wiki/Sunda_Strait
   q('indonesia-sunda-strait', 'indonesia', 'smp', 'Which strait separates Java from Sumatra?', 'Sunda Strait', 'Malacca Strait', 'Lombok Strait', 'Makassar Strait'),
-  // https://en.wikipedia.org/wiki/List_of_countries_and_territories_crossed_by_the_equator
+  // https://en.wikipedia.org/wiki/Equator
   q('indonesia-equator', 'indonesia', 'smp', 'Which imaginary line crosses Indonesia, including Sumatra and Kalimantan?', 'The equator', 'The Tropic of Cancer', 'The Arctic Circle', 'The prime meridian'),
   // https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora
   q('indonesia-tambora', 'indonesia', 'smp', 'Which Indonesian volcano had the largest eruption in recorded history, in 1815?', 'Tambora', 'Merapi', 'Bromo', 'Sinabung'),
@@ -226,7 +226,7 @@ export const QUESTIONS: QuizQuestion[] = [
   q('indonesia-dutch', 'indonesia', 'smp', 'Which European country ruled most of Indonesia before 1942?', 'The Netherlands', 'Portugal', 'Spain', 'Italy'),
   // https://en.wikipedia.org/wiki/Raja_Ampat_Islands
   q('indonesia-raja-ampat', 'indonesia', 'smp', 'Raja Ampat, famous for coral reefs, is in which part of Indonesia?', 'Papua', 'Sumatra', 'Java', 'Bali'),
-  // https://kbbi.kemdikbud.go.id/
+  // https://kbbi.kemendikdasmen.go.id/
   q('indonesia-besok', 'indonesia', 'smp', 'What does “besok” mean?', 'Tomorrow', 'Yesterday', 'Today', 'Last week'),
   q('indonesia-sampai-jumpa', 'indonesia', 'smp', 'What does “Sampai jumpa” mean?', 'See you later', 'Thank you', 'Excuse me', 'Good morning'),
   // https://en.wikipedia.org/wiki/Youth_Pledge
@@ -245,12 +245,12 @@ export const QUESTIONS: QuizQuestion[] = [
   q('indonesia-srivijaya', 'indonesia', 'sma', 'The Srivijaya trading empire was centred on which island?', 'Sumatra', 'Java', 'Bali', 'Flores'),
   // https://en.wikipedia.org/wiki/Indonesia
   q('indonesia-archipelago', 'indonesia', 'sma', 'Indonesia is the world’s largest what?', 'Archipelagic country', 'Desert nation', 'Landlocked country', 'Peninsula'),
-  // https://kbbi.kemdikbud.go.id/
+  // https://kbbi.kemendikdasmen.go.id/
   q('indonesia-perpustakaan', 'indonesia', 'sma', 'Which Indonesian word means “library”?', 'perpustakaan', 'toko', 'kantin', 'lapangan'),
-  // https://kbbi.kemdikbud.go.id/entri/apotek
+  // https://kbbi.kemendikdasmen.go.id/entri/apotik
   q('indonesia-apotek', 'indonesia', 'sma', 'Which is the standard (baku) spelling according to the KBBI?', 'apotek', 'apotik', 'apotec', 'appotek'),
-  // https://kbbi.kemdikbud.go.id/entri/anak-anak
-  q('indonesia-anak-anak', 'indonesia', 'sma', 'How is the plural of “anak” (child) usually written in Indonesian?', 'anak-anak', 'anakan', 'anak anak anak', 'ber-anak'),
+  // https://ejaan.kemendikdasmen.go.id/
+  q('indonesia-anak-anak', 'indonesia', 'sma', 'How is the plural of “anak” (child) usually written in Indonesian?', 'anak-anak', 'anakan', 'anak anak', 'ber-anak'),
 
   // General knowledge added in Task 6. Each carries its source on the line above.
   // https://en.wikipedia.org/wiki/Triangle
@@ -291,7 +291,7 @@ export const QUESTIONS: QuizQuestion[] = [
   q('general-piano', 'general', 'sma', 'A standard piano has how many keys?', '88', '66', '76', '100'),
   // https://en.wikipedia.org/wiki/Gross_domestic_product
   q('general-gdp', 'general', 'sma', 'What does GDP stand for in economics?', 'Gross domestic product', 'General daily price', 'Grand domestic profit', 'Global demand percentage'),
-  // https://home.cern/science/computing/birth-web
+  // https://home.cern/science/computing/the-birth-of-the-web/
   q('general-www', 'general', 'sma', 'Who invented the World Wide Web?', 'Tim Berners-Lee', 'Bill Gates', 'Steve Jobs', 'Alan Turing'),
   // https://en.wikipedia.org/wiki/Brasília
   q('general-brasilia', 'general', 'sma', 'What is the capital of Brazil?', 'Brasília', 'Rio de Janeiro', 'São Paulo', 'Buenos Aires'),
