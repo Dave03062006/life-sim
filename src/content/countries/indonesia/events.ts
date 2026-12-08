@@ -614,6 +614,330 @@ const lifeNews: EventDef[] = [
   stageNews('senior', 'news-se-ronda', 'The neighbourhood watch', 'The young ones took over the night watch and brought you a hot cup of tea, just to chat.', { effects: { happiness: 2, reputation: 2 } }),
 ]
 
+// baby and small-child years (Plan 7 task 2): a baby is only fed, carried, cries, grabs, smiles and sleeps
+const BS: EventDef['stages'] = ['small-child']
+const earlyBaby: EventDef[] = [
+  {
+    id: 'baby-first-bubur', kind: 'choice', stages: ['baby'], weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'The first bubur',
+    text: '{mother} has cooked your first bubur and sits you in the high chair. The spoon comes closer. Half the street has come to watch.',
+    actions: [
+      act('open', 'Open wide and eat it all', 70, [
+        o('You ate the whole bowl and asked for more with a grunt. {mother} told the neighbours that evening.', { effects: { health: 2, happiness: 2 }, closeness: { mother: 4 } }),
+        o('You ate half, wore a quarter, and spat the rest.', { effects: { health: 1 }, closeness: { mother: 2 } }),
+        o('You ate one spoon and made a face that was photographed from three angles.', { effects: { happiness: -1 }, closeness: { mother: 1 } }),
+      ]),
+      act('spit', 'Blow it back out', 80, [
+        o('A perfect bubble of bubur landed on the cat. The cat left, and {mother} laughed so hard she cried.', { effects: { happiness: 3 }, closeness: { mother: 2 } }),
+        o('You spat it, {mother} wiped it, and the spoon came again.', { effects: { stress: 1 } }),
+        o('You spat it on the clean shirt {mother} was about to wear.', { effects: { stress: 2 }, closeness: { mother: -1 } }),
+      ]),
+      act('grab', 'Grab the spoon yourself', 75, [
+        o('You grabbed it with your fist and fed the table, the floor and one ear. It was a good day for independence.', { effects: { happiness: 3, smarts: 1 }, closeness: { mother: 2 } }),
+        o('You held the spoon like a drumstick and banged the tray.', { effects: { happiness: 2 } }),
+        o('The spoon flew over your shoulder and was never seen again.', { effects: { stress: 1 } }),
+      ]),
+      act('smile', 'Smile between bites', 75, [
+        o('Every spoon came with a smile, and every smile got a kiss. Dinner took an hour and nobody minded.', { effects: { happiness: 3, health: 1 }, closeness: { mother: 4 } }),
+        o('You smiled, and the bubur went straight past your mouth.', { effects: { happiness: 1 } }),
+        o('You smiled so wide the spoon missed completely.', { effects: { happiness: 1 } }),
+      ], { open: { condition: { kind: 'memory', id: 'posyandu-calm' }, note: 'Open to you: you were the calmest baby at the posyandu' } }),
+    ],
+  },
+  {
+    id: 'baby-bath', kind: 'choice', stages: ['baby'], weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'Bath time in the basin',
+    text: '{mother} fills a basin with warm water in the back room and lowers you in with a towel on her shoulder. There is a rubber duck. There is a lot of splashing.',
+    actions: [
+      act('splash', 'Splash with both fists', 80, [
+        o('You soaked {mother}, the towel and the floor. Everybody was wetter and happier for it.', { effects: { happiness: 3 }, closeness: { mother: 3 } }),
+        o('A few splashes, a few giggles, and a dry corner left on the towel.', { effects: { happiness: 2 } }),
+        o('You splashed soap into your own eye. Loud wail, quick rinse.', { effects: { stress: 2, happiness: -1 } }),
+      ]),
+      act('calm', 'Lie back and enjoy it', 70, [
+        o('You floated happily in the warm water, and fell asleep on the way to your bed.', { effects: { stress: -3, health: 1 }, closeness: { mother: 3 } }),
+        o('You enjoyed it right up to the towel.', { effects: { stress: -1 } }),
+        o('You enjoyed it until the water went cold. Then you complained loudly.', { effects: { stress: 1 } }),
+      ]),
+      act('howl', 'Howl as if it were the sea', 80, [
+        o('You howled the whole bath. By the end {mother} had sung four songs and you were calm.', { effects: { stress: -1 }, closeness: { mother: 3 } }),
+        o('You howled, you got dressed, you stopped. Mystery.', { effects: { stress: 1 } }),
+        o('You howled so long the neighbour knocked to ask if everything was fine.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
+      ]),
+    ],
+  },
+  {
+    id: 'baby-pasar-carry', kind: 'choice', stages: ['baby'], weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'Carried through the pasar',
+    text: '{mother} ties you into the gendongan on her back and walks to the pasar for the week\'s vegetables. Every stall holder wants to see you.',
+    actions: [
+      act('wave', 'Wave a fat fist at everyone', 80, [
+        o('Bu Tini the vegetable seller gave {mother} a free bunch of kangkung "for the cutie". It was a good deal.', { effects: { happiness: 3, reputation: 1 }, closeness: { mother: 3 } }),
+        o('You waved, they waved, and {mother} had a long chat she did not plan for.', { effects: { happiness: 2 } }),
+        o('You waved at a chicken in a cage. The chicken did not wave back.', { effects: { happiness: 1 } }),
+      ]),
+      act('nap', 'Sleep through the whole market', 75, [
+        o('The noise, the smells and the haggling rocked you to sleep. You woke up at home, with a wet patch of drool on {mother}\'s shirt.', { effects: { stress: -3, health: 1 }, closeness: { mother: 3 } }),
+        o('You slept until the fish stall, then woke up to its smell.', { effects: { stress: 1 } }),
+        o('You were nearly asleep when a motorbike honked. So much for that.', { effects: { stress: 2 } }),
+      ]),
+      act('grab', 'Grab a tomato from the stall', 70, [
+        o('You grabbed a tomato and held it up like a trophy. The seller refused payment and {mother} blushed.', { effects: { happiness: 3, reputation: 1 }, closeness: { mother: 2 } }),
+        o('You grabbed it, squeezed it, and {mother} bought it, sorry for the damage.', { effects: { happiness: 2 } }),
+        o('You grabbed a chilli. Tears followed, then a long rinse at the tap.', { effects: { stress: 3, health: -1 } }),
+      ]),
+    ],
+  },
+  {
+    id: 'baby-night-wake', kind: 'choice', stages: ['baby'], weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'Awake at midnight',
+    text: 'It is past midnight. You are wide awake and the fan is whirring. {mother} has already walked you round the room twice and is starting to wobble.',
+    actions: [
+      act('cry', 'Cry until someone comes', 80, [
+        o('A cuddle, a warm sip, a hum, and you were out cold before the song ended.', { effects: { stress: -2 }, closeness: { mother: 3 } }),
+        o('You cried, you were fed, and you cried again for the fun of it.', { effects: { stress: 1 }, closeness: { mother: 1 } }),
+        o('You cried until the sky went grey. {mother} looked like a ghost in the morning.', { effects: { stress: 3, happiness: -1 }, closeness: { mother: -1 } }),
+      ]),
+      act('coo', 'Coo and gurgle at the ceiling', 70, [
+        o('You cooed until {mother} was laughing quietly in the dark. You both fell asleep on the mat.', { effects: { happiness: 3, stress: -2 }, closeness: { mother: 4 } }),
+        o('You cooed for an hour, then dozed off.', { effects: { happiness: 1 } }),
+        o('You cooed louder and louder until a cousin banged on the wall.', { effects: { stress: 1 } }),
+      ]),
+      act('sleep', 'Doze off on the shoulder', 75, [
+        o('One lap round the room and you were gone. {mother} tiptoed to bed like a thief.', { effects: { stress: -3, health: 1 }, closeness: { mother: 3 } }),
+        o('You dozed off, then woke up the moment you were laid down.', { effects: { stress: 1 } }),
+        o('You dozed, woke, and the whole song started over.', { effects: { stress: 2 } }),
+      ]),
+    ],
+  },
+]
+const earlyBabyNews: EventDef[] = [
+  stageNews('baby', 'news-baby-tooth', 'The first tooth', 'A small white tooth poked through your gum. Your mother checked it with her finger and told the whole family on the phone.', { effects: { happiness: 2, health: -1 } }),
+  stageNews('baby', 'news-baby-roll', 'You rolled over', 'You rolled over on the mat and could not roll back. Everyone clapped. You complained about it for a while.', { effects: { happiness: 3, health: 1 } }),
+  stageNews('baby', 'news-baby-lullaby', 'The lullaby', 'Your grandmother hummed the same old lullaby she once hummed to your mother. You were asleep by the second line.', { effects: { stress: -3, happiness: 2 } }),
+  stageNews('baby', 'news-baby-steps', 'Three wobbly steps', 'You pulled yourself up on the sofa and let go. Three steps later you sat down hard, and the whole house cheered.', { effects: { happiness: 4, health: 1 } }),
+]
+const earlyChild: EventDef[] = [
+  {
+    id: 'sc-tk-first-day', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    when: [{ kind: 'age', min: 4 }],
+    title: 'First day at TK',
+    text: '{mother} walks you to the TK in a uniform that is a size too big. Bu Guru stands at the gate with a bell and a bright smile. The yard is full of loud children.',
+    actions: [
+      act('brave', 'Walk in and find a seat', 65, [
+        o('You walked in without looking back. {mother} stood at the gate a long time, waving at nobody.', { effects: { happiness: 3, reputation: 1 }, closeness: { mother: 3 } }),
+        o('You walked in, then looked back twice. A boy offered you a crayon.', { effects: { happiness: 2 } }),
+        o('You took three brave steps, then ran back for another hug. Bu Guru was patient.', { effects: { stress: 1 }, closeness: { mother: 2 } }),
+      ]),
+      act('cling', 'Cling to {mother}\'s leg', 80, [
+        o('You clung until Bu Guru showed you the sandbox. Then you forgot your mother existed.', { effects: { happiness: 2 }, closeness: { mother: 2 } }),
+        o('You clung, you cried, and a hand-holding teacher led you in.', { effects: { stress: 2 } }),
+        o('You clung so tightly {mother} had to sit with you for the first hour.', { effects: { stress: 2, happiness: -1 }, closeness: { mother: 1 } }),
+      ]),
+      act('sing', 'Join the morning song', 70, [
+        o('You sang a bit too loud and a bit off key. Bu Guru said you had spirit.', { effects: { happiness: 3, reputation: 1 } }),
+        o('You mouthed the words and clapped at the right moment.', { effects: { happiness: 2 } }),
+        o('You sang the wrong song with great confidence.', { effects: { happiness: 1, reputation: -1 } }),
+      ]),
+      act('calm', 'Sit calmly, as you did at the posyandu', 85, [
+        o('You sat with your hands folded. Bu Guru said she wished the whole class had your calm.', { effects: { happiness: 3, reputation: 2, stress: -2 }, closeness: { mother: 3 } }),
+        o('You sat calmly, until the first biscuit came out.', { effects: { happiness: 2 } }),
+        o('You sat calmly, right up to the first loud bang.', { effects: { stress: 1 } }),
+      ], { open: { condition: { kind: 'memory', id: 'posyandu-calm' }, note: 'Open to you: you stayed calm at the posyandu' } }),
+    ],
+  },
+  {
+    id: 'sc-first-friend', kind: 'choice', stages: BS, weight: 3, manners: BABY_MANNERS,
+    title: 'The boy with the red truck',
+    text: 'A neighbour\'s son, Dimas, sits in the lane with a red toy truck and no one to share it with. You have a plastic ball. The two of you stare at each other.',
+    actions: [
+      act('share', 'Offer him your ball', 70, [
+        o('Dimas gave you the truck for a turn. By dinner you were best friends and your mothers were sharing tea.', { effects: { happiness: 4, reputation: 1 } }),
+        o('He took the ball, rolled the truck over it, and thought it was great.', { effects: { happiness: 2 } }),
+        o('He took the ball and went home with it. Your mother knocked on his door.', { effects: { happiness: -2, stress: 1 } }),
+      ]),
+      act('sit', 'Sit next to him and say nothing', 80, [
+        o('You sat side by side in the dust for an hour. That is how friendship works at this age.', { effects: { happiness: 3, stress: -1 } }),
+        o('You sat quietly until dusk, then both ran home for the evening bath.', { effects: { happiness: 1 } }),
+        o('He turned his back and went to play with a stick.', { effects: { happiness: -1 } }),
+      ]),
+      act('snatch', 'Snatch the truck', 55, [
+        o('You grabbed it, ran in a circle, and he chased you laughing. That was a game now.', { effects: { happiness: 3 } }),
+        o('A tug of war began. Both mothers arrived at once.', { effects: { stress: 3, reputation: -1 } }),
+        o('He howled, you howled, and the truck went back to its owner with an apology.', { effects: { stress: 3, happiness: -2, reputation: -2 } }),
+      ]),
+      act('smile', 'Smile your best smile', 80, [
+        o('Dimas smiled back, and the truck and the ball changed hands without a word.', { effects: { happiness: 4, reputation: 1 } }),
+        o('He smiled, and then stared at the ball again.', { effects: { happiness: 1 } }),
+        o('He hid behind his mother\'s sarong.', { effects: { happiness: -1 } }),
+      ], { open: { condition: { kind: 'stat', key: 'looks', min: 60 }, note: 'Open to you: Looks 60+' } }),
+    ],
+  },
+  {
+    id: 'sc-lost-toy', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'The missing teddy',
+    text: 'Your teddy has gone missing. It is bedtime, you are in your pyjamas, and you refuse to sleep without it. {mother} has already looked under the bed twice.',
+    actions: [
+      act('search', 'Search the whole house yourself', 70, [
+        o('You looked inside the rice cooker, the shoe rack and the cat basket. The teddy was in the washing pile.', { effects: { happiness: 3, smarts: 1 }, closeness: { mother: 2 } }),
+        o('You found a lot of things, but not the teddy. {mother} found it in the morning.', { effects: { stress: 1 } }),
+        o('You emptied a cupboard and fell asleep in the pile.', { effects: { stress: 1 }, closeness: { mother: 1 } }),
+      ]),
+      act('wail', 'Wail until it is found', 80, [
+        o('Your wail brought a neighbour with a torch. The teddy was in the garden.', { effects: { stress: 1, happiness: 2 } }),
+        o('You wailed until {mother} found you an old sock to hold. It had to do.', { effects: { stress: 1 }, closeness: { mother: 2 } }),
+        o('You wailed for an hour and fell asleep with a wet face.', { effects: { stress: 3, happiness: -2 }, closeness: { mother: 1 } }),
+      ]),
+      act('sub', 'Accept a new bedtime friend', 75, [
+        o('{mother} gave you her old scarf. You named it Kain and slept like a log.', { effects: { stress: -2, happiness: 2 }, closeness: { mother: 3 } }),
+        o('You took the substitute, sniffed it, and agreed to a trial night.', { effects: { stress: 1 } }),
+        o('You threw it across the room, then took it back. It was too late for the teddy anyway.', { effects: { stress: 2 } }),
+      ]),
+    ],
+  },
+  {
+    id: 'sc-grandparent-visit', kind: 'choice', stages: BS, weight: 3, cast: { grandparent: 'grandparent' }, manners: BABY_MANNERS,
+    recall: { memory: 'grabbed-glasses', text: '{grandparent} still tells everyone how you grabbed their glasses at the gathering.' },
+    title: 'Staying with {grandparent}',
+    text: 'The whole weekend is at {grandparent}\'s house, with a jar of crackers on the shelf, an old fan, and a very slow clock. The glasses sit on the table.',
+    actions: [
+      act('listen', 'Sit on the lap for old stories', 75, [
+        o('{grandparent} told you three stories, two of them true. You asked for a fourth.', { effects: { happiness: 3, smarts: 1 }, closeness: { grandparent: 5 } }),
+        o('You sat on the lap, and the stories became a lullaby.', { effects: { stress: -2 }, closeness: { grandparent: 3 } }),
+        o('You squirmed through the first story and ran off for the cat.', { effects: { happiness: 1 }, closeness: { grandparent: 1 } }),
+      ]),
+      act('crackers', 'Steal crackers from the jar', 70, [
+        o('You took four and shared one. {grandparent} saw everything and "did not see" a thing.', { effects: { happiness: 3 }, closeness: { grandparent: 3 } }),
+        o('You were caught with a cracker in each fist and crumbs on your chin.', { effects: { happiness: 2 }, closeness: { grandparent: 2 } }),
+        o('The lid made a huge noise, you dropped it, and the cat took the evidence.', { effects: { stress: 1 }, closeness: { grandparent: 1 } }),
+      ]),
+      act('glasses', 'Try on the glasses again', 80, [
+        o('{grandparent} laughed out loud. "A repeat offender," they said, and put them on you.', { effects: { happiness: 4 }, closeness: { grandparent: 5 } }),
+        o('You took them, wore them upside down, and {grandparent} did not mind.', { effects: { happiness: 2 }, closeness: { grandparent: 3 } }),
+        o('You dropped them. A lens popped out. {grandparent} said "it happens".', { effects: { stress: 2 }, closeness: { grandparent: 1 } }),
+      ], { open: { condition: { kind: 'memory', id: 'grabbed-glasses' }, note: 'Open to you: you grabbed those glasses as a baby' } }),
+    ],
+  },
+  {
+    id: 'sc-market-trip', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'Holding hands at the pasar',
+    text: '{mother} takes you to the pasar on Saturday morning. The lane is crowded, the fish stall smells, and there is a man selling balloons shaped like cartoon animals.',
+    actions: [
+      act('hold', 'Hold {mother}\'s hand the whole way', 85, [
+        o('You held on tight and counted the stalls. {mother} bought you a small jajan, "for being so good".', { effects: { happiness: 3 }, closeness: { mother: 4 } }),
+        o('You held on until the balloons. Then you got a bit distracted.', { effects: { happiness: 1 }, closeness: { mother: 1 } }),
+        o('You held on so tightly her fingers went numb.', { effects: { stress: 1 }, closeness: { mother: 2 } }),
+      ]),
+      act('balloon', 'Ask for a balloon', 70, [
+        o('{mother} gave in. You were the happiest child in the market until it popped.', { effects: { happiness: 4 }, closeness: { mother: 2 } }),
+        o('You asked three times. {mother} said "next time".', { effects: { happiness: -1 } }),
+        o('You asked so loudly a stall holder gave you one just to end it.', { effects: { happiness: 3, reputation: -1 } }),
+      ]),
+      act('wander', 'Wander off towards the ducks', 45, [
+        o('You went five steps, met a duck, and {mother} found you chatting to it.', { effects: { happiness: 3, stress: 1 }, closeness: { mother: 1 } }),
+        o('You got lost for a minute. A stranger brought you back, and the stall holders applauded.', { effects: { stress: 3 }, closeness: { mother: -1 } }),
+        o('You got lost for ten minutes. {mother} found you at the sweets stall, crying.', { effects: { stress: 4, happiness: -3 }, closeness: { mother: -2 } }),
+      ]),
+    ],
+  },
+  {
+    id: 'sc-rain-puddle', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'The rainy season',
+    text: 'It has rained for three days. The lane in front of the house is one big puddle, and the neighbour\'s boys are already splashing in it. {mother} is watching you from the window.',
+    actions: [
+      act('splash', 'Run out and jump in the biggest puddle', 75, [
+        o('You jumped with both feet and soaked the neighbour\'s sandals. A warm bath and sweet tea ended the day.', { effects: { happiness: 4, health: -1 }, closeness: { mother: 1 } }),
+        o('One jump was all you got before a hand pulled you back inside.', { effects: { happiness: 2 } }),
+        o('You slipped, sat down in the mud, and cried. A warm bath fixed most of it.', { effects: { health: -2, happiness: -1 } }),
+      ]),
+      act('boat', 'Float a paper boat down the gutter', 65, [
+        o('Your boat sailed the whole length of the lane. The neighbour\'s boys cheered it to the drain.', { effects: { happiness: 3, smarts: 1, reputation: 1 } }),
+        o('It sank at the first corner. You sailed another.', { effects: { happiness: 1 } }),
+        o('It sank at once. You were too sad to make another.', { effects: { happiness: -1 } }),
+      ]),
+      act('window', 'Draw on the foggy window', 85, [
+        o('You drew a house, a sun and a very long cat. {mother} left it there for a week.', { effects: { happiness: 3, smarts: 1 }, closeness: { mother: 2 } }),
+        o('You drew a circle, and then your finger got cold.', { effects: { happiness: 1 } }),
+        o('You smeared the whole window. {mother} cleaned it with a sigh.', { effects: { stress: 1 } }),
+      ]),
+    ],
+  },
+  {
+    id: 'sc-new-sibling', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'A baby in the house',
+    text: '{mother} came back from the bidan with a small bundle. Visitors are bringing biscuits and cooing at it. Nobody has looked at you in an hour.',
+    actions: [
+      act('help', 'Offer to help hold the baby', 70, [
+        o('You held its tiny foot very carefully. {mother} said you were the best big helper, and you stood up taller.', { effects: { happiness: 4, reputation: 1 }, closeness: { mother: 4 } }),
+        o('You were allowed one finger-hold. It gripped back.', { effects: { happiness: 3 }, closeness: { mother: 3 } }),
+        o('You tried to lift it up and a cousin rescued everyone.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
+      ]),
+      act('sulk', 'Sulk under the table', 80, [
+        o('You sulked until a plate of kue was slid under the table. Then you came out.', { effects: { happiness: 1 }, closeness: { mother: 2 } }),
+        o('You sulked, {mother} found you, and the two of you cuddled in the corner.', { effects: { stress: -1 }, closeness: { mother: 3 } }),
+        o('You sulked all afternoon. The crowd left. Nobody noticed.', { effects: { happiness: -3, stress: 2 } }),
+      ]),
+      act('show', 'Show off your toys to the visitors', 80, [
+        o('The aunties clapped for every toy and gave you extra biscuits.', { effects: { happiness: 3, reputation: 1 } }),
+        o('You showed everything, then fell asleep in the pile.', { effects: { happiness: 2 } }),
+        o('You showed off so hard the baby woke up and cried.', { effects: { stress: 2 } }),
+      ]),
+    ],
+  },
+  {
+    id: 'sc-dark', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'The dark room',
+    text: 'The lights are out, the fan is turning and a shadow on the wall looks very much like a monster. Or a coat. You are pretty sure it is a monster.',
+    actions: [
+      act('call', 'Call {mother}', 85, [
+        o('{mother} came, turned on the lamp, and showed you the monster. It was a coat. You slept with the lamp on.', { effects: { stress: -3 }, closeness: { mother: 4 } }),
+        o('{mother} came, sat on the bed, and rubbed your back until you dozed off.', { effects: { stress: -2 }, closeness: { mother: 3 } }),
+        o('You called three times. By the third, {mother} was a bit short.', { effects: { stress: 1 }, closeness: { mother: -1 } }),
+      ]),
+      act('hide', 'Hide under the blanket', 75, [
+        o('Under the blanket the monster could not find you. You fell asleep hot and happy.', { effects: { stress: -1 } }),
+        o('You hid, and started to sweat. The monster won.', { effects: { stress: 2 } }),
+        o('You hid so well that {mother} spent a small scare finding you in the morning.', { effects: { stress: 2 }, closeness: { mother: -1 } }),
+      ]),
+      act('stare', 'Stare it down', 40, [
+        o('You stared at it for a long time. It did not move. You told it off and went to sleep proud.', { effects: { happiness: 3, smarts: 1, stress: -2 } }),
+        o('You stared until your eyes closed.', { effects: { stress: 1 } }),
+        o('The fan made the coat wave. You screamed.', { effects: { stress: 4, happiness: -2 } }),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 60 }, note: 'Open to you: Smarts 60+, you can tell a coat from a monster' } }),
+    ],
+  },
+  {
+    id: 'sc-vegetables', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'Eat your sayur',
+    text: 'Dinner is rice, fried tempe and a bowl of sayur bayam. {mother} says you may not leave the table until the green is gone. The green is not moving.',
+    actions: [
+      act('eat', 'Eat it with a brave face', 65, [
+        o('You ate every leaf. {mother} said you would grow strong, and you flexed in the mirror after.', { effects: { health: 2, happiness: 2 }, closeness: { mother: 3 } }),
+        o('You ate half and asked for the tempe back.', { effects: { health: 1 } }),
+        o('You ate one leaf and gagged. {mother} gave up for the night.', { effects: { stress: 1 } }),
+      ]),
+      act('hide', 'Hide the leaves under the rice', 75, [
+        o('A perfect hiding job. {mother} did not spot it until washing up, and laughed.', { effects: { happiness: 2 }, closeness: { mother: 1 } }),
+        o('You hid it, but a green leaf stuck to your cheek.', { effects: { stress: 1 } }),
+        o('The cat came for the leaves and gave you away.', { effects: { stress: 2, happiness: -1 }, closeness: { mother: -1 } }),
+      ]),
+      act('bargain', 'Bargain for a kerupuk', 70, [
+        o('Three leaves for one kerupuk. {mother} agreed, and then you wanted another deal.', { effects: { health: 1, happiness: 2 }, closeness: { mother: 2 } }),
+        o('You traded a leaf for half a kerupuk. The negotiation was fair.', { effects: { happiness: 1 } }),
+        o('You asked for a kerupuk before touching the sayur. The answer was no.', { effects: { happiness: -1 } }),
+      ]),
+    ],
+  },
+]
+const earlyChildNews: EventDef[] = [
+  stageNews('small-child', 'news-sc-drawing', 'A drawing on the fridge', 'You drew your family as five sticks and a very large sun. It went on the fridge door and stayed there for a year.', { effects: { happiness: 3, smarts: 1 } }),
+  stageNews('small-child', 'news-sc-fireflies', 'The fireflies', 'On a warm night you were taken out to the rice field. You saw hundreds of fireflies, and said nothing for a long time.', { effects: { happiness: 3, stress: -2 } }),
+  stageNews('small-child', 'news-sc-sticker', 'A sticker from Bu Guru', 'You tidied all the blocks at TK without being asked. Bu Guru gave you a gold star sticker, and you wore it home.', { effects: { happiness: 3, reputation: 1 } }),
+  stageNews('small-child', 'news-sc-fever', 'A little fever', 'A small fever kept you home for two days. Your mother took your temperature every hour and made you soft porridge.', { effects: { health: -2, happiness: -1 } }),
+  stageNews('small-child', 'news-sc-kite', 'Your first kite', 'Your uncle made you a kite from newspaper and bamboo. It flew for ten seconds, then landed on the neighbour\'s roof.', { effects: { happiness: 3 } }),
+  stageNews('small-child', 'news-sc-ice', 'Es lilin on a hot day', 'A neighbour sold es lilin from a cooler for Rp 500. You had two, and a sticky face for the rest of the afternoon.', { effects: { happiness: 3 }, money: -500 }),
+]
+
 const lifeChoices: EventDef[] = [
   {
     id: 'et-lunch-alone', kind: 'choice', stages: ['early-teen'], weight: 3,
@@ -1010,4 +1334,4 @@ const jobNews: EventDef[] = [
   workNews('news-work-praise', 'A kind word', 'A customer wrote to say you were helpful. Your boss read it out in the morning meeting.', { effects: { reputation: 3, happiness: 3 } }),
 ]
 
-export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]
+export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...earlyBaby, ...earlyBabyNews, ...earlyChild, ...earlyChildNews, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]

@@ -118,6 +118,13 @@ describe('indonesia events', () => {
       expect({ s: s.id, n: here.filter((e) => e.kind === 'choice').length >= needed }).toEqual({ s: s.id, n: true })
     }
   })
+  it('fills the baby and small-child years', () => {
+    const count = (stage: string, kind: string) => events.filter((e) => e.stages.includes(stage as never) && e.weight > 0 && e.kind === kind).length
+    expect(count('baby', 'choice')).toBeGreaterThanOrEqual(6)
+    expect(count('baby', 'news')).toBeGreaterThanOrEqual(6)
+    expect(count('small-child', 'choice')).toBeGreaterThanOrEqual(8)
+    expect(count('small-child', 'news')).toBeGreaterThanOrEqual(6)
+  })
   it('builds every choice event with 2-5 actions and three written outcomes each', () => {
     expect(choices.filter((e) => (e.actions?.length ?? 0) < 2 || (e.actions?.length ?? 0) > 5)).toEqual([])
     expect(outcomes.filter(({ o }) => o.text.length < 5)).toEqual([])
