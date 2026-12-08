@@ -61,7 +61,7 @@ const choices: EventDef[] = [
         o('The sack split on the way home, and the street sparrows had a feast.', { effects: { stress: 2, happiness: -1 }, money: -300_000 }),
       ], cash(300_000, 'saved')),
       act('garden', 'Plant more vegetables in the yard', 75, [
-        o('Spinach, chillies and long beans. The market sees you every other morning with a basket.', { effects: { health: 1, stress: -2 }, money: 40_000 }),
+        o('Spinach, chillies and long beans. The market sees you every other morning with a basket.', { effects: { health: 0, stress: -2 }, money: 40_000 }),
         o('The beans did well and the chillies did not.', { effects: { happiness: 1 } }),
         o('A goat from next door ate everything. You and the neighbour had a long talk.', { effects: { stress: 2 } }),
       ]),
@@ -89,7 +89,7 @@ const choices: EventDef[] = [
         o('The oil spat and a small person cried. A cold drink repaired everything.', { effects: { happiness: 1, stress: 2 }, closeness: { child: 1 } }),
       ]),
       act('market', 'Take them to the pasar', 70, [
-        o('You held two small hands through the crowd and bought a bag of cassava crackers for the way home. They want to go again.', { effects: { happiness: 4, health: 1 }, money: -50_000, closeness: { child: 3 } }),
+        o('You held two small hands through the crowd and bought a bag of cassava crackers for the way home. They want to go again.', { effects: { happiness: 4, health: 0 }, money: -50_000, closeness: { child: 3 } }),
         o('One child lost a sandal, one found a toy. It was a draw.', { effects: { happiness: 2 }, money: -50_000, closeness: { child: 1 } }),
         o('The crowd was loud and the heat was heavy. You came home exhausted.', { effects: { stress: 3, happiness: 1 }, money: -50_000 }),
       ], cash(50_000, 'to spare')),
@@ -162,7 +162,7 @@ const choices: EventDef[] = [
     text: 'You and {friend} used to sit at the warung every morning and argue about football. Lately, the chair has been empty.',
     actions: [
       act('walk', 'Walk over and knock on the door', 70, [
-        o('{friend} opened the door in a sarong and said "finally". The two of you argued about football for an hour.', { effects: { happiness: 5, health: 1 }, closeness: { friend: 6 } }),
+        o('{friend} opened the door in a sarong and said "finally". The two of you argued about football for an hour.', { effects: { happiness: 5, health: 0 }, closeness: { friend: 6 } }),
         o('{friend} was napping. You left a banana and a note.', { effects: { happiness: 1 }, closeness: { friend: 2 } }),
         o('The walk was longer than you remembered and {friend} was not in. You sat on a bench and watched the road.', { effects: { happiness: 1, stress: 1 } }),
       ], stat('health', 55)),
@@ -184,18 +184,18 @@ const choices: EventDef[] = [
     text: 'At the pasar, a neighbour shows off a small calendar. She marks her check-up days in red, "so I never have a good excuse." You think about the last time you went.',
     actions: [
       act('mark', 'Mark a check-up day on your own calendar', 80, [
-        o('A red circle, and a little tick when you went. The nurse said your numbers were "exactly what we like to see".', { effects: { health: 2, stress: -2 } }),
-        o('You marked it, and went a week late. It counts.', { effects: { health: 1 } }),
+        o('A red circle, and a little tick when you went. The nurse said your numbers were "exactly what we like to see".', { effects: { health: 1, stress: -2 } }),
+        o('You marked it, and went a week late. It counts.', { effects: { health: 0 } }),
         o('You put the calendar behind the fridge, where it stays.', { effects: { stress: 1 } }),
       ]),
       act('together', 'Go together with the neighbour', 70, [
-        o('You went together and complained about the queue together. The puskesmas gave you each a sticker.', { effects: { health: 2, happiness: 3 } }),
+        o('You went together and complained about the queue together. The puskesmas gave you each a sticker.', { effects: { health: 1, happiness: 3 } }),
         o('She forgot her ID card, so the two of you had a long walk home.', { effects: { happiness: 1 } }),
         o('She changed her mind, and you went alone.', { effects: { happiness: -1 } }),
       ], mem('joined-arisan', 'the arisan ladies check on each other')),
       act('book', 'Buy a small notebook for your numbers', 75, [
-        o('Blood pressure, weight, the date. The nurse flipped through it and nodded with respect.', { effects: { health: 2, smarts: 1 }, money: -15_000 }),
-        o('You wrote down a few numbers and forgot the rest.', { effects: { health: 1 }, money: -15_000 }),
+        o('Blood pressure, weight, the date. The nurse flipped through it and nodded with respect.', { effects: { health: 1, smarts: 1 }, money: -15_000 }),
+        o('You wrote down a few numbers and forgot the rest.', { effects: { health: 0 }, money: -15_000 }),
         o('The notebook disappeared into the bag of pasar vegetables.', { effects: { stress: 1 }, money: -15_000 }),
       ], cash(15_000, 'to spare')),
       act('later', 'Say you will go next month', 85, [
@@ -211,7 +211,7 @@ const choices: EventDef[] = [
     text: 'The lane is full of brooms, buckets and shovels. The ketua RT calls the neighbours to clear the drain before the rains. He looks at you and says, with great politeness, "Pak, Bu, only if you feel like it."',
     actions: [
       act('shovel', 'Take a shovel and join in', 65, [
-        o('You cleared three metres of drain and told the story of the other time it flooded. The young ones listened, mostly.', { effects: { happiness: 3, reputation: 3, health: 1 } }),
+        o('You cleared three metres of drain and told the story of the other time it flooded. The young ones listened, mostly.', { effects: { happiness: 3, reputation: 3, health: 0 } }),
         o('You worked for half an hour and were then gently pointed to a chair.', { effects: { happiness: 2, reputation: 1 } }),
         o('Your back complained loudly. You sat in the shade and supervised.', { effects: { health: -2, reputation: 1 } }),
       ], stat('health', 60)),

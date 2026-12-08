@@ -567,6 +567,9 @@ The first screen loads only its own skin's art. Mini-games and the art for other
 34a. Treated illnesses still carry their sourced treated death chance (`treated.die`) until the year ends: a cured or controlled illness is rolled at Age Up before it is removed (Ruling 7).
 35. Death check order at Age Up: Health 0, then each illness (one roll each), then old age, then accident.
 36. Onset chances are game figures, tuned within a factor of two so the median death lands in 70 to 78: high blood pressure 0.03, diabetes 0.012, heart attack 0.0045, stroke 0.0045, lung cancer 0.0012, breast cancer 0.0015, pneumonia from 65 0.03 (a year). The sourced death and recovery figures were not touched.
+37. Plan 7 content: an event cast role can set `minAge`, so a sibling or cousin must be old enough for the scene (Plan 7, Task 1).
+38. A per-stage content gate in `content.test.ts` holds the section 6 table verbatim (activities, choice events and news events per stage), counting events with weight above 0 (Plan 7, Task 7).
+39. Median-protecting trims: to keep the median death age inside 70 to 78, the free happiness on gaple, mancing and pasar malam went from +4 to +2, bicycle riding lost its Health +1, and the Health gains in senior and adult events (puskesmas visits, the drain, the shed and a few more) were cut or zeroed. Illness and old-age figures were not touched (Plan 7, Task 7).
 
 The appendicitis untreated figure (0.5) is a game estimate: no series of untreated cases exists.
 

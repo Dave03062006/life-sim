@@ -90,7 +90,6 @@ describe('indonesia content', () => {
 
 describe('indonesia events', () => {
   const events = pack.events
-  const lt = events.filter((e) => e.stages.includes('late-teen'))
   const choices = events.filter((e) => e.kind === 'choice')
   const actions = choices.flatMap((e) => (e.actions ?? []).map((a) => ({ e, a })))
   const outcomes = actions.flatMap(({ e, a }) => (['success', 'mixed', 'fail'] as const).map((t) => ({ e, a, t, o: a.outcomes[t] })))
@@ -105,39 +104,21 @@ describe('indonesia events', () => {
     ...(e.recall ? [e.recall.memory] : []),
     ...(e.actions ?? []).flatMap((a) => (a.open?.condition.kind === 'memory' ? [a.open.condition.id] : [])),
   ])
-  it('has enough late-teen events', () => {
-    expect(lt.filter((e) => e.kind === 'choice').length).toBeGreaterThanOrEqual(14)
-    expect(lt.filter((e) => e.kind === 'news').length).toBeGreaterThanOrEqual(8)
+  it('gives every event a unique id', () => {
     expect(new Set(events.map((e) => e.id)).size).toBe(events.length)
   })
-  it('gives every stage two news events, and every stage from early teen two choice events', () => {
-    for (const s of STAGES) {
+  // Spec section 6 table, verbatim.
+  const TABLE: Record<string, [number, number, number]> = {
+    baby: [8, 6, 6], 'small-child': [12, 8, 6], child: [24, 12, 8], 'early-teen': [36, 14, 8],
+    'late-teen': [48, 14, 8], 'young-adult': [48, 16, 10], adult: [44, 16, 10], senior: [30, 12, 10],
+  }
+  it('meets the spec section 6 counts of activities, choice events and news events in every stage', () => {
+    const got = STAGES.map((s) => {
       const here = events.filter((e) => e.stages.includes(s.id) && e.weight > 0)
-      expect({ s: s.id, n: here.filter((e) => e.kind === 'news').length >= 2 }).toEqual({ s: s.id, n: true })
-      const needed = s.from >= 12 ? 2 : 0
-      expect({ s: s.id, n: here.filter((e) => e.kind === 'choice').length >= needed }).toEqual({ s: s.id, n: true })
-    }
-  })
-  it('fills the baby and small-child years', () => {
-    const count = (stage: string, kind: string) => events.filter((e) => e.stages.includes(stage as never) && e.weight > 0 && e.kind === kind).length
-    expect(count('baby', 'choice')).toBeGreaterThanOrEqual(6)
-    expect(count('baby', 'news')).toBeGreaterThanOrEqual(6)
-    expect(count('small-child', 'choice')).toBeGreaterThanOrEqual(8)
-    expect(count('small-child', 'news')).toBeGreaterThanOrEqual(6)
-  })
-  it('fills the child and early-teen years', () => {
-    const count = (stage: string, kind: string) => events.filter((e) => e.stages.includes(stage as never) && e.weight > 0 && e.kind === kind).length
-    expect(count('child', 'choice')).toBeGreaterThanOrEqual(12)
-    expect(count('child', 'news')).toBeGreaterThanOrEqual(8)
-    expect(count('early-teen', 'choice')).toBeGreaterThanOrEqual(14)
-    expect(count('early-teen', 'news')).toBeGreaterThanOrEqual(8)
-  })
-  it('fills the young-adult and adult years', () => {
-    const count = (stage: string, kind: string) => events.filter((e) => e.stages.includes(stage as never) && e.weight > 0 && e.kind === kind).length
-    expect(count('young-adult', 'choice')).toBeGreaterThanOrEqual(16)
-    expect(count('young-adult', 'news')).toBeGreaterThanOrEqual(10)
-    expect(count('adult', 'choice')).toBeGreaterThanOrEqual(16)
-    expect(count('adult', 'news')).toBeGreaterThanOrEqual(10)
+      const [a, c, n] = TABLE[s.id]!
+      return { s: s.id, activities: pack.activities.filter((x) => x.stages.includes(s.id)).length >= a, choice: here.filter((e) => e.kind === 'choice').length >= c, news: here.filter((e) => e.kind === 'news').length >= n }
+    })
+    expect(got).toEqual(STAGES.map((s) => ({ s: s.id, activities: true, choice: true, news: true })))
   })
   it('opens at least one action to you in every young-adult and adult choice event', () => {
     const grown = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'young-adult' || st === 'adult'))
@@ -147,10 +128,8 @@ describe('indonesia events', () => {
     const grown = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'young-adult' || st === 'adult'))
     expect(grown.filter((e) => !(e.actions ?? []).some((a) => !a.open && !a.romance)).map((e) => e.id)).toEqual([])
   })
-  it('fills the senior years', () => {
+  it('recalls older memories in the senior years', () => {
     const here = events.filter((e) => e.stages.includes('senior') && e.weight > 0)
-    expect(here.filter((e) => e.kind === 'choice').length).toBeGreaterThanOrEqual(12)
-    expect(here.filter((e) => e.kind === 'news').length).toBeGreaterThanOrEqual(10)
     const recalled = ['first-salary', 'mudik-home', 'joined-arisan', 'hosted-arisan', 'taught-gasing', 'shed-radio', 'helped-rafi']
     const used = new Set(here.flatMap((e) => [e.recall?.memory, ...(e.when ?? []).map((c) => (c.kind === 'memory' ? c.id : undefined)), ...(e.actions ?? []).map((a) => (a.open?.condition.kind === 'memory' ? a.open.condition.id : undefined))]))
     expect(recalled.filter((m) => used.has(m)).length).toBeGreaterThanOrEqual(2)

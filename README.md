@@ -43,7 +43,7 @@ Milestone 1 is built as eight plans:
 4. A whole life: eight stages, the new-life roll, death, the life summary, past lives, export and import (done).
 5. School, work, money and family (marriage, children) (done).
 6. Health and disease (done).
-7. Content and art for every stage, including the staged 60 images.
+7. Content and art for every stage, including the staged 60 images. The content is done (Plan 7); the art is next (Plan 7b).
 8. Checks and publishing: browser checks, accessibility, a code tour, Vercel.
 
 ## Long-term goals

@@ -191,7 +191,7 @@ const young: EventDef[] = [
     text: 'The motorbike you borrowed from a cousin coughs, sputters and dies in the middle of the road. You are late, and the sun is high.',
     actions: [
       act('push', 'Push it to the nearest bengkel', 65, [
-        o('Two kilometres later, a mechanic fixed it in ten minutes and told you off for not changing the oil.', { effects: { health: 1, smarts: 1 } }),
+        o('Two kilometres later, a mechanic fixed it in ten minutes and told you off for not changing the oil.', { effects: { health: 0, smarts: 1 } }),
         o('You pushed the whole way. The bengkel was closed, and you pushed back home.', { effects: { stress: 3, health: -1 } }),
         o('You arrived, drenched in sweat, at the same moment the mechanic went to lunch.', { effects: { stress: 3 } }),
       ], stat('health', 50)),
@@ -246,7 +246,7 @@ const young: EventDef[] = [
       ]),
       act('shop', 'Walk to the warung and chip in for a canister', 75, [
         o('The warung owner knew them by name and gave you both a discount.', { effects: { happiness: 2 }, money: -25_000 }),
-        o('You carried the canister up three flights while they carried the conversation.', { effects: { stress: 1, health: 1 }, money: -25_000 }),
+        o('You carried the canister up three flights while they carried the conversation.', { effects: { stress: 1, health: 0 }, money: -25_000 }),
         o('The warung was out of canisters. You went to the next, and the next.', { effects: { stress: 3 }, money: -25_000 }),
       ], cash(25_000, 'to chip in')),
     ],
@@ -475,7 +475,7 @@ const adult: EventDef[] = [
     text: 'It is Sunday morning, and the gutter along your lane is blocked with leaves and plastic. Pak RT beats the kentongan and everyone is expected to come.',
     actions: [
       act('dig', 'Pick up a shovel', 70, [
-        o('You cleared the worst part. Bu RT handed out sweet tea, and you were the neighbourhood hero for a day.', { effects: { reputation: 4, health: 1 } }),
+        o('You cleared the worst part. Bu RT handed out sweet tea, and you were the neighbourhood hero for a day.', { effects: { reputation: 4, health: 0 } }),
         o('You shovelled for an hour and now your back is making a speech.', { effects: { reputation: 2, health: -1 } }),
         o('You slipped in the mud in front of the whole street. Someone filmed it.', { effects: { reputation: 1, stress: 2 } }),
       ], stat('health', 55)),
