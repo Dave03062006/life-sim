@@ -216,23 +216,51 @@ describe('adding a crush', () => {
   })
 })
 
+const friend = (id: string, name: string): Person => ({ id, name, relation: 'friend', gender: 'female', age: 16, closeness: 50 })
+const memory = { id: 'covered-friend', age: 15, text: 'You covered for Dewi.', people: ['p-9'] }
+const remember = choice('remember', { cast: { friend: 'friend' }, recall: { memory: 'covered-friend', text: 'x' } })
 describe('memories and age gates', () => {
-  const friend = (id: string, name: string): Person => ({ id, name, relation: 'friend', gender: 'female', age: 16, closeness: 50 })
   const two = [friend('p-8', 'Ayu'), friend('p-9', 'Dewi')]
-  const memory = { id: 'covered-friend', age: 15, text: 'You covered for Dewi.', people: ['p-9'] }
-  const remember = choice('remember', { cast: { friend: 'friend' }, recall: { memory: 'covered-friend', text: 'x' } })
-  it('casts the friend a memory names, and nobody if they are gone', () => {
+  it('casts the friend a memory names', () => {
     for (let seed = 1; seed <= 30; seed++) {
       const life = testLife({ rng: seed, people: [...testLife().people, ...two], memories: [memory] })
       expect(drawEvents(life, packOf([remember])).pendingEvents.map((p) => p.cast.friend)).toEqual(['p-9'])
     }
-    const gone = testLife({ people: [...testLife().people, two[0]!], memories: [memory] })
-    expect(drawEvents(gone, packOf([remember])).pendingEvents).toEqual([])
   })
   it('checks the age condition', () => {
     const gated = packOf([choice('only-15', { when: [{ kind: 'age', min: 15, max: 15 }] })])
     expect(drawEvents(testLife({ age: 15 }), gated).seenEvents).toEqual(['only-15'])
     expect(drawEvents(testLife({ age: 16 }), gated).seenEvents).toEqual([])
+  })
+})
+
+describe('memories that hold nobody of the role relation', () => {
+  const real = packFor('indonesia').events
+  const kid = (age: number): Person => ({ id: 'p-7', name: 'Nia', relation: 'child', gender: 'female', age, closeness: 70 })
+  const mem = (id: string, people: string[] = []) => ({ id, age: 12, text: id, people })
+  const drawn = (ids: string[], life: Life) => {
+    const pk = packOf(real.filter((e) => ids.includes(e.id)))
+    return Array.from({ length: 20 }, (_, i) => drawEvents({ ...life, rng: i + 1 }, pk).pendingEvents.map((p) => p.eventId)).flat()
+  }
+  it('ya-reunion, se-reunion and se-kids-weekend can be drawn with a person-less memory held', () => {
+    expect(drawn(['ya-reunion'], testLife({ age: 22, memories: [mem('helped-rafi')] }))).toContain('ya-reunion')
+    expect(drawn(['se-reunion'], testLife({ age: 70, memories: [mem('helped-rafi')] }))).toContain('se-reunion')
+    const life = testLife({ age: 70, memories: [mem('taught-gasing')], people: [...testLife().people, kid(40)] })
+    expect(drawn(['se-kids-weekend'], life)).toContain('se-kids-weekend')
+    const ev = real.find((e) => e.id === 'se-kids-weekend')!
+    expect(availableActions(life, ev, { child: 'p-7' }).map((a) => a.action.id)).toContain('gasing')
+  })
+  it('ad-homework-help can be drawn when the held memory names a friend', () => {
+    const life = testLife({ age: 40, memories: [mem('copied-pr', ['p-3'])], people: [...testLife().people, kid(10)] })
+    expect(drawn(['ad-homework-help'], life)).toContain('ad-homework-help')
+  })
+  it('a memory that holds someone of the role still restricts it, and maxAge keeps older people out', () => {
+    const two = [friend('p-8', 'Ayu'), friend('p-9', 'Dewi')]
+    const life = testLife({ rng: 3, people: [...testLife().people, ...two], memories: [memory] })
+    expect(drawEvents(life, packOf([remember])).pendingEvents.map((p) => p.cast.friend)).toEqual(['p-9'])
+    const school = choice('school', { stages: ['adult'], cast: { child: { relation: 'child', minAge: 6, maxAge: 17 } } })
+    expect(drawEvents(testLife({ age: 40, people: [...testLife().people, kid(30)] }), packOf([school])).pendingEvents).toEqual([])
+    expect(drawEvents(testLife({ age: 40, people: [...testLife().people, kid(12)] }), packOf([school])).pendingEvents).toHaveLength(1)
   })
 })
 

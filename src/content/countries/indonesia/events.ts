@@ -514,7 +514,7 @@ const toneSample: EventDef[] = [
         o('You laughed so hard you could not bite. Everyone had a great time.', { effects: { happiness: 2 } }),
       ]),
       act('cheer', 'Stand at the side and cheer', 85, [
-        o('You cheered every team and a few strangers. Someone gave you a cold drink.', { effects: { happiness: 3, stress: -2 } }),
+        o('You cheered for whoever was winning, and a few strangers cheered back. Someone gave you a cold drink.', { effects: { happiness: 3, stress: -2 } }),
         o('You enjoyed the show, but wished you had joined in.', { effects: { happiness: 1 } }),
         o('The sun was hot and the shade was far. You went home sticky and sleepy.', { effects: { happiness: -1 } }),
       ]),
@@ -553,7 +553,7 @@ const toneSample: EventDef[] = [
     ],
   },
   {
-    id: 'se-arisan', kind: 'choice', stages: ['senior'], weight: 3,
+    id: 'se-arisan', kind: 'choice', stages: ['senior'], weight: 3, when: [{ kind: 'memory', id: 'joined-arisan' }],
     title: 'Your turn for the arisan',
     text: 'It is your turn to host the neighbourhood arisan. Twelve people will arrive at four, and the kettle is not what it used to be.',
     actions: [
@@ -561,7 +561,7 @@ const toneSample: EventDef[] = [
         o('The whole street came, ate everything, and stayed until dark. Bu Wati said it was the best arisan of the year.', { effects: { happiness: 4, reputation: 3 }, money: -50_000, memory: { id: 'hosted-arisan', text: 'You hosted the neighbourhood arisan and everyone stayed until dark.' } }),
         o('The pisang goreng ran out first, and everyone laughed about it.', { effects: { happiness: 2, reputation: 1 }, money: -50_000 }),
         o('The oil was too hot, the fritters were black, and the neighbours were kind about it.', { effects: { stress: 2, reputation: -1 }, money: -50_000 }),
-      ]),
+      ], { open: { condition: { kind: 'money', min: 50000 }, note: 'Open to you: Rp 50.000 for the snacks' } }),
       act('tea', 'Serve only tea and kerupuk', 80, [
         o('Nobody minded. The talk was good, and you saved your money.', { effects: { happiness: 2, stress: -1 } }),
         o('A few people looked at the empty plate and said nothing.', { effects: { happiness: 1 } }),
@@ -570,7 +570,7 @@ const toneSample: EventDef[] = [
       act('swap', 'Swap turns with Bu Sri', 75, [
         o('Bu Sri was delighted, and said you were always the kindest. Next month she brought you sambal.', { effects: { reputation: 2, stress: -2 } }),
         o('Bu Sri agreed, a little reluctantly.', { effects: { stress: -1 } }),
-        o('Bu Sri had already swapped with someone else. Now you are hosting two months running.', { effects: { stress: 2 }, money: -50_000 }),
+        o('Bu Sri had already swapped with someone else. Now you are hosting two months running.', { effects: { stress: 2 } }),
       ], { open: { condition: { kind: 'stat', key: 'reputation', min: 60 }, note: 'Open to you: Reputation 60+' } }),
       act('kitty', 'Put in your share and hope your name is drawn', 40, [
         o('The paper with your name came out of the jar, and the whole street clapped. The kitty is yours this month.', { effects: { happiness: 5 }, money: 300_000 }),
@@ -600,7 +600,7 @@ const news: EventDef[] = [
 const stageNews = (stage: EventDef['stages'][number], id: string, title: string, text: string, news: Partial<Outcome> = {}): EventDef =>
   ({ id, kind: 'news', stages: [stage], weight: 2, title, text, news: { text, ...news } })
 
-const withAge = (min: number, e: EventDef): EventDef => ({ ...e, when: [{ kind: 'age', min }] })
+const withAge = (min: number, e: EventDef): EventDef => ({ ...e, when: [...(e.when ?? []), { kind: 'age', min }] })
 const lifeNews: EventDef[] = [
   stageNews('baby', 'news-baby-laugh', 'Your first big laugh', 'You laughed out loud at a sneezing cat. Your mother laughed so hard she had to sit down.', { effects: { happiness: 3 } }),
   stageNews('baby', 'news-baby-cold', 'A runny nose', 'You caught a small cold. Your parents took turns carrying you around the house all night.', { effects: { health: -2, happiness: -1 } }),
@@ -676,7 +676,7 @@ const earlyBaby: EventDef[] = [
     text: '{mother} ties you into the gendongan on her back and walks to the pasar for the week\'s vegetables. Every stall holder wants to see you.',
     actions: [
       act('wave', 'Wave a fat fist at everyone', 80, [
-        o('Bu Tini the vegetable seller gave {mother} a free bunch of kangkung "for the cutie". It was a good deal.', { effects: { happiness: 3, reputation: 1 }, closeness: { mother: 3 } }),
+        o('Bu Minah the vegetable seller gave {mother} a free bunch of kangkung "for the cutie". It was a good deal.', { effects: { happiness: 3, reputation: 1 }, closeness: { mother: 3 } }),
         o('You waved, they waved, and {mother} had a long chat she did not plan for.', { effects: { happiness: 2 } }),
         o('You waved at a chicken in a cage. The chicken did not wave back.', { effects: { happiness: 1 } }),
       ], { open: { condition: { kind: 'stat', key: 'looks', min: 60 }, note: 'Open to you: Looks 60+' } }),
@@ -939,7 +939,7 @@ const earlyChildNews: EventDef[] = [
   withAge(4, stageNews('small-child', 'news-sc-sticker', 'A sticker from Bu Guru', 'You tidied all the blocks at TK without being asked. Bu Guru gave you a gold star sticker, and you wore it home.', { effects: { happiness: 3, reputation: 1 } })),
   stageNews('small-child', 'news-sc-sun', 'Too much sun', 'You played on the lapangan until noon without a hat. You came home red and cranky, and a cold drink and a nap fixed it.', { effects: { health: -1, happiness: -1 } }),
   stageNews('small-child', 'news-sc-kite', 'Your first kite', 'Your uncle made you a kite from newspaper and bamboo. It flew for ten seconds, then landed on the neighbour\'s roof.', { effects: { happiness: 3 } }),
-  stageNews('small-child', 'news-sc-ice', 'Es lilin on a hot day', 'A neighbour sold es lilin from a cooler for Rp 500. You had two, and a sticky face for the rest of the afternoon.', { effects: { happiness: 3 }, money: -500 }),
+  stageNews('small-child', 'news-sc-ice', 'Es lilin on a hot day', 'A neighbour sold es lilin from a cooler, and your mother bought you one. You had a sticky face for the rest of the afternoon.', { effects: { happiness: 3 } }),
 ]
 
 const lifeChoices: EventDef[] = [
@@ -974,7 +974,7 @@ const lifeChoices: EventDef[] = [
         o('You split a plate of fries and laughed all afternoon.', { effects: { happiness: 4 }, money: -40_000 }),
         o('It was fun, though the prices made you wince.', { effects: { happiness: 2, stress: 1 }, money: -60_000 }),
         o('It rained, the shops were crowded, and you came back tired.', { effects: { happiness: -1, stress: 2 }, money: -30_000 }),
-      ]),
+      ], { open: { condition: { kind: 'money', min: 60000 }, note: 'Open to you: Rp 60.000 to spare' } }),
       act('stay', 'Stay home and save', 80, [
         o('You helped at home and your savings grew a little.', { effects: { stress: -1, happiness: 1 } }),
         o('A quiet Saturday. You wondered what you missed.', { effects: { happiness: -1 } }),
@@ -1067,12 +1067,12 @@ const lifeChoices: EventDef[] = [
         o('Your boss understood, and you got home for dinner.', { effects: { happiness: 3, stress: -3 } }),
         o('Your boss sighed but said it was fine.', { effects: { stress: 1 } }),
         o('Your boss noticed, and the mood in the office cooled.', { effects: { reputation: -2, stress: 2 } }),
-      ], { open: { condition: { kind: 'stat', key: 'reputation', min: 55 }, note: 'Open to you: Reputation 55+' } }),
+      ]),
       act('half', 'Stay for an hour only', 75, [
         o('A fair deal. Everyone was happy.', { effects: { reputation: 1, stress: -1 }, money: 50_000 }),
         o('You managed most of it and left on time.', { effects: { stress: 1 }, money: 30_000 }),
         o('The hour stretched into three.', { effects: { stress: 4, happiness: -2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'reputation', min: 55 }, note: 'Open to you: Reputation 55+' } }),
     ],
   },
   {
@@ -1190,10 +1190,15 @@ const baby = (id: string, role: 'spouse' | 'partner', weight: number): EventDef 
       o('Not this year. You and {them} agreed to keep trying and keep laughing.', { effects: { stress: 1 } }),
     ]),
     act('wait', 'Wait a few years', 80, [
-      o('You and {them} agreed to wait. You booked a holiday instead.', { effects: { happiness: 2, stress: -2 }, closeness: { them: 3 } }),
+      o('You and {them} agreed to wait, and the house felt calm and a little roomy.', { effects: { happiness: 2, stress: -2 }, closeness: { them: 3 } }),
       o('You and {them} agreed to wait, though your mothers sighed loudly.', { effects: { stress: 1 } }),
       o('You and {them} disagreed about the timing, then made up over noodles.', { effects: { stress: 2 }, closeness: { them: -1 } }),
-    ], { open: { condition: { kind: 'money', min: 2000000 }, note: 'Open to you: Rp 2.000.000 saved for the holiday' } }),
+    ]),
+    act('holiday', 'Book a holiday together first', 80, [
+      o('You and {them} agreed to wait, and booked a holiday instead. The beach was windy and perfect.', { effects: { happiness: 4, stress: -3 }, money: -450_000, closeness: { them: 4 } }),
+      o('The holiday was lovely, apart from the hotel that lost your booking for an hour.', { effects: { happiness: 2, stress: -1 }, money: -450_000, closeness: { them: 2 } }),
+      o('It rained the whole trip. You and {them} played cards and laughed anyway.', { effects: { happiness: 1 }, money: -450_000, closeness: { them: 1 } }),
+    ], { open: { condition: { kind: 'money', min: 500000 }, note: 'Open to you: Rp 500.000 saved for the holiday' } }),
     act('happy', "We're happy as we are", 80, [
       o('You and {them} agreed it is just the two of you. The house stays quiet and yours.', { effects: { happiness: 3, stress: -3 }, closeness: { them: 5 }, memory: NO_KIDS }),
       o('You and {them} agreed, though a few relatives will need convincing.', { effects: { stress: 1 }, memory: NO_KIDS }),
@@ -1217,9 +1222,9 @@ const family: EventDef[] = [
         o('You listened, but the tea went cold and so did the mood.', { effects: { stress: 2 }, closeness: { spouse: 1 } }),
       ]),
       act('cook', 'Cook their favourite meal', 70, [
-        o('The nasi goreng was nearly perfect. {spouse} had seconds.', { effects: { happiness: 3 }, closeness: { spouse: 7 } }),
-        o('The dinner was a little salty, and {spouse} ate it anyway.', { effects: { happiness: 1 }, closeness: { spouse: 4 } }),
-        o('You burnt the garlic. {spouse} laughed for the first time all week.', { effects: { stress: 1 }, closeness: { spouse: 3 } }),
+        o('The nasi goreng was nearly perfect. {spouse} had seconds.', { effects: { happiness: 3 }, money: -50_000, closeness: { spouse: 7 } }),
+        o('The dinner was a little salty, and {spouse} ate it anyway.', { effects: { happiness: 1 }, money: -50_000, closeness: { spouse: 4 } }),
+        o('You burnt the garlic. {spouse} laughed for the first time all week.', { effects: { stress: 1 }, money: -50_000, closeness: { spouse: 3 } }),
       ], { open: { condition: { kind: 'money', min: 50000 }, note: 'Open to you: Rp 50.000 for groceries' } }),
       act('space', 'Give them space', 75, [
         o('{spouse} took a long walk and came back smiling.', { effects: { stress: -1 }, closeness: { spouse: 2 } }),
@@ -1243,9 +1248,9 @@ const family: EventDef[] = [
         o('You nodded off mid-sentence, and {child} found it very funny.', { effects: { stress: 1 }, closeness: { child: 3 } }),
       ]),
       act('snack', 'Make a snack together', 70, [
-        o('The two of you made a very odd sandwich, and it was delicious.', { effects: { happiness: 2 }, closeness: { child: 5 } }),
-        o('{child} said it needed more chilli, and it did.', { effects: { happiness: 1 }, closeness: { child: 3 } }),
-        o('You dropped the plate, and {child} laughed so hard that the snack was forgotten.', { effects: { stress: 2 }, closeness: { child: 2 } }),
+        o('The two of you made a very odd sandwich, and it was delicious.', { effects: { happiness: 2 }, money: -20_000, closeness: { child: 5 } }),
+        o('{child} said it needed more chilli, and it did.', { effects: { happiness: 1 }, money: -20_000, closeness: { child: 3 } }),
+        o('You dropped the plate, and {child} laughed so hard that the snack was forgotten.', { effects: { stress: 2 }, money: -20_000, closeness: { child: 2 } }),
       ], { open: { condition: { kind: 'money', min: 20000 }, note: 'Open to you: Rp 20.000 to spare' } }),
       act('late', 'Say it is late', 75, [
         o('{child} nodded, said goodnight, and you got some peace.', { effects: { stress: -1 }, closeness: { child: 1 } }),

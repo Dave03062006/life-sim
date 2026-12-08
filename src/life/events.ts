@@ -33,8 +33,8 @@ function holds(life: Life, c: Condition): boolean {
 const CRUSH_GENDER = { women: ['female'], men: ['male'], both: ['female', 'male'], none: [] } as const
 
 function fits(life: Life, p: Person, role: NonNullable<EventDef['cast']>[string]): boolean {
-  const { relation, minAge } = typeof role === 'string' ? { relation: role, minAge: 0 } : role
-  if (p.relation !== relation || p.age < minAge) return false
+  const { relation, minAge, maxAge } = typeof role === 'string' ? { relation: role, minAge: 0, maxAge: Infinity } : { maxAge: Infinity, ...role }
+  if (p.relation !== relation || p.age < minAge || p.age > maxAge) return false
   return relation !== 'crush' || (CRUSH_GENDER[life.interest ?? 'none'] as readonly string[]).includes(p.gender)
 }
 
@@ -42,14 +42,14 @@ function fits(life: Life, p: Person, role: NonNullable<EventDef['cast']>[string]
 function castFor(life: Life, ev: EventDef, rng: Rng | null): Record<string, string> | null {
   const cast: Record<string, string> = {}
   // memories this event leans on: the people cast must be the ones in them
-  // a held memory restricts every cast role to the memory's people, so an event that references a memory should cast only that memory's relation
+  // a held memory restricts a role only when it holds someone of that role's relation
   const ids = [...(ev.when ?? []), ...(ev.actions ?? []).flatMap((a) => (a.open ? [a.open.condition] : []))]
     .flatMap((c) => (c.kind === 'memory' ? [c.id] : []))
   if (ev.recall) ids.push(ev.recall.memory)
   const held = life.memories.filter((m) => ids.includes(m.id))
   for (const [role, relation] of Object.entries(ev.cast ?? {})) {
     const pool = life.people.filter((p) => fits(life, p, relation) && !Object.values(cast).includes(p.id) &&
-      held.every((m) => m.people.includes(p.id)))
+      held.every((m) => m.people.includes(p.id) || !m.people.some((id) => personById(life, id)?.relation === p.relation)))
     if (pool.length === 0) return null
     // without an rng (the eligibility check) take the first: pools are per relation, so any pick fills the same
     cast[role] = (rng ? rng.pick(pool) : pool[0]!).id

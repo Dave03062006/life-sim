@@ -105,14 +105,14 @@ Add an `EventDef` to `src/content/countries/indonesia/events.ts` (type in `src/c
 - `recall`: `{ memory, text }` adds a "Remembered" line when you hold that memory.
 - `art`: banner key in the art manifest; defaults to the event id.
 - `manners`: override the default Calmly / Bluntly / With a joke.
-- Memory casting: a held memory restricts every cast role to that memory's people, so an event that references a memory should cast only that memory's relation.
+- Memory casting: a held memory restricts a cast role to the memory's people only when the memory holds someone of that role's relation; a memory with nobody in it, or only people of another relation, leaves the role free (so write a person-less memory's person, like Rafi, by name).
 - Open to you: every choice event needs at least one action with an `open` gate, whose note says why, and the lock must be able to show for the stage (a memory, a stat, money or a person that exists by then). Keep one action with no gate and no romance, so nobody is boxed in.
 - Money-gated choices: a choice that costs money is gated on money (`open` with a `money` condition) as well as on any memory, so nobody picks what they cannot pay for.
 - Situation fit: use `when` conditions (job, kids, a held belonging, age) so the event only fires for lives it suits. No arbitrary locks.
 - Cast `{ relation, minAge }`: set `minAge` on a role so a sibling or cousin is old enough for the scene.
 - No unmodelled family change: never write a new sibling, a death or a marriage unless the game models it.
 - News is not illness: news events never read like an illness, because the illness system owns sickness.
-- Memory recall: record a memory in one event's outcome, then recall it later with `recall`, a `memory` `when` or an `open` memory gate. Every Plan 7 memory is used by a later event.
+- Memory recall: record a memory in one event's outcome, then recall it later with `recall`, a `memory` `when` or an `open` memory gate. Most Plan 7 memories are used by a later event; a few only record the moment.
 - Per-stage gate: `content.test.ts` checks the spec section 6 counts of activities, choice events and news events for every stage; a new event or activity must keep it passing.
 - Tone: follow the tone rules below. Events are recognisable life, written plainly and with humour that is not cruel.
 

@@ -257,13 +257,13 @@ const childNews: EventDef[] = [
 const earlyTeen: EventDef[] = [
   {
     id: 'et-mos', kind: 'choice', stages: ET, weight: 4, when: [{ kind: 'age', min: 12, max: 12 }],
-    title: 'MOS week',
-    text: 'It is your first week at SMP. The seniors from OSIS say you must wear a name tag on a string and a silly hat, and carry a list of things to find.',
+    title: 'MPLS week',
+    text: 'It is your first week at SMP, the MPLS orientation. The seniors from OSIS hand you a name tag on a string and a list of things to find around the school.',
     actions: [
-      act('play', 'Play along with a straight face', 70, [
-        o('You wore the hat like it was a crown. The seniors laughed, and everybody learned your name by Wednesday.', { effects: { reputation: 3, happiness: 3 } }),
-        o('You wore the hat and felt very silly, but made it to Friday.', { effects: { happiness: 1, stress: 1 } }),
-        o('The hat fell off in front of the whole field, and the string around your neck got tangled.', { effects: { happiness: -2, stress: 2 } }),
+      act('play', 'Wear the name tag with pride', 70, [
+        o('You wore the name tag like a medal. The seniors smiled, and everybody learned your name by Wednesday.', { effects: { reputation: 3, happiness: 3 } }),
+        o('You wore the name tag and felt a little shy, but made it to Friday.', { effects: { happiness: 1, stress: 1 } }),
+        o('The string around your neck got tangled in front of the whole field, and a kind senior untied it.', { effects: { happiness: -2, stress: 2 } }),
       ]),
       act('friends', 'Use the list to make friends', 75, [
         o('Finding the things on the list meant talking to half your year. You made three friends before lunch.', { effects: { happiness: 4, reputation: 2 } }),

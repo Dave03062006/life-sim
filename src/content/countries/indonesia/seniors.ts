@@ -68,7 +68,7 @@ const choices: EventDef[] = [
       act('tighten', 'Cut a few things you do not need', 85, [
         o('The streaming plan went, then the extra phone credit. You never missed either.', { effects: { stress: -2 } }),
         o('It helped a little, and you missed the biscuits.', { effects: { stress: -1, happiness: -1 } }),
-        o('You cut the wrong thing and had to pay to turn it back on.', { effects: { stress: 2 }, money: -20_000 }),
+        o('You cut the wrong thing and spent a week arguing with the phone company to turn it back on.', { effects: { stress: 2 } }),
       ]),
     ],
   },
@@ -76,7 +76,7 @@ const choices: EventDef[] = [
     id: 'se-kids-weekend', kind: 'choice', stages: SE, weight: 4, cast: KID,
     recall: { memory: 'taught-gasing', text: 'You remember teaching the neighbour\'s grandson to spin a gasing.' },
     title: 'The little ones come to stay',
-    text: '{child} is bringing the children over for the weekend. The house will be loud, and you are not sure whether you are more worried or more happy.',
+    text: '{child} visits with the family for the weekend. The house will be loud, and you are not sure whether you are more worried or more happy.',
     actions: [
       act('gasing', 'Show them how to spin a gasing', 65, [
         o('Three spinning tops, six hands, and a lot of shouting. You were declared the best at it by a very small judge.', { effects: { happiness: 5, stress: -2 }, closeness: { child: 3 } }),
@@ -243,7 +243,7 @@ const choices: EventDef[] = [
         o('The rain came and the tray sat under a tarp all afternoon.', { effects: { stress: 1 }, money: -80_000 }),
       ], cash(80_000, 'to spare')),
       act('cheer', 'Sit under the tree and cheer', 85, [
-        o('You cheered every team, and a few strangers. A child brought you a flag.', { effects: { happiness: 3, stress: -2 } }),
+        o('You clapped for every team from the shade, and a child brought you a flag.', { effects: { happiness: 3, stress: -2 } }),
         o('You enjoyed the show from the shade.', { effects: { happiness: 2 } }),
         o('The sun got you. You went home early.', { effects: { happiness: 1, stress: 1 } }),
       ]),

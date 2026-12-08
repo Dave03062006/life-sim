@@ -33,6 +33,11 @@ describe('simulateLife', () => {
     const offered = new Set(sims.flatMap((s) => [...s.offered]))
     const unreachable = pack.activities.map((a) => a.id).filter((id) => !offered.has(id))
     expect(unreachable).toEqual([]) // spec 10.6: no activity is unreachable
+    const drawn = new Set(sims.flatMap((s) => s.life.seenEvents))
+    // the random bot never romances, marries or has a child, so these cannot fire in the simulation (each is covered by its own test)
+    const BOT_NEVER = ['note-from-crush', 'ad-school-meeting', 'ad-school-supplies', 'ad-homework-help', 'news-ad-report-card', 'se-kids-weekend', 'baby-talk', 'baby-talk-partner', 'spouse-bad-week', 'spouse-anniversary', 'child-late-night', 'child-funny']
+    const silent = pack.events.filter((e) => e.weight > 0 && !drawn.has(e.id) && !BOT_NEVER.includes(e.id)).map((e) => e.id)
+    expect(silent).toEqual([]) // every drawable event fires in at least one life
     expect(sims.flatMap((s) => s.stuck)).toEqual([]) // every year of every life has an open activity
     console.log(`lives ${LIVES}: median ${median}, oldest ${ages[LIVES - 1]}, accident ${share(CAUSE.accident)}, health ${share(CAUSE.health)}, illness ${illnessShare}, causes ${JSON.stringify(Object.fromEntries([...new Set(deaths.map((d) => d!.cause))].map((c) => [c, share(c)])))}, caught ${caught.size}/${pack.illnesses.length}, job at 30 ${jobShare}, median money at 40 ${medianMoney}`)
   }, 1_800_000) // npm run simulate (10,000 lives) takes 7 to 11 minutes

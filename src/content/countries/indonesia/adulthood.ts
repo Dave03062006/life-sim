@@ -55,7 +55,7 @@ const young: EventDef[] = [
       ], cash(500_000)),
       act('save', 'Put most of it away', 75, [
         o('You moved it to savings before you could change your mind. Future you sent a thank-you.', { effects: { smarts: 2, stress: -2 }, memory: SALARY('You saved most of your salary.') }),
-        o('You saved most of it, then bought one very nice pair of shoes.', { effects: { happiness: 2 }, money: -150_000, memory: SALARY('You saved most of your salary.') }),
+        o('You saved most of it, then looked at one very nice pair of shoes for a week and walked away.', { effects: { happiness: 2 }, memory: SALARY('You saved most of your salary.') }),
         o('You saved it, and then a friend got engaged and the envelope took half of it.', { effects: { stress: 1 }, memory: SALARY('You saved most of your salary.') }),
       ], stat('smarts', 55)),
       act('self', 'Treat yourself to something nice', 80, [
@@ -92,8 +92,8 @@ const young: EventDef[] = [
       ], job),
       act('call', 'Video-call home this year', 85, [
         o('Everyone squeezed on to the screen and waved. A quiet, cosy holiday, with a plate of leftovers.', { effects: { happiness: 2, stress: -2 } }),
-        o('The signal kept breaking, and you spent half the call saying "Hello?"', { effects: { stress: 1 } }),
-        o('Your family said they understood, but the relatives asked you again, twice.', { effects: { happiness: -2 } }),
+        o('The call went well enough, but the phone died just as the cake came out.', { effects: { stress: 1 } }),
+        o('Your mother cried a little, your father pretended not to, and you ate dinner alone afterwards.', { effects: { happiness: -2 } }),
       ]),
     ],
   },
@@ -125,7 +125,7 @@ const young: EventDef[] = [
     text: 'The neighbours run an arisan, with a monthly pot and a lot of gossip. Somebody asks if you want a spot on the list.',
     actions: [
       act('join', 'Join with a monthly share', 70, [
-        o('Your name was drawn in the second round. The pot arrived just before payday, and you felt rich for a week.', { effects: { happiness: 4, reputation: 1 }, money: 500_000, memory: ARISAN }),
+        o('Your name was drawn in the second round. The pot arrived just before the rent was due, and you felt rich for a week.', { effects: { happiness: 4, reputation: 1 }, money: 500_000, memory: ARISAN }),
         o('Your turn is still months away, but the monthly lunches are worth it.', { effects: { happiness: 2 }, money: -100_000, memory: ARISAN }),
         o('Your turn came last. You kept saving, and the coffee at the meetings was very good.', { effects: { stress: 1 }, money: -100_000, memory: ARISAN }),
       ], cash(200_000, 'for the first share')),
@@ -252,25 +252,25 @@ const young: EventDef[] = [
     ],
   },
   {
-    id: 'ya-reunion', kind: 'choice', stages: YA, weight: 5, cast: { friend: 'friend' }, when: [{ kind: 'memory', id: 'helped-rafi' }, { kind: 'age', min: 20 }],
+    id: 'ya-reunion', kind: 'choice', stages: YA, weight: 5, when: [{ kind: 'memory', id: 'helped-rafi' }, { kind: 'age', min: 20 }],
     title: 'Look who is back',
-    text: 'Somebody posts a photo from your old school, and the face in the corner is {friend}. A message pops up: "Remember me? Coffee?"',
+    text: 'Somebody posts a photo from your old school, and the face in the corner is Rafi. A message pops up: "Remember me? Coffee?"',
     recall: { memory: 'helped-rafi', text: 'You remember the broken pencil case and the half a bekal.' },
     actions: [
       act('coffee', 'Meet for coffee', 80, [
-        o('You talked for three hours. {friend} still remembers every pencil you ever lent.', { effects: { happiness: 5 }, money: -50_000, closeness: { friend: 8 } }),
-        o('The coffee was pretty bad and the catching up was great.', { effects: { happiness: 3 }, money: -50_000, closeness: { friend: 4 } }),
-        o('You both arrived at the wrong cafe, and then found each other anyway.', { effects: { happiness: 2, stress: 1 }, money: -50_000, closeness: { friend: 3 } }),
+        o('You talked for three hours. Rafi still remembers every pencil you ever lent.', { effects: { happiness: 5 }, money: -50_000 }),
+        o('The coffee was pretty bad and the catching up was great.', { effects: { happiness: 3 }, money: -50_000 }),
+        o('You both arrived at the wrong cafe, and then found each other anyway.', { effects: { happiness: 2, stress: 1 }, money: -50_000 }),
       ], cash(50_000, 'for coffee')),
       act('call', 'Call and chat on the phone', 85, [
-        o('You talked for an hour. It felt like no time had passed.', { effects: { happiness: 3 }, closeness: { friend: 5 } }),
-        o('You swapped news, then promised to meet "soon".', { effects: { happiness: 1 }, closeness: { friend: 2 } }),
-        o('The call dropped twice. Both times, you called back.', { effects: { stress: 1 }, closeness: { friend: 2 } }),
+        o('You talked for an hour. It felt like no time had passed.', { effects: { happiness: 3 } }),
+        o('You swapped news, then promised to meet "soon".', { effects: { happiness: 1 } }),
+        o('The call dropped twice. Both times, you called back.', { effects: { stress: 1 } }),
       ]),
       act('like', 'Send a smiley and move on', 65, [
-        o('{friend} sent back three smileys. A small thing, but warm.', { effects: { happiness: 1 }, closeness: { friend: 1 } }),
+        o('Rafi sent back three smileys. A small thing, but warm.', { effects: { happiness: 1 } }),
         o('The message sat unanswered for a week.', {}),
-        o('You forgot about it, and so, it seems, did {friend}.', { effects: { happiness: -1 }, closeness: { friend: -1 } }),
+        o('You forgot about it, and so, it seems, did Rafi.', { effects: { happiness: -1 } }),
       ]),
     ],
   },
@@ -337,7 +337,7 @@ const youngNews: EventDef[] = [
 
 const adult: EventDef[] = [
   {
-    id: 'ad-school-meeting', kind: 'choice', stages: AD, weight: 3, cast: { child: { relation: 'child', minAge: 6 } },
+    id: 'ad-school-meeting', kind: 'choice', stages: AD, weight: 3, cast: { child: { relation: 'child', minAge: 6, maxAge: 18 } },
     title: 'The wali murid meeting',
     text: 'The school has called a meeting for parents. {child}\'s teacher wants to talk about the term, and the room smells of floor polish and nervous snacks.',
     actions: [
@@ -359,7 +359,7 @@ const adult: EventDef[] = [
     ],
   },
   {
-    id: 'ad-school-supplies', kind: 'choice', stages: AD, weight: 3, cast: { child: { relation: 'child', minAge: 6 } },
+    id: 'ad-school-supplies', kind: 'choice', stages: AD, weight: 3, cast: { child: { relation: 'child', minAge: 6, maxAge: 17 } },
     title: 'A new term begins',
     text: 'The new school term starts on Monday, and {child}\'s list of things to buy is longer than your shopping list for the whole month.',
     actions: [
@@ -381,7 +381,7 @@ const adult: EventDef[] = [
     ],
   },
   {
-    id: 'ad-homework-help', kind: 'choice', stages: AD, weight: 4, cast: { child: { relation: 'child', minAge: 7 } }, when: [{ kind: 'memory', id: 'copied-pr' }],
+    id: 'ad-homework-help', kind: 'choice', stages: AD, weight: 4, cast: { child: { relation: 'child', minAge: 7, maxAge: 17 } }, when: [{ kind: 'memory', id: 'copied-pr' }],
     title: 'Can you check my homework?',
     text: '{child} slides a worksheet across the table. "Can I just copy from my friend? Everybody does."',
     recall: { memory: 'copied-pr', text: 'You remember the night you copied a friend\'s PR, and how it felt.' },
@@ -426,7 +426,7 @@ const adult: EventDef[] = [
     ],
   },
   {
-    id: 'ad-father-roof', kind: 'choice', stages: AD, weight: 3, cast: { father: 'father' },
+    id: 'ad-father-roof', kind: 'choice', stages: AD, weight: 3, cast: { father: { relation: 'father', minAge: 0, maxAge: 80 } },
     title: '{father} and the ladder',
     text: '{father} is on the roof again, fixing a loose tile himself. He has been told not to. He is not listening.',
     actions: [
@@ -492,7 +492,7 @@ const adult: EventDef[] = [
     ],
   },
   {
-    id: 'ad-arisan-host', kind: 'choice', stages: AD, weight: 3,
+    id: 'ad-arisan-host', kind: 'choice', stages: AD, weight: 3, when: [{ kind: 'memory', id: 'joined-arisan' }],
     title: 'Your turn to host',
     text: 'The neighbourhood arisan meets at your house this month. Twenty guests, one living room and a fridge that is not ready for any of this.',
     actions: [
@@ -507,7 +507,7 @@ const adult: EventDef[] = [
         o('The tea ran out before the gossip did.', { effects: { stress: 2 }, money: -80_000 }),
       ], cash(80_000, 'to spare')),
       act('swap', 'Ask to swap hosts with someone', 60, [
-        o('Bu Ratna said she would be happy to host. The living room was spared.', { effects: { stress: -2 } }),
+        o('Bu Lastri from next door said she would be happy to host. The living room was spared.', { effects: { stress: -2 } }),
         o('A swap was found, though the group chat had a lot to say.', { effects: { stress: 1 } }),
         o('Everyone had already planned their month. You hosted with a tray of plain biscuits.', { effects: { stress: 3 } }),
       ]),
@@ -671,8 +671,8 @@ const adult: EventDef[] = [
 ]
 
 const adultNews: EventDef[] = [
-  news(AD, 'news-ad-report-card', 'Report card day', '{child} came home with a report card folded into a very small square. It turned out to be quite good.', { effects: { happiness: 3 }, closeness: { child: 3 } }, { cast: { child: { relation: 'child', minAge: 6 } } }),
-  news(AD, 'news-ad-arisan-win', 'Your name is drawn', 'At the arisan, the paper with your name came out of the jar. You went home with a pot of money and a promise to be sensible.', { effects: { happiness: 4 }, money: 500_000 }, { when: [{ kind: 'memory', id: 'joined-arisan' }] }),
+  news(AD, 'news-ad-report-card', 'Report card day', '{child} came home with a report card folded into a very small square. It turned out to be quite good.', { effects: { happiness: 3 }, closeness: { child: 3 } }, { cast: { child: { relation: 'child', minAge: 6, maxAge: 17 } } }),
+  news(AD, 'news-ad-arisan-win', 'Your name is drawn', 'At the arisan, your name was the one read out. You went home with a pot of money and a promise to be sensible.', { effects: { happiness: 4 }, money: 500_000 }, { when: [{ kind: 'memory', id: 'joined-arisan' }] }),
   news(AD, 'news-ad-ronda-coffee', 'Coffee at the pos kamling', 'On your ronda night, somebody brought a flask of coffee and a bag of fried cassava. It was the nicest shift in months.', { effects: { happiness: 2, reputation: 1 } }),
   news(AD, 'news-ad-flood-over', 'The water goes down', 'The canal fell back to its usual brown trickle. The lane smells of mud, but everyone is out sweeping and chatting.', { effects: { stress: -2, reputation: 1 } }),
   news(AD, 'news-ad-mother-call', '{mother} sends a message', '{mother} sent a photo of her new plants with the caption "Look how big!" You looked at it five times.', { effects: { happiness: 2 }, closeness: { mother: 3 } }, { cast: { mother: 'mother' } }),
