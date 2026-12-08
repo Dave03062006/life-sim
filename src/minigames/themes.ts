@@ -47,6 +47,15 @@ export const THEMES: Record<string, Theme> = {
   'read-ahead': { pads: ['Title', 'Page', 'Picture', 'Word'] },
   'pitch-idea': { quiz: { kind: 'bank', subjects: ['general', 'maths', 'english'] } },
   tutor: { quiz: { kind: 'arithmetic' } },
+  'mentor-junior': { pads: ['Desk', 'Forms', 'Printer', 'Canteen'] },
+  'sell-kue': { pads: ['Mix', 'Bake', 'Wrap', 'Sell'] },
+  gaple: { pads: ['Six', 'Five', 'Double', 'Blank'] },
+  'learn-phone': { pads: ['Call', 'Photo', 'Voice', 'Send'] },
+  'training-day': { quiz: { kind: 'bank', subjects: ['general', 'english', 'maths'] } },
+  'monthly-report': { typingWords: ['budget', 'target', 'quarter', 'summary', 'figure', 'income', 'balance', 'review'] },
+  crossword: { typingWords: ['sungai', 'pasar', 'kampung', 'tetangga', 'sepeda', 'jendela', 'gunung', 'angkot'] },
+  'write-memoir': { typingWords: ['village', 'harvest', 'wedding', 'journey', 'school', 'market', 'rainy', 'family'] },
+  'write-letter': { typingWords: ['dear', 'health', 'miss', 'visit', 'garden', 'news', 'holiday', 'children'] },
   'entrance-test': { quiz: { kind: 'bank', subjects: ['maths', 'science', 'english', 'indonesia', 'general'] }, count: 10 },
 }
 

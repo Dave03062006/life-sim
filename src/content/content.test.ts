@@ -23,8 +23,8 @@ describe('indonesia content', () => {
     expect(THEMES['entrance-test']?.count).toBe(10)
     expect(questionsFor(THEMES['entrance-test']!.quiz!, 1, 10)).toHaveLength(10)
   })
-  it('offers 51 late-teen activities, at least four in every category', () => {
-    expect(lateTeen).toHaveLength(51)
+  it('offers 57 late-teen activities, at least four in every category', () => {
+    expect(lateTeen).toHaveLength(57)
     for (const c of stageOf(16).categories) {
       expect({ c, ok: lateTeen.filter((a) => a.category === c).length >= 4 }).toEqual({ c, ok: true })
     }
@@ -147,6 +147,26 @@ describe('indonesia events', () => {
     const grown = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'young-adult' || st === 'adult'))
     expect(grown.filter((e) => !(e.actions ?? []).some((a) => !a.open && !a.romance)).map((e) => e.id)).toEqual([])
   })
+  it('fills the senior years', () => {
+    const here = events.filter((e) => e.stages.includes('senior') && e.weight > 0)
+    expect(here.filter((e) => e.kind === 'choice').length).toBeGreaterThanOrEqual(12)
+    expect(here.filter((e) => e.kind === 'news').length).toBeGreaterThanOrEqual(10)
+    const recalled = ['first-salary', 'mudik-home', 'joined-arisan', 'hosted-arisan', 'taught-gasing', 'shed-radio', 'helped-rafi']
+    const used = new Set(here.flatMap((e) => [e.recall?.memory, ...(e.when ?? []).map((c) => (c.kind === 'memory' ? c.id : undefined)), ...(e.actions ?? []).map((a) => (a.open?.condition.kind === 'memory' ? a.open.condition.id : undefined))]))
+    expect(recalled.filter((m) => used.has(m)).length).toBeGreaterThanOrEqual(2)
+  })
+  it('opens one action to you and leaves one ungated in every senior choice event', () => {
+    const old = choices.filter((e) => e.weight > 0 && e.stages.includes('senior'))
+    expect(old.filter((e) => !(e.actions ?? []).some((a) => a.open)).map((e) => e.id)).toEqual([])
+    expect(old.filter((e) => !(e.actions ?? []).some((a) => !a.open && !a.romance)).map((e) => e.id)).toEqual([])
+  })
+  it('offers about 110 activities, with the new work activities needing a job', () => {
+    expect(pack.activities.length).toBeGreaterThanOrEqual(108)
+    expect(pack.activities.length).toBeLessThanOrEqual(112)
+    const work = pack.activities.filter((a) => a.track === 'work')
+    expect(work.length).toBeGreaterThanOrEqual(12)
+    expect(work.filter((a) => !a.requires?.some((r) => r.kind === 'job')).map((a) => a.id)).toEqual([])
+  })
   it('opens at least one action to you in every child and early-teen choice event', () => {
     const young = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'child' || st === 'early-teen'))
     expect(young.filter((e) => !(e.actions ?? []).some((a) => a.open)).map((e) => e.id)).toEqual([])
@@ -255,8 +275,8 @@ describe('indonesia careers', () => {
       expect({ id: c.id, rep: top.some((r) => r.kind === 'stat' && r.key === 'reputation' && r.min === 60) }).toEqual({ id: c.id, rep: !c.business })
     }
   })
-  it('defines six work activities and a promotion event', () => {
-    expect(pack.activities.filter((a) => a.track === 'work').map((a) => a.id)).toEqual(['extra-hours', 'help-colleague', 'pitch-idea', 'clear-inbox', 'team-lunch', 'slack-off'])
+  it('defines twelve work activities and a promotion event', () => {
+    expect(pack.activities.filter((a) => a.track === 'work').map((a) => a.id)).toEqual(['extra-hours', 'help-colleague', 'pitch-idea', 'clear-inbox', 'team-lunch', 'slack-off', 'mentor-junior', 'training-day', 'monthly-report', 'ask-raise', 'angry-customer', 'tidy-desk'])
     const promotion = pack.events.find((e) => e.id === 'promotion')!
     expect(promotion.weight).toBe(0)
     expect(promotion.actions!.map((a) => a.label)).toEqual(['Accept', 'Ask for a bigger raise', 'Turn it down'])

@@ -1,6 +1,7 @@
 import { BABY_AGE_MAX, MAX_CHILDREN, PARTNER_YEARS } from '../../../life/family'
 import { childhood } from './childhood'
 import { adulthood } from './adulthood'
+import { seniors } from './seniors'
 import type { EventAction, EventDef, Outcome } from '../../types'
 
 type Tiers = [Outcome, Outcome, Outcome]
@@ -1088,7 +1089,7 @@ const lifeChoices: EventDef[] = [
         o('It took a week, and the album looks wonderful.', { effects: { happiness: 3, smarts: 1 } }),
         o('You sorted half, and left the rest for another day.', { effects: { stress: -1 } }),
         o('You mixed them all up and had to start again.', { effects: { stress: 2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 55 }, note: 'Open to you: Smarts 55+' } }),
       act('shut', 'Close the box for now', 80, [
         o('Some memories keep. You felt calm.', { effects: { stress: -1 } }),
         o('You peeked once more before putting it away.', { effects: { happiness: 1 } }),
@@ -1110,7 +1111,7 @@ const lifeChoices: EventDef[] = [
         o('You walked together, chatted all the way, and both were checked.', { effects: { health: 2, happiness: 3 } }),
         o('The check was quick, and the walk home was better.', { effects: { health: 1, happiness: 2 } }),
         o('Your neighbour changed their mind. You went alone.', { effects: { happiness: -1 } }),
-      ]),
+      ], { open: { condition: { kind: 'memory', id: 'joined-arisan' }, note: 'Open to you: you joined the neighbourhood arisan' } }),
       act('skip', 'Stay home today', 80, [
         o('You rested and felt just fine.', { effects: { stress: -2 } }),
         o('You rested, though you wondered about the check.', { effects: { stress: 1 } }),
@@ -1337,4 +1338,4 @@ const jobNews: EventDef[] = [
   workNews('news-work-praise', 'A kind word', 'A customer wrote to say you were helpful. Your boss read it out in the morning meeting.', { effects: { reputation: 3, happiness: 3 } }),
 ]
 
-export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...earlyBaby, ...earlyBabyNews, ...earlyChild, ...earlyChildNews, ...childhood, ...adulthood, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]
+export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...earlyBaby, ...earlyBabyNews, ...earlyChild, ...earlyChildNews, ...childhood, ...adulthood, ...seniors, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]
