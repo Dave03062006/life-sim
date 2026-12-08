@@ -1,4 +1,5 @@
 import { BABY_AGE_MAX, MAX_CHILDREN, PARTNER_YEARS } from '../../../life/family'
+import { childhood } from './childhood'
 import type { EventAction, EventDef, Outcome } from '../../types'
 
 type Tiers = [Outcome, Outcome, Outcome]
@@ -959,7 +960,7 @@ const lifeChoices: EventDef[] = [
         o('It was quiet, and the librarian gave you a book tip.', { effects: { smarts: 2, stress: -2 } }),
         o('You were told no food was allowed, but she let it go this once.', { effects: { stress: 1 } }),
         o('The librarian sent you back to the kantin.', { effects: { happiness: -1 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 60 }, note: 'Open to you: Smarts 60+' } }),
     ],
   },
   {
@@ -981,7 +982,7 @@ const lifeChoices: EventDef[] = [
         o('Everyone agreed to play in the park, and it turned out better.', { effects: { happiness: 4, reputation: 2 } }),
         o('A few friends came along. It was a small but happy afternoon.', { effects: { happiness: 2 } }),
         o('Nobody liked the idea, and you ended up going home alone.', { effects: { happiness: -2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'reputation', min: 60 }, note: 'Open to you: Reputation 60+' } }),
     ],
   },
   {
@@ -1335,4 +1336,4 @@ const jobNews: EventDef[] = [
   workNews('news-work-praise', 'A kind word', 'A customer wrote to say you were helpful. Your boss read it out in the morning meeting.', { effects: { reputation: 3, happiness: 3 } }),
 ]
 
-export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...earlyBaby, ...earlyBabyNews, ...earlyChild, ...earlyChildNews, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]
+export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...earlyBaby, ...earlyBabyNews, ...earlyChild, ...earlyChildNews, ...childhood, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]

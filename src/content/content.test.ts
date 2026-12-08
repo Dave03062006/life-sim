@@ -125,6 +125,17 @@ describe('indonesia events', () => {
     expect(count('small-child', 'choice')).toBeGreaterThanOrEqual(8)
     expect(count('small-child', 'news')).toBeGreaterThanOrEqual(6)
   })
+  it('fills the child and early-teen years', () => {
+    const count = (stage: string, kind: string) => events.filter((e) => e.stages.includes(stage as never) && e.weight > 0 && e.kind === kind).length
+    expect(count('child', 'choice')).toBeGreaterThanOrEqual(12)
+    expect(count('child', 'news')).toBeGreaterThanOrEqual(8)
+    expect(count('early-teen', 'choice')).toBeGreaterThanOrEqual(14)
+    expect(count('early-teen', 'news')).toBeGreaterThanOrEqual(8)
+  })
+  it('opens at least one action to you in every child and early-teen choice event', () => {
+    const young = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'child' || st === 'early-teen'))
+    expect(young.filter((e) => !(e.actions ?? []).some((a) => a.open)).map((e) => e.id)).toEqual([])
+  })
   it('keeps TK out of events that can fire before age 4', () => {
     const early = events.filter((e) => !(e.when ?? []).some((c) => c.kind === 'age' && (c.min ?? 0) >= 4))
     expect(early.filter((e) => e.stages.some((st) => st === 'baby' || st === 'small-child') && texts(e).some((t) => /\bTK\b/.test(t))).map((e) => e.id)).toEqual([])
