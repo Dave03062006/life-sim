@@ -136,6 +136,11 @@ describe('indonesia events', () => {
     const young = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'child' || st === 'early-teen'))
     expect(young.filter((e) => !(e.actions ?? []).some((a) => a.open)).map((e) => e.id)).toEqual([])
   })
+  it('casts siblings only when old enough for the scene', () => {
+    const min: Record<string, number> = { 'ch-remote': 5, 'ch-sibling-bekal': 6, 'et-sibling-room': 8 }
+    const casts = Object.entries(min).map(([id, m]) => { const c = events.find((e) => e.id === id)?.cast?.sibling; return { id, ok: typeof c === 'object' && c.minAge >= m } })
+    expect(casts.filter((c) => !c.ok)).toEqual([])
+  })
   it('keeps TK out of events that can fire before age 4', () => {
     const early = events.filter((e) => !(e.when ?? []).some((c) => c.kind === 'age' && (c.min ?? 0) >= 4))
     expect(early.filter((e) => e.stages.some((st) => st === 'baby' || st === 'small-child') && texts(e).some((t) => /\bTK\b/.test(t))).map((e) => e.id)).toEqual([])

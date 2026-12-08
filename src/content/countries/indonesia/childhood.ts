@@ -14,7 +14,7 @@ const news = (stage: EventDef['stages'][number], id: string, title: string, text
 
 const child: EventDef[] = [
   {
-    id: 'ch-remote', kind: 'choice', stages: CH, weight: 3, cast: { sibling: 'sibling' },
+    id: 'ch-remote', kind: 'choice', stages: CH, weight: 3, cast: { sibling: { relation: 'sibling', minAge: 5 } },
     title: 'The remote control',
     text: 'It is Sunday morning and your favourite cartoon starts in five minutes. {sibling} is holding the remote and wants a different channel.',
     actions: [
@@ -127,7 +127,7 @@ const child: EventDef[] = [
         o('Your mother found the newspaper bundle and asked, very calmly, what was in it.', { effects: { stress: 3, reputation: -1 } }),
       ]),
       act('trust', 'Tell her, and ask not to be scolded', 70, [
-        o('Your mother knows you do not lie. She smiled, a little proud, and you only had to help wash the dishes.', { effects: { reputation: 3, stress: -2 } }),
+        o('Your mother trusts you. She smiled, a little proud, and you only had to help wash the dishes.', { effects: { reputation: 3, stress: -2 } }),
         o('Your mother listened and said it was fine this time.', { effects: { stress: -1 } }),
         o('Your mother said asking for a deal was cheeky, and gave you the dishes for a week.', { effects: { stress: 2 } }),
       ], { open: stat('reputation', 60) }),
@@ -161,7 +161,7 @@ const child: EventDef[] = [
     text: 'The wind is perfect for flying a layangan, and the last lesson is just copying notes from the board. A friend whispers that nobody will notice if you leave through the back gate.',
     actions: [
       act('skip', 'Slip out and fly the kite', 55, [
-        o('The kite went up higher than any other, and nobody noticed you missing. You came home dusty and happy.', { effects: { happiness: 4, stress: -2 } }),
+        o('The kite went up higher than any other, and nobody noticed you missing. You came home dusty and happy.', { effects: { happiness: 4, stress: -2, reputation: -1 } }),
         o('The kite got stuck in a tree. You climbed down with a scratch and a story.', { effects: { happiness: 2, health: -1 } }),
         o('Pak Satpam caught you at the gate, and Bu Ani got a very unpleasant phone call.', { effects: { reputation: -3, stress: 4 } }),
       ]),
@@ -191,7 +191,7 @@ const child: EventDef[] = [
         o('The case was bright green and ugly, and it survived three falls in the first week.', { effects: { happiness: 3, smarts: 1 }, money: -20_000 }),
         o('The case was a little too big, but it works.', { effects: { happiness: 2 }, money: -20_000 }),
         o('The case cracked on the first fall. At least the phone did not.', { effects: { stress: 1 }, money: -20_000 }),
-      ], { open: { condition: { kind: 'memory', id: 'saved-celengan' }, note: 'Open to you: you saved in your celengan' } }),
+      ], { open: { condition: { kind: 'money', min: 20_000 }, note: 'Open to you: Rp 20.000 saved' } }),
       act('limit', 'Agree to a time limit on screens', 65, [
         o('You wrote the limit on a piece of paper. Your parents were so pleased that they gave you more time at weekends.', { effects: { reputation: 2, health: 1 } }),
         o('You kept the limit most days.', { effects: { health: 1 } }),
@@ -200,7 +200,7 @@ const child: EventDef[] = [
     ],
   },
   {
-    id: 'ch-sibling-bekal', kind: 'choice', stages: CH, weight: 3, cast: { sibling: 'sibling' },
+    id: 'ch-sibling-bekal', kind: 'choice', stages: CH, weight: 3, cast: { sibling: { relation: 'sibling', minAge: 6 } },
     title: 'The forgotten bekal',
     text: '{sibling} rushed out of the door this morning and left their bekal on the kitchen table, next to your own. There are twenty minutes before the bell.',
     actions: [
@@ -287,7 +287,7 @@ const earlyTeen: EventDef[] = [
         o('Rafi sat down, grinned and pulled out a pencil case with a very strong zip. You have never felt so understood.', { effects: { happiness: 4, reputation: 1 } }),
         o('He sat next to you. It felt like old times, minus the broken pencil case.', { effects: { happiness: 2 } }),
         o('Another friend got to the seat first. Rafi waved and sat at the back.', { effects: { happiness: -1 } }),
-      ], { open: { condition: { kind: 'memory', id: 'helped-rafi' }, note: 'Open to you: you helped Rafi at SD' } }),
+      ], { open: stat('reputation', 60) }),
       act('intro', 'Introduce him to your new friends', 70, [
         o('Rafi turned out to be funny. Within a week he had half the class laughing.', { effects: { happiness: 3, reputation: 2 } }),
         o('He was shy at first, but opened up when somebody brought snacks.', { effects: { happiness: 2 } }),
@@ -352,7 +352,7 @@ const earlyTeen: EventDef[] = [
   {
     id: 'et-group-chat', kind: 'choice', stages: ET, weight: 3,
     title: 'The class group chat',
-    text: 'The kelas has a group chat now. It started with homework reminders, and now it is 300 messages of memes and an argument about who ate the last bakso.',
+    text: 'The kelas has a group chat now, and you read it on the family phone. It started with homework reminders, and now it is 300 messages of memes and an argument about who ate the last bakso.',
     actions: [
       act('mute', 'Mute it and check once a day', 80, [
         o('You checked it at night and found a reminder of tomorrow\'s test. You were the only one prepared.', { effects: { smarts: 2, stress: -2 } }),
@@ -367,7 +367,7 @@ const earlyTeen: EventDef[] = [
       act('join', 'Join in with a meme', 70, [
         o('Your meme got 40 reactions. The kelas now calls you by its caption.', { effects: { happiness: 4, reputation: 2 } }),
         o('A few people liked it, and it was fine.', { effects: { happiness: 2 } }),
-        o('Nobody reacted. You stared at your phone and put it down.', { effects: { happiness: -2 } }),
+        o('Nobody reacted. You stared at the screen and put the phone down.', { effects: { happiness: -2 } }),
       ]),
     ],
   },
@@ -386,7 +386,7 @@ const earlyTeen: EventDef[] = [
         o('You waited for the sale and bought them for half the price. Patience feels great.', { effects: { happiness: 3, smarts: 1 }, money: -75_000 }),
         o('The shoes sold out. You bought another pair, and they were fine.', { effects: { happiness: 1 }, money: -75_000 }),
         o('The shop raised the price instead. You stopped looking.', { effects: { happiness: -2 } }),
-      ], { open: { condition: { kind: 'memory', id: 'saved-celengan' }, note: 'Open to you: you saved in your celengan' } }),
+      ], { open: { condition: { kind: 'money', min: 75_000 }, note: 'Open to you: Rp 75.000 saved' } }),
       act('old', 'Keep wearing the old pair', 85, [
         o('You cleaned them with an old toothbrush. They looked almost new.', { effects: { stress: -1, happiness: 1 } }),
         o('They did their job, and nobody said anything.', { effects: { stress: -1 } }),
@@ -409,7 +409,7 @@ const earlyTeen: EventDef[] = [
         o('Pak Hadi was surprised, and stayed after class for twenty minutes. For the first time, the chapter made sense.', { effects: { smarts: 3, reputation: 2 } }),
         o('He explained it, a little sleepily, and you understood about half.', { effects: { smarts: 1 } }),
         o('He was busy, and told you to ask a friend.', { effects: { stress: 1 } }),
-      ], { open: { condition: { kind: 'memory', id: 'copied-pr' }, note: 'Open to you: you know what copying cost you' } }),
+      ], { open: stat('reputation', 60) }),
       act('hope', 'Hope nobody sees your mark', 80, [
         o('Nobody did. Next time you may be luckier.', { effects: { stress: 1 } }),
         o('Your mother saw it on the table and said nothing, which was worse.', { effects: { stress: 3 } }),
@@ -418,7 +418,7 @@ const earlyTeen: EventDef[] = [
     ],
   },
   {
-    id: 'et-sibling-room', kind: 'choice', stages: ET, weight: 3, cast: { sibling: 'sibling' },
+    id: 'et-sibling-room', kind: 'choice', stages: ET, weight: 3, cast: { sibling: { relation: 'sibling', minAge: 8 } },
     title: 'Whose side of the room?',
     text: '{sibling} has started leaving things on your side of the room: socks, a bag of chips, and a poster of a band you do not like.',
     actions: [
