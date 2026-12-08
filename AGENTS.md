@@ -70,7 +70,13 @@ Every stage needs at least two activities in each open category. Add them with t
 
 ## Balance guard
 
-`src/dev/simulate.ts` plays whole lives. `npm test` plays 1,000 and `npm run simulate` plays 10,000. The median age at death must stay between 65 and 86 until Plan 6 adds illness; at least half of the lives must hold a job at 30, the median money at 40 must be above zero, and every activity must be offered unblocked in at least one life (spec 10.6). Fix an unreachable activity in content; do not add an allow-list. Change the odds in `death.ts` only with this test in view. `death.ts` follows the spec's odds, plus a 0.6 tier from age 100 and certain death at 115, which extends the spec.
+`src/dev/simulate.ts` plays whole lives. `npm test` plays 1,000 and `npm run simulate` plays 10,000. The median age at death must stay between 70 and 78 (Dave), illness causes must be 20% to 70% of deaths, and every condition must be caught in at least one life; at least half of the lives must hold a job at 30, the median money at 40 must be above zero, and every activity must be offered unblocked in at least one life (spec 10.6). Fix an unreachable activity in content; do not add an allow-list. Change the odds in `death.ts` only with this test in view. `death.ts` follows the spec's odds, plus a 0.6 tier from age 100 and certain death at 115, which extends the spec.
+
+## How to add a condition
+
+1. Add an `IllnessDef` in `src/content/countries/indonesia/illnesses.ts` (fields in `src/content/types.ts`): onset by age, stages, untreated and treated outcomes, treatments.
+2. It needs at least one source with a link, and its death and recovery figures come from that source. A test fails without one.
+3. Tune only the onset chances, never the sourced figures, and keep each onset within a factor of two of its first value. Run `npm run simulate` to check the lifespan range.
 
 ## How to add a career
 
@@ -144,4 +150,4 @@ Commits are made under Dave's account, with no AI co-author line.
 
 ## Plan numbering
 
-1. Foundation and the playable year. 2. More mini-games. 3. Events, memories and people. 4. A whole life (done). 5. School, work, money and family (marriage, children; done). 6. Health and disease. 7. Content and art. 8. Checks and publishing.
+1. Foundation and the playable year. 2. More mini-games. 3. Events, memories and people. 4. A whole life (done). 5. School, work, money and family (marriage, children; done). 6. Health and disease (done). 7. Content and art. 8. Checks and publishing.

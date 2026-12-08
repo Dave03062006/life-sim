@@ -15,8 +15,14 @@ describe('simulateLife', () => {
     const share = (cause: string) => deaths.filter((d) => d?.cause === cause).length / deaths.length
     const median = ages[Math.floor(LIVES / 2)]!
     expect(deaths.every((d) => d !== null)).toBe(true)
-    expect(median).toBeGreaterThanOrEqual(65)
-    expect(median).toBeLessThanOrEqual(86) // spec 5.12 odds alone put random play near 83 before illness exists; Plan 6 adds illness and retightens this
+    expect(median).toBeGreaterThanOrEqual(70)
+    expect(median).toBeLessThanOrEqual(78) // Dave: median death 70-78 (BPS 2024 life expectancy 74.15)
+    const names = new Set(pack.illnesses.map((d) => d.name))
+    const illnessShare = deaths.filter((d) => d && names.has(d.cause)).length / deaths.length
+    expect(illnessShare).toBeGreaterThanOrEqual(0.2)
+    expect(illnessShare).toBeLessThanOrEqual(0.7)
+    const caught = new Set(sims.flatMap((s) => [...s.illnessIds]))
+    expect(pack.illnesses.map((d) => d.id).filter((id) => !caught.has(id))).toEqual([]) // every condition can happen
     expect(share(CAUSE.accident)).toBeLessThan(0.05) // 0.05% a year over ~80 years: 1 - 0.9995^80 ≈ 3.9%
     expect(share(CAUSE.health)).toBeLessThan(0.3)
     const jobShare = sims.filter((s) => s.jobAt30).length / LIVES
@@ -28,6 +34,6 @@ describe('simulateLife', () => {
     const unreachable = pack.activities.map((a) => a.id).filter((id) => !offered.has(id))
     expect(unreachable).toEqual([]) // spec 10.6: no activity is unreachable
     expect(sims.flatMap((s) => s.stuck)).toEqual([]) // every year of every life has an open activity
-    console.log(`lives ${LIVES}: median ${median}, oldest ${ages[LIVES - 1]}, accident ${share(CAUSE.accident)}, health ${share(CAUSE.health)}, job at 30 ${jobShare}, median money at 40 ${medianMoney}`)
+    console.log(`lives ${LIVES}: median ${median}, oldest ${ages[LIVES - 1]}, accident ${share(CAUSE.accident)}, health ${share(CAUSE.health)}, illness ${illnessShare}, causes ${JSON.stringify(Object.fromEntries([...new Set(deaths.map((d) => d!.cause))].map((c) => [c, share(c)])))}, caught ${caught.size}/${pack.illnesses.length}, job at 30 ${jobShare}, median money at 40 ${medianMoney}`)
   }, 1_800_000) // npm run simulate (10,000 lives) takes 7 to 11 minutes
 })

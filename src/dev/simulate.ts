@@ -2,6 +2,7 @@ import type { ContentPack } from '../content/types'
 import { createRng } from '../engine/random'
 import { finishActivity, offersFor } from '../life/activities'
 import { energyLeft } from '../life/energy'
+import { treat } from '../life/treatment'
 import { availableActions, DEFAULT_MANNERS, drawEvents, dropStale, resolveEvent } from '../life/events'
 import { findMove, pathActions, takePath } from '../life/path'
 import { jobBoard } from '../life/work'
@@ -13,7 +14,7 @@ import { ageUp, newLife } from '../life/year'
 const MAX_AGE = 130
 const MAX_PLAYS = 50 // zero-cost activities (skip class, save at the bank) never spend energy; stop a year that only finds those
 
-export interface SimLife { life: Life; jobAt30: boolean; moneyAt40: number | null; offered: Set<string>; stuck: string[] }
+export interface SimLife { life: Life; jobAt30: boolean; moneyAt40: number | null; offered: Set<string>; stuck: string[]; illnessIds: Set<string> }
 
 /** Plays one random life from birth to death: the balance guard for the death odds and the content. */
 export function simulateLife(seed: number, pack: ContentPack): SimLife {
@@ -22,6 +23,7 @@ export function simulateLife(seed: number, pack: ContentPack): SimLife {
   let life = drawEvents(newLife({ seed, name, gender, city, wealth, startAge: 0 }), pack)
   const offered = new Set<string>()
   const stuck: string[] = []
+  const illnessIds = new Set<string>()
   let jobAt30 = false
   let moneyAt40: number | null = null
   while (!life.death) {
@@ -47,6 +49,16 @@ export function simulateLife(seed: number, pack: ContentPack): SimLife {
       if (open.length > 0) life = takePath(life, rng.pick(open).id, pack)
     }
     if (life.age >= 60 && life.job && rng.next() < 0.3 && !findMove(life, 'retire', pack)!.blocked) life = takePath(life, 'retire', pack)
+    for (const i of life.illnesses) illnessIds.add(i.id)
+    const health = (id: string) => offersFor(life, 'health', pack).find((o) => o.def.id === id && !o.blocked)
+    if (life.age >= 18 && !life.flags.includes('bpjs') && rng.next() < 0.5 && health('join-bpjs')) life = finishActivity(life, health('join-bpjs')!.def, rng.next()).life
+    if (life.age >= 35 && rng.next() < 0.3 && health('checkup')) life = finishActivity(life, health('checkup')!.def, rng.next()).life
+    for (const i of life.illnesses) {
+      for (const t of pack.illnesses.find((d) => d.id === i.id)?.treatments ?? []) {
+        const open = life.illnesses.some((x) => x.id === i.id) && offersFor(life, 'health', pack).some((o) => o.def.id === `treat:${i.id}:${t.id}` && !o.blocked)
+        if (open && rng.next() < 0.6) life = treat(life, i.id, t.id, pack).life
+      }
+    }
     for (const c of stageOf(life.age).categories) for (const o of offersFor(life, c, pack)) if (!o.blocked) offered.add(o.def.id)
     if (!stageOf(life.age).categories.some((c) => offersFor(life, c, pack).some((o) => !o.blocked))) stuck.push(`seed ${seed} age ${life.age}`) // the game must never leave nothing to do
     if (life.age === 30) jobAt30 = life.job !== null
@@ -61,5 +73,5 @@ export function simulateLife(seed: number, pack: ContentPack): SimLife {
     life = ageUp(life, pack)
     if (!life.death) life = drawEvents(life, pack)
   }
-  return { life, jobAt30, moneyAt40, offered, stuck }
+  return { life, jobAt30, moneyAt40, offered, stuck, illnessIds }
 }

@@ -106,6 +106,9 @@ For the full game Dave picked a **staged plan of about 60 images for milestone 1
 - Marriage is open to every couple. This is a game rule (Plan 5).
 - Children come once you are married, or after three years with a partner. Adoption comes later (Plan 5).
 - Living costs start with your first full-time job, or at 25 (Plan 5).
+- The median age at death in simulated lives is 70 to 78 (BPS 2024 life expectancy: 74.15) (Plan 6).
+- Silent illnesses stay hidden until a check-up or symptoms reveal them (Plan 6).
+- The family pays for treatment under 18 (Plan 6).
 
 Proposed by Claude earlier and not objected to: energy varies by life stage and shrinks with poor Health or high Stress; one to three events when you age up; death from old age, Health reaching zero, illness, or a rare accident; one active life plus a list of past lives; a reduce-motion setting.
 
@@ -270,7 +273,7 @@ The People category lists the people in your life with their closeness. Picking 
 
 **Each condition is data** with these fields: name; short or long; ages and yearly chance; risk factors; symptoms as text, stat effects and a mini-game effect; treatments with cost and effect; untreated outcome (rates, or stages with yearly death chance); treated outcome; and **at least one source with a link**. A test fails the build if a condition has no source.
 
-**Starter list for milestone 1 (Call).** "Checked" means the figure was confirmed against the linked source on 16 November 2026. "To check" means it is from Claude's memory of the named source and must be confirmed, with a link, before it ships.
+**Starter list for milestone 1 (Call).** "Checked" means the figure was confirmed against the linked source on 16 or 22 November 2026.
 
 | Condition | Type | Mostly affects | Untreated, in reality | Treated | Status |
 |---|---|---|---|---|---|
@@ -557,6 +560,12 @@ The first screen loads only its own skin's art. Mini-games and the art for other
 28. Debt adds 5 Stress every year it lasts. Debt never stops you applying for a job that costs nothing to start; a first version blocked every job while in debt, and the simulator found it (Plan 5).
 29. The belongings: a motorbike at Rp 8.000.000 (resale Rp 5.500.000), a car at Rp 150.000.000 (resale Rp 100.000.000), and a starter house at Rp 185.000.000 that cuts living costs by Rp 15.000.000 a year (Plan 5).
 30. Three plan figures changed after checking sources: Junior developer Rp 60.000.000 a year (was 84.000.000), the motorbike Rp 8.000.000 (was 4.500.000), and the house Rp 185.000.000 as a subsidised starter house (was 600.000.000).
+31. The illness model (Plan 6): each condition has a short or long kind, onset chances by age, optional risk factors and a vaccine, stages with stat and energy effects and a mini-game effect, untreated and treated outcomes, treatments (home, puskesmas or hospital, with cost, energy and a cure, control or ease effect, some limited to stages) and sources.
+32. BPJS covers treatment in full. Under 18 the family pays. Treatment prices are game figures (e.g. Rp 150.000 for a doctor, Rp 5.000.000 for dengue in hospital).
+33. A vaccine halves the yearly onset chance of the conditions it covers.
+34. Symptoms reset each year: an eased illness has none for the rest of the year, and a controlled or cured one stays quiet.
+35. Death check order at Age Up: Health 0, then each illness (one roll each), then old age, then accident.
+36. Onset chances are game figures, tuned within a factor of two so the median death lands in 70 to 78: high blood pressure 0.03, diabetes 0.012, heart attack 0.0045, stroke 0.0045, lung cancer 0.0012, breast cancer 0.0015, pneumonia from 65 0.03 (a year). The sourced death and recovery figures were not touched.
 
 The appendicitis untreated figure (0.5) is a game estimate: no series of untreated cases exists.
 
@@ -574,7 +583,7 @@ The appendicitis untreated figure (0.5) is a game estimate: no series of untreat
 2. WHO Regional Office for the Eastern Mediterranean, dengue fact sheet, 2014: https://applications.emro.who.int/dsaf/emropub_2014_EN_1629.pdf
 3. CDC Yellow Book, "Typhoid and Paratyphoid Fever": https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html
 4. Tiemersma et al., "Natural History of Tuberculosis", PLoS ONE, 2011: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3070694/
-5. Emerging Risk Factors Collaboration, life expectancy and age at diagnosis of type 2 diabetes, 2023; summary: https://www.nursinginpractice.com/?p=33584
+5. Emerging Risk Factors Collaboration, life expectancy and age at diagnosis of type 2 diabetes, 2023; summary: https://www.nursinginpractice.com/?p=33584 ; paper: Lancet Diabetes & Endocrinology 2023;11(10):731-742, https://doi.org/10.1016/S2213-8587(23)00223-1 (diagnosis at 30, 40, 50 costs about 14, 10, 6 years; US death rates)
 6. Bloom et al., "The natural history of untreated breast cancer (1805–1933)", 1962: https://pubmed.ncbi.nlm.nih.gov/5220111/
 7. WHO, "Influenza (seasonal)" fact sheet: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
 8. WHO, "Diarrhoeal disease" fact sheet: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease

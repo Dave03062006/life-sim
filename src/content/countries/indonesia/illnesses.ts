@@ -1,6 +1,6 @@
 import type { IllnessDef, Source, TreatmentDef } from '../../types'
 
-// Onset chances are game figures sized to Indonesia; Task 7 tunes them within a factor of two.
+// Onset chances are game figures sized to Indonesia, tuned within a factor of two so the median death falls in 70-78 (high blood pressure, diabetes, heart attack, stroke, lung and breast cancer 1.5x, pneumonia past 65 1.5x).
 // Treatment energy, symptom sizes, weaker effects and costs are game figures too.
 
 const src = (title: string, url: string): Source => ({ title, url })
@@ -64,7 +64,7 @@ export const illnesses: IllnessDef[] = [
   },
   {
     id: 'pneumonia', name: 'Pneumonia', kind: 'short', vaccine: 'vaccinated',
-    onset: [[65, 0.02], [5, 0.003], [0, 0.02]], // game figure
+    onset: [[65, 0.03], [5, 0.003], [0, 0.02]], // game figure
     symptoms: 'A wet cough, a fever, and it hurts to breathe.',
     minigame: { label: 'Pneumonia: you run out of breath', mods: { drain: 1.3 } },
     stages: [{ death: 0, symptoms: { health: -8, happiness: -3 }, energy: -2 }],
@@ -110,7 +110,7 @@ export const illnesses: IllnessDef[] = [
   },
   {
     id: 'high-bp', name: 'High blood pressure', kind: 'long',
-    onset: [[35, 0.02]], // game figure
+    onset: [[35, 0.03]], // game figure
     symptoms: 'Headaches and a pounding pulse, though many feel nothing at all.',
     stages: [{ death: 0.003, silent: true }], // game figure, sized against Franco 2005: about 5 years of life lost at 50
     treated: { die: 0.001 }, // game figure
@@ -119,7 +119,7 @@ export const illnesses: IllnessDef[] = [
   },
   {
     id: 'diabetes', name: 'Type 2 diabetes', kind: 'long',
-    onset: [[35, 0.008]], // game figure
+    onset: [[35, 0.012]], // game figure
     risk: { lowHealth: 2 },
     symptoms: 'Constant thirst, tiredness, and cuts that heal slowly.',
     stages: [
@@ -128,11 +128,11 @@ export const illnesses: IllnessDef[] = [
     ],
     treated: { die: 0.004 }, // game figure
     treatments: [care('diabetes-care', 'Medicine and diet', 'puskesmas', 1200000, 'control')],
-    sources: [src('Emerging Risk Factors Collaboration, life expectancy and age at diagnosis of type 2 diabetes, 2023 (summary)', 'https://www.nursinginpractice.com/?p=33584')],
+    sources: [src('Emerging Risk Factors Collaboration, life expectancy and age at diagnosis of type 2 diabetes, 2023 (summary)', 'https://www.nursinginpractice.com/?p=33584'), src('Emerging Risk Factors Collaboration, Lancet Diabetes & Endocrinology 2023;11(10):731-742', 'https://doi.org/10.1016/S2213-8587(23)00223-1')],
   },
   {
     id: 'heart-attack', name: 'Heart attack', kind: 'short',
-    onset: [[45, 0.003]], // game figure
+    onset: [[45, 0.0045]], // game figure
     risk: { untreated: { 'high-bp': 2, diabetes: 2 } },
     symptoms: 'A crushing pain in the chest, a cold sweat, and fear.',
     stages: [{ death: 0, symptoms: { health: -10, happiness: -4 }, energy: -3 }],
@@ -143,7 +143,7 @@ export const illnesses: IllnessDef[] = [
   },
   {
     id: 'stroke', name: 'Stroke', kind: 'short',
-    onset: [[50, 0.003]], // game figure
+    onset: [[50, 0.0045]], // game figure
     risk: { untreated: { 'high-bp': 2 } },
     symptoms: 'A drooping face, slurred words, and an arm that will not lift.',
     stages: [{ death: 0, symptoms: { health: -8, smarts: -5 }, energy: -3 }],
@@ -154,7 +154,7 @@ export const illnesses: IllnessDef[] = [
   },
   {
     id: 'lung-cancer', name: 'Lung cancer', kind: 'long',
-    onset: [[50, 0.0008]], // game figure
+    onset: [[50, 0.0012]], // game figure
     symptoms: 'A cough with blood, a sore chest, and losing weight.',
     stages: [
       { death: 0.2, silent: true }, // game figure, sized against Wao 2013: pooled untreated survival about 7 months
@@ -170,7 +170,7 @@ export const illnesses: IllnessDef[] = [
   },
   {
     id: 'breast-cancer', name: 'Breast cancer', kind: 'long', gender: 'female',
-    onset: [[35, 0.001]], // game figure
+    onset: [[35, 0.0015]], // game figure
     symptoms: 'A lump that was not there before.',
     stages: [
       { death: 0.1, silent: true }, // game figure
