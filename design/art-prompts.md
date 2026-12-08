@@ -280,9 +280,47 @@ Files: `event-<id>-flat.png` and `event-<id>-pixel.png`.
 | Group | Images |
 |---|---|
 | A. Character scenes | 28 |
-| B. Icon sheets | 14 |
+| B. Icon sheets (incl. B2) | 18 |
 | C. Mini-game scenes | 16 |
 | D. Event and milestone pictures | 10 |
-| **Total** | **68** |
+| **Total** | **72** |
 
-Plan 7 (content) adds new activities. Their icons will come as one extra sheet prompt (`icons-08`) once that content is written.
+### B2. Icon sheets for Plan 7's new activities (4 more images, 1024×1024)
+
+Same rules as section B (4×4 grid, same style, Flat on white, Pixel on deep navy #0f1a3c, the order matters). Files: `icons-08-flat.png`, `icons-08-pixel.png`, `icons-09-flat.png`, `icons-09-pixel.png`. Totals become **72 images**.
+
+**Sheet 08**
+1. Two mugs on an office desk with a small star (mentoring).
+2. A lanyard badge (blank) and a notepad (training day).
+3. A report folder with a bar chart (no numbers).
+4. An envelope with an upward arrow and a coin.
+5. A headset with a calm wave line.
+6. A neat desk tray with paper clips.
+7. A notebook with coins and a pencil (budget).
+8. A tray of homemade kue under a cloth.
+9. A motorbike helmet with a small passenger seat.
+10. A cardboard box of old things with a price tag (no text).
+11. A stack of paid bills with a tick.
+12. A small co-op building with a coin roof.
+13. A row of pebbles.
+14. Three musical notes with a smile.
+15. Stacked shape blocks (circle, square, triangle).
+16. A crossword grid (blank squares only).
+
+**Sheet 09**
+1. An open notebook with a fountain pen and a photo.
+2. A museum building with columns.
+3. A smartphone with a sparkle.
+4. Dominoes (gaple tiles).
+5. A fishing rod and a small fish.
+6. Night-market lights over a food cart.
+7. A birdcage with a songbird.
+8. A bicycle.
+9. A teapot with two cups.
+10. An envelope with a heart stamp (no text).
+11. An elderly-care health post: a scale and a blood-pressure cuff.
+12. A photo frame (memories).
+13. A folded newspaper (no readable text).
+14. A wooden signpost with two arrows (choices).
+15. A padlock.
+16. A key.
