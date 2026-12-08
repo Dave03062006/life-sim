@@ -1,5 +1,6 @@
 import { BABY_AGE_MAX, MAX_CHILDREN, PARTNER_YEARS } from '../../../life/family'
 import { childhood } from './childhood'
+import { adulthood } from './adulthood'
 import type { EventAction, EventDef, Outcome } from '../../types'
 
 type Tiers = [Outcome, Outcome, Outcome]
@@ -1004,7 +1005,7 @@ const lifeChoices: EventDef[] = [
         o('Both places respected the request, and you chose calmly.', { effects: { stress: -2, reputation: 1 } }),
         o('One offer waited, the other moved on. You took the one that waited.', { effects: { stress: 1 } }),
         o('Both moved on while you thought. You started looking again.', { effects: { stress: 4, happiness: -2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'reputation', min: 50 }, note: 'Open to you: Reputation 50+' } }),
     ],
   },
   {
@@ -1026,7 +1027,7 @@ const lifeChoices: EventDef[] = [
         o('You cooked, they listened, and they promised to do better.', { effects: { happiness: 3, reputation: 1 } }),
         o('It got a bit awkward but made the point.', { effects: { stress: 1 } }),
         o('Everyone got defensive and ate in silence.', { effects: { happiness: -3, stress: 2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 50 }, note: 'Open to you: Smarts 50+' } }),
     ],
   },
   {
@@ -1048,11 +1049,11 @@ const lifeChoices: EventDef[] = [
         o('Earplugs are marvellous. You slept like a log.', { effects: { stress: -2, health: 1 }, money: -15_000 }),
         o('They helped a little, though you still heard the bass.', { effects: { stress: 1 }, money: -15_000 }),
         o('They fell out in the night, and you heard everything.', { effects: { stress: 3, happiness: -1 }, money: -15_000 }),
-      ]),
+      ], { open: { condition: { kind: 'money', min: 15000 }, note: 'Open to you: Rp 15.000 to spare' } }),
     ],
   },
   {
-    id: 'ad-overtime', kind: 'choice', stages: ['adult'], weight: 3,
+    id: 'ad-overtime', kind: 'choice', stages: ['adult'], weight: 3, when: [{ kind: 'job' }],
     title: 'Overtime',
     text: 'Your boss asks you to stay late again. The pay is nice, but your sofa has been calling for days.',
     actions: [
@@ -1065,7 +1066,7 @@ const lifeChoices: EventDef[] = [
         o('Your boss understood, and you got home for dinner.', { effects: { happiness: 3, stress: -3 } }),
         o('Your boss sighed but said it was fine.', { effects: { stress: 1 } }),
         o('Your boss noticed, and the mood in the office cooled.', { effects: { reputation: -2, stress: 2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'reputation', min: 55 }, note: 'Open to you: Reputation 55+' } }),
       act('half', 'Stay for an hour only', 75, [
         o('A fair deal. Everyone was happy.', { effects: { reputation: 1, stress: -1 }, money: 50_000 }),
         o('You managed most of it and left on time.', { effects: { stress: 1 }, money: 30_000 }),
@@ -1191,7 +1192,7 @@ const baby = (id: string, role: 'spouse' | 'partner', weight: number): EventDef 
       o('You and {them} agreed to wait. You booked a holiday instead.', { effects: { happiness: 2, stress: -2 }, closeness: { them: 3 } }),
       o('You and {them} agreed to wait, though your mothers sighed loudly.', { effects: { stress: 1 } }),
       o('You and {them} disagreed about the timing, then made up over noodles.', { effects: { stress: 2 }, closeness: { them: -1 } }),
-    ]),
+    ], { open: { condition: { kind: 'money', min: 2000000 }, note: 'Open to you: Rp 2.000.000 saved for the holiday' } }),
     act('happy', "We're happy as we are", 80, [
       o('You and {them} agreed it is just the two of you. The house stays quiet and yours.', { effects: { happiness: 3, stress: -3 }, closeness: { them: 5 }, memory: NO_KIDS }),
       o('You and {them} agreed, though a few relatives will need convincing.', { effects: { stress: 1 }, memory: NO_KIDS }),
@@ -1218,7 +1219,7 @@ const family: EventDef[] = [
         o('The nasi goreng was nearly perfect. {spouse} had seconds.', { effects: { happiness: 3 }, closeness: { spouse: 7 } }),
         o('The dinner was a little salty, and {spouse} ate it anyway.', { effects: { happiness: 1 }, closeness: { spouse: 4 } }),
         o('You burnt the garlic. {spouse} laughed for the first time all week.', { effects: { stress: 1 }, closeness: { spouse: 3 } }),
-      ]),
+      ], { open: { condition: { kind: 'money', min: 50000 }, note: 'Open to you: Rp 50.000 for groceries' } }),
       act('space', 'Give them space', 75, [
         o('{spouse} took a long walk and came back smiling.', { effects: { stress: -1 }, closeness: { spouse: 2 } }),
         o('{spouse} wanted space, and you both got on with the evening.', { effects: { stress: 1 } }),
@@ -1244,7 +1245,7 @@ const family: EventDef[] = [
         o('The two of you made a very odd sandwich, and it was delicious.', { effects: { happiness: 2 }, closeness: { child: 5 } }),
         o('{child} said it needed more chilli, and it did.', { effects: { happiness: 1 }, closeness: { child: 3 } }),
         o('You dropped the plate, and {child} laughed so hard that the snack was forgotten.', { effects: { stress: 2 }, closeness: { child: 2 } }),
-      ]),
+      ], { open: { condition: { kind: 'money', min: 20000 }, note: 'Open to you: Rp 20.000 to spare' } }),
       act('late', 'Say it is late', 75, [
         o('{child} nodded, said goodnight, and you got some peace.', { effects: { stress: -1 }, closeness: { child: 1 } }),
         o('{child} went off with a big sigh.', { effects: { stress: 1 } }),
@@ -1336,4 +1337,4 @@ const jobNews: EventDef[] = [
   workNews('news-work-praise', 'A kind word', 'A customer wrote to say you were helpful. Your boss read it out in the morning meeting.', { effects: { reputation: 3, happiness: 3 } }),
 ]
 
-export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...earlyBaby, ...earlyBabyNews, ...earlyChild, ...earlyChildNews, ...childhood, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]
+export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...earlyBaby, ...earlyBabyNews, ...earlyChild, ...earlyChildNews, ...childhood, ...adulthood, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]

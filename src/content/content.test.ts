@@ -132,6 +132,21 @@ describe('indonesia events', () => {
     expect(count('early-teen', 'choice')).toBeGreaterThanOrEqual(14)
     expect(count('early-teen', 'news')).toBeGreaterThanOrEqual(8)
   })
+  it('fills the young-adult and adult years', () => {
+    const count = (stage: string, kind: string) => events.filter((e) => e.stages.includes(stage as never) && e.weight > 0 && e.kind === kind).length
+    expect(count('young-adult', 'choice')).toBeGreaterThanOrEqual(16)
+    expect(count('young-adult', 'news')).toBeGreaterThanOrEqual(10)
+    expect(count('adult', 'choice')).toBeGreaterThanOrEqual(16)
+    expect(count('adult', 'news')).toBeGreaterThanOrEqual(10)
+  })
+  it('opens at least one action to you in every young-adult and adult choice event', () => {
+    const grown = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'young-adult' || st === 'adult'))
+    expect(grown.filter((e) => !(e.actions ?? []).some((a) => a.open)).map((e) => e.id)).toEqual([])
+  })
+  it('keeps one action with no gate in every young-adult and adult choice event', () => {
+    const grown = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'young-adult' || st === 'adult'))
+    expect(grown.filter((e) => !(e.actions ?? []).some((a) => !a.open && !a.romance)).map((e) => e.id)).toEqual([])
+  })
   it('opens at least one action to you in every child and early-teen choice event', () => {
     const young = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'child' || st === 'early-teen'))
     expect(young.filter((e) => !(e.actions ?? []).some((a) => a.open)).map((e) => e.id)).toEqual([])
