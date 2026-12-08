@@ -934,7 +934,7 @@ const earlyChildNews: EventDef[] = [
   stageNews('small-child', 'news-sc-drawing', 'A drawing on the fridge', 'You drew your family as five sticks and a very large sun. It went on the fridge door and stayed there for a year.', { effects: { happiness: 3, smarts: 1 } }),
   stageNews('small-child', 'news-sc-fireflies', 'The fireflies', 'On a warm night you were taken out to the rice field. You saw hundreds of fireflies, and said nothing for a long time.', { effects: { happiness: 3, stress: -2 } }),
   withAge(4, stageNews('small-child', 'news-sc-sticker', 'A sticker from Bu Guru', 'You tidied all the blocks at TK without being asked. Bu Guru gave you a gold star sticker, and you wore it home.', { effects: { happiness: 3, reputation: 1 } })),
-  stageNews('small-child', 'news-sc-fever', 'Too much sun', 'You played on the lapangan until noon without a hat. You came home red and cranky, and a cold drink and a nap fixed it.', { effects: { health: -1, happiness: -1 } }),
+  stageNews('small-child', 'news-sc-sun', 'Too much sun', 'You played on the lapangan until noon without a hat. You came home red and cranky, and a cold drink and a nap fixed it.', { effects: { health: -1, happiness: -1 } }),
   stageNews('small-child', 'news-sc-kite', 'Your first kite', 'Your uncle made you a kite from newspaper and bamboo. It flew for ten seconds, then landed on the neighbour\'s roof.', { effects: { happiness: 3 } }),
   stageNews('small-child', 'news-sc-ice', 'Es lilin on a hot day', 'A neighbour sold es lilin from a cooler for Rp 500. You had two, and a sticky face for the rest of the afternoon.', { effects: { happiness: 3 }, money: -500 }),
 ]

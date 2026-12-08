@@ -127,7 +127,7 @@ describe('indonesia events', () => {
   })
   it('keeps TK out of events that can fire before age 4', () => {
     const early = events.filter((e) => !(e.when ?? []).some((c) => c.kind === 'age' && (c.min ?? 0) >= 4))
-    expect(early.filter((e) => e.stages.some((st) => st === 'baby' || st === 'small-child') && texts(e).some((t) => /bTKb/.test(t))).map((e) => e.id)).toEqual([])
+    expect(early.filter((e) => e.stages.some((st) => st === 'baby' || st === 'small-child') && texts(e).some((t) => /\bTK\b/.test(t))).map((e) => e.id)).toEqual([])
   })
   it('opens at least one action to you in every baby and small-child choice event', () => {
     const early = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'baby' || st === 'small-child'))
