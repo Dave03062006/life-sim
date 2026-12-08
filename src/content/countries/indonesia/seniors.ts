@@ -110,7 +110,7 @@ const choices: EventDef[] = [
         o('You said "a handful" and "until it looks right" and Mbak Dini wrote down every word. The sambal came out just like yours.', { effects: { happiness: 4, reputation: 2 } }),
         o('It was close. She said it needs a little more shrimp paste, and she may be right.', { effects: { happiness: 2, reputation: 1 } }),
         o('Too much chilli. Both of you cried and laughed in the kitchen.', { effects: { happiness: 2, stress: 1 } }),
-      ], stat('health', 55)),
+      ], stat('reputation', 55)),
       act('notebook', 'Write the recipe down properly', 75, [
         o('One page, in your own handwriting, with a note about the secret. She said she will keep it with her best bowl.', { effects: { smarts: 1, happiness: 3, reputation: 1 } }),
         o('You wrote it down and realised the measurements are mostly guesses.', { effects: { happiness: 1 } }),
