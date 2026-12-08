@@ -32,8 +32,9 @@ function holds(life: Life, c: Condition): boolean {
 
 const CRUSH_GENDER = { women: ['female'], men: ['male'], both: ['female', 'male'], none: [] } as const
 
-function fits(life: Life, p: Person, relation: Person['relation']): boolean {
-  if (p.relation !== relation) return false
+function fits(life: Life, p: Person, role: NonNullable<EventDef['cast']>[string]): boolean {
+  const { relation, minAge } = typeof role === 'string' ? { relation: role, minAge: 0 } : role
+  if (p.relation !== relation || p.age < minAge) return false
   return relation !== 'crush' || (CRUSH_GENDER[life.interest ?? 'none'] as readonly string[]).includes(p.gender)
 }
 

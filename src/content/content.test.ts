@@ -169,9 +169,17 @@ describe('indonesia events', () => {
     expect(repeats.filter((e) => !(e.when ?? []).some((c) => c.kind === 'children' || c.kind === 'no-memory'))).toEqual([])
   })
   it('writes the child events so they read right for a grown child', () => {
-    const kids = events.filter((e) => e.cast?.child === 'child' && e.id.startsWith('child-'))
+    const kids = events.filter((e) => e.cast?.child && e.id.startsWith('child-'))
     expect(kids).toHaveLength(2)
     expect(kids.filter((e) => /sleep|bedtime|story|lullaby|coop|toddler|baby/i.test(texts(e).join(' ')))).toEqual([])
+  })
+  it('has the six tone-sample events, each in its own stage with a gated action', () => {
+    const ids: [string, string][] = [['baby-gathering', 'baby'], ['baby-posyandu', 'baby'], ['child-pencil-case', 'child'], ['child-lomba-agustus', 'child'], ['se-neighbour-grandson', 'senior'], ['se-arisan', 'senior']]
+    for (const [id, stage] of ids) {
+      const e = events.find((x) => x.id === id)!
+      expect({ id, stages: e.stages }).toEqual({ id, stages: [stage] })
+      expect({ id, gated: (e.actions ?? []).some((a) => a.open) }).toEqual({ id, gated: true })
+    }
   })
   it('offers three wedding choices with the right prices', () => {
     const wedding = events.find((e) => e.id === 'wedding')!

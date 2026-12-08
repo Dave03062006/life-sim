@@ -35,6 +35,13 @@ function companion(life: Life, relation: Relation): Person | undefined {
   return fit.find((p) => p.gender === 'female') ?? fit[0]
 }
 
+/** A grandfather is "Kakek" and "he": the grandparent activity is written for a nenek. */
+function worded(life: Life, def: ActivityDef): ActivityDef {
+  if (def.with !== 'grandparent' || companion(life, 'grandparent')?.gender !== 'male') return def
+  const swap = (t: string) => t.replace(/Nenek/g, 'Kakek').replace(/grandmother/g, 'grandfather').replace(/\bShe\b/g, 'He').replace(/\bshe\b/g, 'he').replace(/\bher\b/g, 'his')
+  return { ...def, title: swap(def.title), description: swap(def.description), lines: typeof def.lines === 'string' ? swap(def.lines) : def.lines }
+}
+
 function check(life: Life, def: ActivityDef): { blocked: string | null; openNote: string | null } {
   const reqs = def.requires ?? []
   const early = blockedBy(life, reqs)
@@ -64,7 +71,7 @@ export function offersFor(life: Life, category: CategoryId, pack: ContentPack): 
   return [...(category === 'health' ? treatmentOffers(life, pack) : []), ...pack.activities
     .filter((d) => d.category === category && d.stages.includes(stage) && onTrack(life, d))
     .map((def) => ({
-      def,
+      def: worded(life, def),
       timesDone: life.doneThisYear[def.id] ?? 0,
       ...check(life, def),
       energyGain: gainOf(life, def),
@@ -81,7 +88,8 @@ export const WITH_FAIL_CLOSENESS = -2
 export const TOGETHER_CLOSENESS = 2
 export const NEW_FRIEND_CLOSENESS = 40
 
-export function finishActivity(life: Life, def: ActivityDef, score: number, personId?: string): ActivityOutcome {
+export function finishActivity(life: Life, plain: ActivityDef, score: number, personId?: string): ActivityOutcome {
+  const def = worded(life, plain)
   const { blocked } = check(life, def)
   if (blocked) throw new Error(`${def.id} is blocked: ${blocked}`)
   const tier = tierOf(score)

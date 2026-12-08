@@ -92,6 +92,13 @@ describe('activities', () => {
     const called = finishActivity(testLife({ people: [grand('p-8', 'male'), grand('p-9', 'female')] }), act('call-nenek'), GOOD_SCORE)
     expect(called.entry.people).toEqual([{ id: 'p-9', delta: 4 }])
     expect(called.life.spentWith).toEqual(['p-9'])
+    expect(offer(testLife({ people: [grand('p-9', 'female')] }), 'call-nenek').def.title).toBe('Call Nenek')
+  })
+  it('calls Kakek, and says he, when the only grandparent is a grandfather', () => {
+    const kakek = { id: 'p-8', name: 'p-8', relation: 'grandparent' as const, gender: 'male' as const, age: 70, closeness: 50 }
+    const life = testLife({ people: [kakek] })
+    expect([offer(life, 'call-nenek').def.title, offer(life, 'call-nenek').def.description]).toEqual(['Call Kakek', 'Your grandfather loves hearing from you.'])
+    expect(finishActivity(life, act('call-nenek'), GOOD_SCORE).entry.text).toBe('You called Kakek. He talked for an hour.')
   })
   it('brings the family to dinner', () => {
     const sis = { id: 'p-4', name: 'Rina', relation: 'sibling' as const, gender: 'female' as const, age: 12, closeness: 50 }

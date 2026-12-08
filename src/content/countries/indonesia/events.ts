@@ -401,6 +401,183 @@ const choices: EventDef[] = [
   },
 ]
 
+const BABY_MANNERS: EventDef['manners'] = [
+  { id: 'sweet', label: 'Sweetly', kind: 'calm' },
+  { id: 'loud', label: 'Loudly', kind: 'blunt' },
+  { id: 'cheeky', label: 'Cheekily', kind: 'joke' },
+]
+
+// the six-event tone sample: the voice and shape every later content task follows
+const toneSample: EventDef[] = [
+  {
+    id: 'baby-gathering', kind: 'choice', stages: ['baby'], weight: 3, cast: { grandparent: 'grandparent' }, manners: BABY_MANNERS,
+    title: 'The family gathering',
+    text: 'Aunties, uncles and cousins have squeezed into {grandparent}\'s front room. You are passed from lap to lap like a parcel. {grandparent}\'s glasses are very close.',
+    actions: [
+      act('glasses', 'Grab {grandparent}\'s glasses', 70, [
+        o('You pulled, they came off, and the whole room gasped and laughed. {grandparent} wore the bent glasses all afternoon like a medal.', { effects: { happiness: 3 }, closeness: { grandparent: 6 }, memory: { id: 'grabbed-glasses', text: 'At a family gathering you grabbed {grandparent}\'s glasses and would not let go.' } }),
+        o('You got a good grip. It took two aunties to get the glasses back.', { effects: { happiness: 2 }, closeness: { grandparent: 3 } }),
+        o('You grabbed a handful of nose instead. {grandparent} said "ow", then laughed.', { effects: { stress: 1 }, closeness: { grandparent: 1 } }),
+      ]),
+      act('cry', 'Burst into tears', 80, [
+        o('One loud wail and you were rescued to a quiet bedroom, rocked until the noise outside faded.', { effects: { stress: -2 }, closeness: { grandparent: 2 } }),
+        o('You cried until someone found the right spot on your back.', { effects: { stress: 1 } }),
+        o('You cried through the group photo. It is on the wall to this day.', { effects: { happiness: -2, stress: 2 } }),
+      ]),
+      act('sleep', 'Fall asleep on someone\'s shoulder', 75, [
+        o('You slept through the speeches, the singing and the second round of tea.', { effects: { health: 1, stress: -2 }, closeness: { grandparent: 3 } }),
+        o('You dozed off, then woke up and had opinions.', { effects: { stress: 1 } }),
+        o('You were almost asleep when a cousin sneezed. Back to square one.', { effects: { happiness: -1 } }),
+      ]),
+      act('smile', 'Give your best gummy smile', 85, [
+        o('Every auntie in the room said you were the most handsome baby in the family. They say it to all of them, but still.', { effects: { happiness: 4, reputation: 1 }, closeness: { grandparent: 4 } }),
+        o('You smiled, and someone pinched your cheek. It was a fair price.', { effects: { happiness: 2 } }),
+        o('You smiled, then drooled on a very nice batik shirt.', { effects: { happiness: 1 } }),
+      ], { open: { condition: { kind: 'stat', key: 'looks', min: 60 }, note: 'Open to you: Looks 60+' } }),
+    ],
+  },
+  {
+    id: 'baby-posyandu', kind: 'choice', stages: ['baby'], weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
+    title: 'Posyandu day',
+    text: '{mother} carries you to the posyandu at the RW hall. A line of mothers waits to have their babies weighed, and Bu Kader has a sarong swing hung from the scale with your name on it.',
+    actions: [
+      act('swing', 'Sit calmly in the weighing sarong', 70, [
+        o('You swung quietly from the scale with your eyes wide. Bu Kader said you were the calmest baby of the day and wrote it in the book.', { effects: { happiness: 2, reputation: 1 }, closeness: { mother: 4 }, memory: { id: 'posyandu-calm', text: 'At the posyandu, Bu Kader said you were the calmest baby of the day.' } }),
+        o('You wobbled, grumbled, and the weight went in the book.', { effects: { stress: 1 }, closeness: { mother: 2 } }),
+        o('You kicked the whole time. Bu Kader read the scale on the third try.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
+      ]),
+      act('wail', 'Wail at the nurse and her needle', 80, [
+        o('You wailed so loudly that three other babies joined in. {mother} was proud, in a tired way.', { effects: { stress: 2 }, closeness: { mother: 3 } }),
+        o('A short wail, a big sniff, and it was over. {mother} gave you a long cuddle.', { effects: { stress: 1, health: 1 }, closeness: { mother: 3 } }),
+        o('You wailed until the end of the queue. You got a sticker, and no peace.', { effects: { stress: 3 } }),
+      ]),
+      act('grab', 'Grab the free biscuit from the plate', 75, [
+        o('You snatched a biscuit, ate the middle, and smeared the rest on {mother}\'s sleeve. Bu Kader gave you another.', { effects: { happiness: 3 }, closeness: { mother: 2 } }),
+        o('You held it hard for ten minutes, then dropped it.', { effects: { happiness: 1 } }),
+        o('You grabbed the biscuit, and the baby next to you grabbed back.', { effects: { stress: 2, happiness: -1 } }),
+      ]),
+      act('brave', 'Take the vaccine drops without a fuss', 75, [
+        o('You took the drops, pulled a face, and then smiled. The line clapped, and Bu Kader gave you an extra sticker.', { effects: { health: 2, happiness: 2, reputation: 1 }, closeness: { mother: 4 } }),
+        o('You pulled a face and spat half of it back.', { effects: { health: 1, stress: 1 } }),
+        o('You clamped your mouth shut. It took two tries and a lullaby.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
+      ], { open: { condition: { kind: 'stat', key: 'health', min: 60 }, note: 'Open to you: Health 60+' } }),
+    ],
+  },
+  {
+    id: 'child-pencil-case', kind: 'choice', stages: ['child'], weight: 3,
+    title: 'The broken pencil case',
+    text: 'Rafi\'s pencil case split open and the zip came off in his hand. Pencils and erasers rolled all over the floor. A few classmates are laughing, and Rafi is staring very hard at his desk.',
+    actions: [
+      act('lend', 'Lend him two of your pencils', 80, [
+        o('Rafi whispered a thank you and smiled for the first time all morning. At the end of the day, he gave you half his bekal.', { effects: { happiness: 3, reputation: 2 }, memory: { id: 'helped-rafi', text: 'You lent Rafi your pencils when his pencil case broke.' } }),
+        o('Rafi nodded and took them. He did not say much, but he remembered.', { effects: { happiness: 1, reputation: 1 } }),
+        o('Your pencils were the short ones. Rafi did not mind, but your teacher did.', { effects: { stress: 1 } }),
+      ]),
+      act('laugh', 'Laugh along with the others', 70, [
+        o('The laughing died out when Bu Ani walked in. Nobody got in trouble, and nobody felt proud.', { effects: { happiness: -1 } }),
+        o('You laughed a bit, then stopped when you saw Rafi\'s face.', { effects: { stress: 1, happiness: -1 } }),
+        o('Bu Ani saw you laughing the loudest. You collected a long talk about manners.', { effects: { reputation: -2, stress: 2 } }),
+      ]),
+      act('teacher', 'Tell Bu Ani right away', 75, [
+        o('Bu Ani took one look and found a spare pencil case in her drawer. Rafi was saved.', { effects: { reputation: 1, stress: -1 } }),
+        o('Bu Ani sorted it out. Rafi gave you a look that said you could have asked first.', { effects: { stress: 1 } }),
+        o('Bu Ani was busy. By the time she came over, everyone had seen.', { effects: { stress: 2, happiness: -1 } }),
+      ]),
+      act('fix', 'Fix the zip with some tape', 65, [
+        o('You taped the zip, turned the case upside down, and nothing fell out. Rafi held it like a trophy.', { effects: { smarts: 1, happiness: 3, reputation: 2 }, memory: { id: 'helped-rafi', text: 'You mended Rafi\'s pencil case with tape.' } }),
+        o('The tape held for about an hour.', { effects: { smarts: 1, happiness: 1 } }),
+        o('You taped it shut. It does not open any more.', { effects: { stress: 1 } }),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 60 }, note: 'Open to you: Smarts 60+' } }),
+      act('buy', 'Buy him a new one at the koperasi', 80, [
+        o('Rafi did not know what to say, so he said nothing, and later sat next to you at the kantin.', { effects: { happiness: 3, reputation: 2 }, money: -10_000, memory: { id: 'helped-rafi', text: 'You bought Rafi a new pencil case when his broke.' } }),
+        o('The koperasi only had the one with a cartoon you both thought was babyish. Rafi used it anyway.', { effects: { happiness: 1 }, money: -10_000 }),
+        o('The koperasi was shut. You spent the break walking back and forth.', { effects: { stress: 1 } }),
+      ], { open: { condition: { kind: 'money', min: 10_000 }, note: 'Open to you: Rp 10.000 to spare' } }),
+    ],
+  },
+  {
+    id: 'child-lomba-agustus', kind: 'choice', stages: ['child'], weight: 3,
+    title: 'Lomba 17 Agustus',
+    text: 'The red-and-white flags are up all over the kampung, and the committee is calling kids to the field. The prizes are on a table: notebooks, a plastic bucket and one big bag of snacks.',
+    actions: [
+      act('karung', 'Join the sack race', 60, [
+        o('You hopped like a champion and crossed the line first. The bucket is yours, and so is the cheering.', { effects: { happiness: 4, reputation: 2, health: 1 }, memory: { id: 'lomba-prize', text: 'You won a prize at the 17 Agustus lomba.' } }),
+        o('You came third. Your knees are scraped and you have a notebook.', { effects: { happiness: 3, health: -1 } }),
+        o('You fell over at the second hop. Everyone cheered anyway, and you got a free es teh.', { effects: { happiness: 1, health: -1 } }),
+      ]),
+      act('kerupuk', 'Eat the kerupuk on the string', 65, [
+        o('No hands, no problem. You finished first, and brushed crumbs off your shirt like it was nothing.', { effects: { happiness: 4, reputation: 2 }, memory: { id: 'lomba-prize', text: 'You won a prize at the 17 Agustus lomba.' } }),
+        o('The kerupuk swung away from you every time. You got there in the end.', { effects: { happiness: 2 } }),
+        o('You laughed so hard you could not bite. Everyone had a great time.', { effects: { happiness: 2, reputation: -1 } }),
+      ]),
+      act('cheer', 'Stand at the side and cheer', 85, [
+        o('You cheered every team and a few strangers. Someone gave you a cold drink.', { effects: { happiness: 3, stress: -2 } }),
+        o('You enjoyed the show, but wished you had joined in.', { effects: { happiness: 1 } }),
+        o('The sun was hot and the shade was far. You went home sticky and sleepy.', { effects: { happiness: -1 } }),
+      ]),
+      act('tarik', 'Lead your side in the tug of war', 60, [
+        o('You shouted "satu, dua, tiga!" and the whole line pulled. The other side landed in the mud.', { effects: { happiness: 5, reputation: 3 }, memory: { id: 'lomba-prize', text: 'You led your side to victory in the 17 Agustus tug of war.' } }),
+        o('Your side lost by a hair. You shook hands anyway.', { effects: { happiness: 2, reputation: 1 } }),
+        o('Your side pulled in three directions. You all ended up in the mud together.', { effects: { happiness: 1, reputation: -1 } }),
+      ], { open: { condition: { kind: 'stat', key: 'reputation', min: 60 }, note: 'Open to you: Reputation 60+' } }),
+    ],
+  },
+  {
+    id: 'se-neighbour-grandson', kind: 'choice', stages: ['senior'], weight: 3,
+    title: 'The neighbour\'s grandson',
+    text: 'Bu Tini\'s grandson is staying next door for the school holidays. He is about seven, and he keeps appearing at your fence to ask what things are.',
+    actions: [
+      act('gasing', 'Teach him to spin a gasing', 65, [
+        o('It took an hour and one broken sandal, then the gasing spun and he screamed with joy. He asks about it every morning.', { effects: { happiness: 4, stress: -2 }, memory: { id: 'taught-gasing', text: 'You taught Bu Tini\'s grandson how to spin a gasing.' } }),
+        o('He spun it twice and then wanted to try something else.', { effects: { happiness: 2 } }),
+        o('You threw the string, and the gasing went into the neighbour\'s chicken coop.', { effects: { happiness: 1, stress: 1 } }),
+      ], { open: { condition: { kind: 'stat', key: 'health', min: 60 }, note: 'Open to you: Health 60+' } }),
+      act('story', 'Tell him what the old days were like', 80, [
+        o('He listened, wide-eyed, to the story of the flooded river and the bicycle. Then he asked if it was true, and you said "mostly".', { effects: { happiness: 3, stress: -2 } }),
+        o('He listened for a while, then asked if you had a phone.', { effects: { happiness: 1 } }),
+        o('You lost your thread halfway through. He waited politely.', { effects: { happiness: -1, stress: 1 } }),
+      ]),
+      act('snack', 'Give him a snack and send him home', 85, [
+        o('A banana fritter bought you ten quiet minutes. He waved from the gate.', { effects: { stress: -1, happiness: 1 } }),
+        o('He took the fritter and came back for another.', { effects: { happiness: 1 } }),
+        o('He dropped the fritter in the yard. The chickens were very pleased.', { effects: { stress: 1 } }),
+      ]),
+      act('shed', 'Show him the old thing in the shed', 75, [
+        o('It turned out to be your first radio. You turned the dial together, and a song crackled out. He stared at it.', { effects: { happiness: 4, smarts: 1 }, memory: { id: 'shed-radio', text: 'You showed Bu Tini\'s grandson your old radio.' } }),
+        o('It was a rusty bicycle pump. He was polite about it.', { effects: { happiness: 1 } }),
+        o('A very confused gecko was living in it. The two of you ran out.', { effects: { happiness: 1, stress: 1 } }),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 60 }, note: 'Open to you: Smarts 60+' } }),
+    ],
+  },
+  {
+    id: 'se-arisan', kind: 'choice', stages: ['senior'], weight: 3,
+    title: 'Your turn for the arisan',
+    text: 'It is your turn to host the neighbourhood arisan. Twelve people will arrive at four, and the kettle is not what it used to be.',
+    actions: [
+      act('host', 'Host it properly, with pisang goreng', 70, [
+        o('The whole street came, ate everything, and stayed until dark. Bu Wati said it was the best arisan of the year.', { effects: { happiness: 4, reputation: 3 }, money: -50_000, memory: { id: 'hosted-arisan', text: 'You hosted the neighbourhood arisan and everyone stayed until dark.' } }),
+        o('The pisang goreng ran out first, and everyone laughed about it.', { effects: { happiness: 2, reputation: 1 }, money: -50_000 }),
+        o('The oil was too hot, the fritters were black, and the neighbours were kind about it.', { effects: { stress: 2, reputation: -1 }, money: -50_000 }),
+      ]),
+      act('tea', 'Serve only tea and kerupuk', 80, [
+        o('Nobody minded. The talk was good, and you saved your money.', { effects: { happiness: 2, stress: -1 } }),
+        o('A few people looked at the empty plate and said nothing.', { effects: { happiness: 1 } }),
+        o('Bu Wati asked about the snacks, loudly. You heard about it for a month.', { effects: { reputation: -2, stress: 2 } }),
+      ]),
+      act('swap', 'Swap turns with Bu Sri', 75, [
+        o('Bu Sri was delighted, and said you were always the kindest. Next month she brought you sambal.', { effects: { reputation: 2, stress: -2 } }),
+        o('Bu Sri agreed, a little reluctantly.', { effects: { stress: -1 } }),
+        o('Bu Sri had already swapped with someone else. Now you are hosting two months running.', { effects: { stress: 2 }, money: -50_000 }),
+      ], { open: { condition: { kind: 'stat', key: 'reputation', min: 60 }, note: 'Open to you: Reputation 60+' } }),
+      act('kitty', 'Put in your share and hope your name is drawn', 40, [
+        o('The paper with your name came out of the jar, and the whole street clapped. The kitty is yours this month.', { effects: { happiness: 5 }, money: 300_000 }),
+        o('Someone else won. You paid in, ate a lot of cake and went home happy.', { effects: { happiness: 2 }, money: -50_000 }),
+        o('Someone else won, and the winner is your neighbour who always wins.', { effects: { happiness: -1, stress: 1 }, money: -50_000 }),
+      ], { open: { condition: { kind: 'money', min: 50_000 }, note: 'Open to you: Rp 50.000 for your share' } }),
+    ],
+  },
+]
+
 const newsItem = (id: string, title: string, text: string, news: Partial<Outcome> = {}): EventDef =>
   ({ id, kind: 'news', stages: LATE, weight: 2, title, text, news: { text, ...news } })
 
@@ -729,7 +906,7 @@ const family: EventDef[] = [
     news: { text: 'You and {spouse} celebrated the years together with fried tempeh and a very long nap.', effects: { happiness: 2 }, closeness: { spouse: 3 } },
   },
   {
-    id: 'child-late-night', kind: 'choice', stages: FAMILY_STAGES, weight: 3, cast: { child: 'child' },
+    id: 'child-late-night', kind: 'choice', stages: FAMILY_STAGES, weight: 3, cast: { child: { relation: 'child', minAge: 6 } }, // a baby cannot sit up and talk
     title: 'A late night with {child}', text: 'It is late, and {child} is still up and wants your company.',
     actions: [
       act('talk', 'Sit and talk', 80, [
@@ -833,4 +1010,4 @@ const jobNews: EventDef[] = [
   workNews('news-work-praise', 'A kind word', 'A customer wrote to say you were helpful. Your boss read it out in the morning meeting.', { effects: { reputation: 3, happiness: 3 } }),
 ]
 
-export const events: EventDef[] = [...choices, ...news, ...jobNews, ...lifeNews, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]
+export const events: EventDef[] = [...choices, ...toneSample, ...news, ...jobNews, ...lifeNews, ...lifeChoices, ...people, propose, weddingEvent, ...family, afterSmp, promotion]

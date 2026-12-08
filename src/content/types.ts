@@ -109,7 +109,7 @@ export interface EventDef {
   big?: boolean
   repeat?: true // may be drawn again in a later year
   when?: Condition[]
-  cast?: Record<string, Relation> // roles to fill, e.g. { friend: 'friend' }
+  cast?: Record<string, Relation | { relation: Relation; minAge: number }> // roles to fill, e.g. { friend: 'friend' }; minAge keeps younger people out of the role
   art?: string // banner key in the art manifest; defaults to the event id
   title: string
   text: string

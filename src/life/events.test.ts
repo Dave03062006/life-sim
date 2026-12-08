@@ -268,6 +268,14 @@ describe('family events', () => {
     expect(win!.entry.text).toBe(`${born.name} was born.`)
     expect(results.filter((r) => r.tier !== 'success').every((r) => r.life.people.length === life.people.length)).toBe(true)
   })
+  it('never casts a child younger than the minimum age', () => {
+    const kid = (id: string, age: number): Person => ({ id, name: id, relation: 'child', gender: 'male', age, closeness: 80 })
+    const late = real.find((e) => e.id === 'child-late-night')!
+    const only = packOf([late])
+    const picks = (people: Person[]) => Array.from({ length: 30 }, (_, i) => drawEvents({ ...testLife({ age: 40, people: [...testLife().people, ...people] }), rng: i + 1 }, only).pendingEvents.map((e) => e.cast.child))
+    expect(picks([kid('baby', 1)]).flat()).toEqual([])
+    expect(new Set(picks([kid('baby', 1), kid('big', 8)]).flat())).toEqual(new Set(['big']))
+  })
   it('lets a repeat event come back in a later year, but only once a year', () => {
     const only = packOf([choice('again', { repeat: true })])
     const first = drawEvents(testLife(), only)
