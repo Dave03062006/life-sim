@@ -30,7 +30,7 @@ export function Rail({ life }: { life: Life }) {
   const last = useLastChanges()
   const status = schoolLabel(life) ?? jobLabel(life)
   const pack = packFor(life.country)
-  const ill = knownIllnesses(life)
+  const ill = knownIllnesses(life).filter((i) => pack.illnesses.some((d) => d.id === i.id))
   // a floating number beside each changed stat, rising and fading (the .delta rise animation)
   const delta = (key: StatKey | 'money') => {
     const change = last.n ? last.entry?.changes.find((c) => c.key === key) : undefined
@@ -65,7 +65,7 @@ export function Rail({ life }: { life: Life }) {
             {ill.map((i) => (
               <span key={i.id} className="chip">
                 {pack.illnesses.find((d) => d.id === i.id)?.name}
-                {i.treated && i.treated !== 'cured' && ` · ${i.treated}`}
+                {i.treated && ` · ${i.treated}`}
               </span>
             ))}
           </p>

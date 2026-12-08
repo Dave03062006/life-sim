@@ -42,9 +42,10 @@ const symptomatic = (life: Life, pack: ContentPack): [Illness, IllnessDef][] =>
     return def && i.treated === null && !silentNow(def, i) ? [[i, def]] : []
   })
 
-export function applySymptoms(life: Life, pack: ContentPack): Life {
+export function applySymptoms(life: Life, pack: ContentPack, skip: string[] = []): Life {
   const sum = new Map<StatKey, number>()
   for (const [i, def] of symptomatic(life, pack)) {
+    if (skip.includes(i.id)) continue
     for (const [key, delta] of Object.entries(def.stages[i.stage]?.symptoms ?? {}) as [StatKey, number][]) sum.set(key, (sum.get(key) ?? 0) + delta)
   }
   const next = applyChanges(life, [...sum].map(([key, delta]): Change => ({ key, delta })))
@@ -70,7 +71,8 @@ export function discover(life: Life, pack: ContentPack, how: 'check-up' | 'sympt
   return texts.length === 0 ? life : { ...next, journal: [...next.journal, ...texts.map((t) => entry(life, t))] }
 }
 
-export const knownIllnesses = (life: Life): Illness[] => life.illnesses.filter((i) => i.known)
+/** Known and not cured: a cured illness is gone from view until the year closes. */
+export const knownIllnesses = (life: Life): Illness[] => life.illnesses.filter((i) => i.known && i.treated !== 'cured')
 
 /** Energy cut by untreated symptoms; easing, control and cure all stop it (Ruling 5). */
 export function illnessEnergy(life: Life, pack: ContentPack): number {
@@ -99,17 +101,17 @@ export function applyIllnessMods(life: Life, pack: ContentPack, m: Modifiers): v
 
 /** The yearly death chance for one illness this year: care changes which roll applies. */
 function deathChance(life: Life, i: Illness, def: IllnessDef): number {
-  if (i.treated === 'controlled') return def.treated.die
+  if (i.treated === 'controlled' || i.treated === 'cured') return def.treated.die
   if (def.kind === 'long') return def.stages[i.stage]?.death ?? 0
   return def.untreated?.die.find(([from]) => life.age >= from)?.[1] ?? 0
 }
 
-/** One roll per illness, cured ones skipped (they are gone). Returns the name of the first that kills; hidden ones roll too. */
+/** One roll per illness; cured and controlled ones roll their treated chance. Returns the name of the first that kills; hidden ones roll too. */
 export function illnessDeath(life: Life, pack: ContentPack, rng: Rng): string | null {
   let cause: string | null = null
   for (const i of life.illnesses) {
     const def = defOf(pack, i)
-    if (!def || i.treated === 'cured') continue
+    if (!def) continue
     if (rng.next() < deathChance(life, i, def)) cause ??= def.name
   }
   return cause

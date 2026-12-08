@@ -563,7 +563,8 @@ The first screen loads only its own skin's art. Mini-games and the art for other
 31. The illness model (Plan 6): each condition has a short or long kind, onset chances by age, optional risk factors and a vaccine, stages with stat and energy effects and a mini-game effect, untreated and treated outcomes, treatments (home, puskesmas or hospital, with cost, energy and a cure, control or ease effect, some limited to stages) and sources.
 32. BPJS covers treatment in full. Under 18 the family pays. Treatment prices are game figures (e.g. Rp 150.000 for a doctor, Rp 5.000.000 for dengue in hospital).
 33. A vaccine halves the yearly onset chance of the conditions it covers.
-34. Symptoms reset each year: an eased illness has none for the rest of the year, and a controlled or cured one stays quiet.
+34. Symptoms reset each year: an eased illness has none for the rest of the year. A controlled one stays quiet for the year it is taken and for the next year's opening (it can be taken again to stay controlled). A cured one is hidden, with no symptoms, effects, energy cut or offers.
+34a. Treated illnesses still carry their sourced treated death chance (`treated.die`) until the year ends: a cured or controlled illness is rolled at Age Up before it is removed (Ruling 7).
 35. Death check order at Age Up: Health 0, then each illness (one roll each), then old age, then accident.
 36. Onset chances are game figures, tuned within a factor of two so the median death lands in 70 to 78: high blood pressure 0.03, diabetes 0.012, heart attack 0.0045, stroke 0.0045, lung cancer 0.0012, breast cancer 0.0015, pneumonia from 65 0.03 (a year). The sourced death and recovery figures were not touched.
 

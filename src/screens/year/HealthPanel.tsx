@@ -14,9 +14,10 @@ export function HealthPanel({ life }: { life: Life }) {
       <h3 id="your-health">Your health</h3>
       {known.map((i) => {
         const def = pack.illnesses.find((d) => d.id === i.id)
+        if (!def) return null
         return (
           <p key={i.id}>
-            <b>{def?.name}</b> {def?.symptoms} {i.treated && i.treated !== 'cured' && NOTE[i.treated]}
+            <b>{def.name}</b> {def.symptoms} {i.treated && i.treated !== 'cured' && NOTE[i.treated]}
           </p>
         )
       })}

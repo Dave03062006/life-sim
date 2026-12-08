@@ -15,9 +15,9 @@ export function oldAgeChance(age: number, health: number | null): number {
 }
 
 /** Checked at Age Up: Health 0, then illness, then old age, then a rare accident. */
-export function deathCause(life: Life, rng: Rng, pack?: ContentPack): string | null {
+export function deathCause(life: Life, rng: Rng, pack: ContentPack): string | null {
   if (life.stats.health <= 0) return CAUSE.health
-  const sick = pack && illnessDeath(life, pack, rng)
+  const sick = illnessDeath(life, pack, rng)
   if (sick) return sick
   if (rng.next() < oldAgeChance(life.age, life.stats.health)) return CAUSE.oldAge
   return rng.next() < ACCIDENT ? CAUSE.accident : null

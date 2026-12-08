@@ -66,9 +66,10 @@ describe('treatment offers', () => {
 })
 
 describe('treating', () => {
-  it('cure removes the illness and charges the price and energy', () => {
+  it('cure marks the illness cured and charges the price and energy', () => {
     const { life, entry } = treat(adult(), 'test-flu', 'surgery', pack)
-    expect(life.illnesses).toEqual([])
+    expect(life.illnesses.map((i) => i.treated)).toEqual(['cured'])
+    expect(treatmentOffers(life, pack)).toEqual([])
     expect(life.money).toBe(5_000_000)
     expect(life.energySpent).toBe(2)
     expect(entry.text).toBe('You were treated for flu and got better.')

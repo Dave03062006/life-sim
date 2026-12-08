@@ -57,7 +57,7 @@ export interface TreatmentDef {
   line?: string // journal text; a plain line by effect when absent
   stages?: number[] // only offered while the illness is at one of these stages
 }
-export interface IllnessStage { death: number; recover?: number; symptoms?: Partial<Record<StatKey, number>>; energy?: number; silent?: boolean }
+export interface IllnessStage { death: number; recover?: number; symptoms?: Partial<Record<StatKey, number>>; energy?: number /* points cut from the energy budget, 0 or more */; silent?: boolean }
 export interface IllnessDef {
   id: string; name: string; kind: 'short' | 'long'
   gender?: Gender                        // breast cancer: female
@@ -68,7 +68,7 @@ export interface IllnessDef {
   minigame?: { label: string; mods: Partial<Modifiers> }
   stages: IllnessStage[]                 // short illnesses have one stage
   untreated?: { die: [fromAge: number, chance: number][]; weaker?: number; weakerEffects?: Partial<Record<StatKey, number>> } // short illnesses only; required for them (content test)
-  treated: { die: number }               // short: chance of death even with care; long: yearly death while controlled
+  treated: { die: number }               // yearly death chance once treated: short (cured), long (controlled or cured), until the year ends
   treatments: TreatmentDef[]
   sources: Source[]
 }

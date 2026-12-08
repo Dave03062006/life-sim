@@ -84,8 +84,9 @@ export function openYear(life: Life, pack: ContentPack): Life {
     journal: text ? [...life.journal, { age, kind: 'milestone', text, changes: [] }] : life.journal,
   })
   const dealt = peopleDeaths(aged, rng)
+  const calm = dealt.illnesses.filter((i) => i.treated === 'controlled').map((i) => i.id) // controlled going in: quiet this opening (Ruling 8)
   const reset = { ...dealt, ownWay: life.ownWay || age >= OWN_WAY_AGE, illnesses: dealt.illnesses.map((i) => ({ ...i, treated: null })) }
-  const ill = discover(applySymptoms(catchIllnesses(reset, pack, rng), pack), pack, 'symptoms')
+  const ill = discover(applySymptoms(catchIllnesses(reset, pack, rng), pack, calm), pack, 'symptoms')
   return openSchoolYear({ ...ill, rng: rng.state }, pack)
 }
 

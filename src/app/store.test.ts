@@ -362,7 +362,7 @@ it('treats an illness from begin(treat:...) and saves it', async () => {
   try {
     useApp.setState({ life: testLife({ age: 30, illnesses: [{ id: 'test-flu', since: 29, stage: 0, known: true, treated: null }] }), screen: 'year' })
     app().begin('treat:test-flu:rest')
-    expect(app().life!.illnesses).toEqual([])
+    expect(app().life!.illnesses.map((i) => i.treated)).toEqual(['cured'])
     expect(app().lastResult!.entry.text).toBe('You were treated for flu and got better.')
     await flush()
     expect((await saves.load()).active).toEqual(app().life)

@@ -211,6 +211,9 @@ describe('indonesia careers', () => {
     for (const a of pack.activities.filter((x) => x.buys)) expect({ id: a.id, ok: pack.belongings.some((b) => b.id === a.buys) }).toEqual({ id: a.id, ok: true })
     for (const b of pack.belongings) expect({ id: b.id, ok: b.resale <= b.price }).toEqual({ id: b.id, ok: true })
   })
+  it('never gives a stage a negative energy cut', () => {
+    for (const ill of pack.illnesses) for (const s of ill.stages) expect(s.energy ?? 0).toBeGreaterThanOrEqual(0)
+  })
   it('gives every illness a source, a treatment, descending onset bands, and one stage when short', () => {
     for (const ill of pack.illnesses) {
       expect({ id: ill.id, https: httpsSources(ill) }).toEqual({ id: ill.id, https: true })

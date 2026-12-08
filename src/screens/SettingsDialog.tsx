@@ -70,10 +70,13 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
             {packFor(life?.country ?? 'indonesia').illnesses.map((d) => (
               <li key={d.id}>
                 <b>{d.name}</b>{' '}
-                {d.sources.map((s) => (
-                  <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
-                    {s.title}
-                  </a>
+                {d.sources.map((s, n) => (
+                  <span key={s.url}>
+                    {n > 0 && ' · '}
+                    <a href={s.url} target="_blank" rel="noreferrer">
+                      {s.title}
+                    </a>
+                  </span>
                 ))}
               </li>
             ))}

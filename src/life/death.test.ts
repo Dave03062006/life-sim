@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ContentPack, IllnessDef } from '../content/types'
+import { packFor } from '../content'
 import { createRng } from '../engine/random'
 import { CAUSE, deathCause, oldAgeChance } from './death'
 import { peopleDeaths } from './people'
@@ -21,12 +22,12 @@ describe('death', () => {
 
   it('always ends a life at Health 0', () => {
     for (let seed = 1; seed <= 50; seed++) {
-      expect(deathCause(testLife({ age: 30, stats: { ...testLife().stats, health: 0 } }), createRng(seed))).toBe(CAUSE.health)
+      expect(deathCause(testLife({ age: 30, stats: { ...testLife().stats, health: 0 } }), createRng(seed), packFor('indonesia'))).toBe(CAUSE.health)
     }
   })
 
   it('lets a young healthy life go on', () => {
-    expect(deathCause(testLife(), createRng(1))).toBeNull()
+    expect(deathCause(testLife(), createRng(1), packFor('indonesia'))).toBeNull()
   })
 
   it('takes a grandparent whose first draw lands below their chance', () => {

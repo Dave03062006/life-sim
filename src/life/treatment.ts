@@ -57,8 +57,7 @@ export function treat(life: Life, illnessId: string, treatmentId: string, pack: 
   if (!t || !offer) throw new Error(`no treatment ${illnessId}:${treatmentId}`)
   if (offer.blocked) throw new Error(`${offer.def.id} is blocked: ${offer.blocked}`)
   const done = finishActivity(life, offer.def, GOOD_SCORE)
-  const illnesses = t.effect === 'cure'
-    ? done.life.illnesses.filter((i) => i.id !== illnessId)
-    : done.life.illnesses.map((i) => (i.id === illnessId ? { ...i, treated: t.effect === 'control' ? 'controlled' as const : 'eased' as const } : i))
+  const treated = t.effect === 'cure' ? 'cured' as const : t.effect === 'control' ? 'controlled' as const : 'eased' as const
+  const illnesses = done.life.illnesses.map((i) => (i.id === illnessId ? { ...i, treated } : i))
   return { life: { ...done.life, illnesses }, entry: done.entry }
 }

@@ -114,7 +114,7 @@ const base: ActivityDef[] = [
     stages: GROWN, buys: 'car', requires: [{ kind: 'min-age', age: 17, reason: 'From age 17, with a SIM A licence.' }],
   }),
   a('buy-house', 'money', 'Buy a starter house', 'A small subsidised house on the edge of town. No more rent, no more landlord.', '', 0, -185000000, { happiness: 8, stress: -4 }, 'You bought a house and got the keys.', { stages: GROWN, buys: 'house' }),
-  a('join-bpjs', 'health', 'Join BPJS Kesehatan', 'Kelas 3 health insurance, paid every year. Treatment discounts come later.', '', 0, 0, {}, 'You signed up for BPJS Kesehatan.', {
+  a('join-bpjs', 'health', 'Join BPJS Kesehatan', 'Kelas 3 health insurance, paid every year. BPJS covers your treatment in full.', '', 0, 0, {}, 'You signed up for BPJS Kesehatan.', {
     sets: 'bpjs', requires: [{ kind: 'min-age', age: 18, reason: 'From age 18.' }, { kind: 'no-flag', flag: 'bpjs', reason: 'You are already in BPJS.' }],
   }),
   a('band', 'fun', 'Band rehearsal', 'Guitar with your school band. Happiness and Reputation.', 'tapping', 2, 0, { happiness: 5, reputation: 2 }, 'Your band finally nailed the chorus.'),

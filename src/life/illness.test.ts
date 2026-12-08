@@ -97,6 +97,14 @@ describe('with the year and the check-up', () => {
       'You had been feeling unwell for a while. A doctor said it was type 2 diabetes.',
     ])
   })
+  it('keeps a controlled illness quiet at the opening (Ruling 8), but not an eased one', () => {
+    real.illnesses.push({ ...base, onset: [[0, 0]] })
+    const open = (treated: Illness['treated']) => openYear(testLife({ age: 30, illnesses: [ill('test-flu', { treated })] }), real)
+    const calm = open('controlled')
+    expect(calm.journal.map((e) => e.text)).not.toContain('Being unwell took its toll this year.')
+    expect(open('eased').journal.map((e) => e.text)).toContain('Being unwell took its toll this year.')
+    expect(calm.illnesses[0]?.treated).toBeNull()
+  })
   it('lets a Good check-up find a hidden illness in place of the nothing-new line', () => {
     real.illnesses.push(quiet)
     const checkup = real.activities.find((a) => a.id === 'checkup')!
@@ -123,6 +131,15 @@ describe('ending and dying', () => {
     expect(illnessDeath(lifeWith(ill('test-flu', { known: false, treated: 'eased' })), packOf([dies(1)]), rng())).toBe('Flu')
     expect(illnessDeath(lifeWith(ill('test-flu', { treated: 'cured' })), packOf([dies(1)]), rng())).toBeNull()
     expect(illnessDeath(lifeWith(ill('test-flu', { treated: 'controlled' })), packOf([dies(1)]), rng())).toBeNull()
+  })
+  it('rolls treated.die for a cured illness (Ruling 7), short or long, and removes it at the year end', () => {
+    const risky = { ...dies(0), treated: { die: 1 } }
+    expect(illnessDeath(lifeWith(ill('test-flu', { treated: 'cured' })), packOf([risky]), rng())).toBe('Flu')
+    expect(illnessDeath(lifeWith(ill('test-tb', { treated: 'cured' })), packOf([{ ...tb, treated: { die: 1 } }]), rng())).toBe('Tuberculosis')
+    expect(illnessDeath(lifeWith(ill('test-flu', { treated: 'cured' })), packOf([dies(1)]), rng())).toBeNull()
+    const closed = closeIllnessYear(lifeWith(ill('test-flu', { treated: 'cured' })), packOf([dies(1)]), rng())
+    expect(closed.illnesses).toEqual([])
+    expect(closed.journal).toEqual([])
   })
   it('rolls a long illness at its stage, or at treated.die once controlled', () => {
     expect(illnessDeath(lifeWith(ill('test-tb', { stage: 1 })), packOf([tb]), rng())).toBe('Tuberculosis')

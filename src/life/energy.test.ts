@@ -37,6 +37,10 @@ describe('energy', () => {
   it('shrinks repeats', () => {
     expect([0, 1, 3].map(repeatScale)).toEqual([1, 0.5, 0.25])
   })
+  it('cuts the budget with a real illness', () => {
+    const tb = { id: 'tb', since: 29, stage: 0, known: true, treated: null } as const
+    expect(energyBudget(testLife({ age: 30, illnesses: [tb] }))).toBeLessThan(energyBudget(testLife({ age: 30 })))
+  })
   it('cuts the budget by an illness, still floored', () => {
     const real = packFor('indonesia')
     const saved = [...real.illnesses]

@@ -17,7 +17,7 @@ it('floats the change beside each changed stat when a result applies', () => {
 })
 
 it('badges a known illness, tints the picture while untreated, and ignores a hidden one', () => {
-  const ill = (known: boolean, treated: 'controlled' | null = null) => testLife({ illnesses: [{ id: 'dengue', since: 16, stage: 0, known, treated }] })
+  const ill = (known: boolean, treated: 'controlled' | 'cured' | null = null) => testLife({ illnesses: [{ id: 'dengue', since: 16, stage: 0, known, treated }] })
   const { container, rerender } = render(<Rail life={ill(true)} />)
   expect(screen.getByText('Dengue fever')).toBeTruthy()
   expect(container.querySelector('.scene.ill')).not.toBeNull()
@@ -25,5 +25,7 @@ it('badges a known illness, tints the picture while untreated, and ignores a hid
   expect(screen.getByText('Dengue fever · controlled')).toBeTruthy()
   expect(container.querySelector('.scene.ill')).toBeNull()
   rerender(<Rail life={ill(false)} />)
+  expect(screen.queryByText(/Dengue/)).toBeNull()
+  rerender(<Rail life={ill(true, 'cured')} />)
   expect(screen.queryByText(/Dengue/)).toBeNull()
 })

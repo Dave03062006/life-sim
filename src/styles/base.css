@@ -218,6 +218,7 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 .scrim{position:fixed;inset:0;display:grid;place-items:center;background:var(--scrim);z-index:50}
 .dialog{display:grid;gap:12px;padding:20px 24px;max-width:min(420px,calc(100vw - 32px));color:var(--ink)}
 .dialog h2{margin:0}
+.game .note{margin:0;font-size:13px;color:var(--ink2)}
 .dialog .note{margin:0;font-size:13px;color:var(--ink2)}
 .dialog .field{display:grid;gap:4px}
 .dialog select{font:inherit;color:var(--ink);background:var(--track);border:1px solid var(--hair);border-radius:10px;padding:6px 10px}
