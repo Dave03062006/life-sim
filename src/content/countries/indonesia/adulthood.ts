@@ -12,15 +12,17 @@ const cash = (min: number, why = 'saved') => ({ open: { condition: { kind: 'mone
 const job = { open: { condition: { kind: 'job' as const }, note: 'Open to you: you have a job' } }
 const YA: EventDef['stages'] = ['young-adult']
 const AD: EventDef['stages'] = ['adult']
+const SOLO: EventDef['when'] = [{ kind: 'children', max: 0 }]
 const JOB: EventDef['when'] = [{ kind: 'job' }]
 const news = (stages: EventDef['stages'], id: string, title: string, text: string, n: Partial<Outcome> = {}, more: Partial<EventDef> = {}): EventDef =>
   ({ id, kind: 'news', stages, weight: 2, title, text, news: { text, ...n }, ...more })
+const ARISAN = { id: 'joined-arisan', text: 'You joined the neighbourhood arisan.' }
 const HOME = { id: 'mudik-home', text: 'You made the long trip home for the holiday.' }
 const SALARY = (text: string) => ({ id: 'first-salary', text })
 
 const young: EventDef[] = [
   {
-    id: 'ya-kos-fridge', kind: 'choice', stages: YA, weight: 3,
+    id: 'ya-kos-fridge', kind: 'choice', stages: YA, weight: 3, when: SOLO,
     title: 'Whose yoghurt?',
     text: 'The shared fridge at your kos has a rule: label your food. Your last three snacks vanished anyway, labels and all.',
     actions: [
@@ -43,28 +45,28 @@ const young: EventDef[] = [
   },
   {
     id: 'ya-first-salary', kind: 'choice', stages: YA, weight: 6, when: [{ kind: 'job' }, { kind: 'no-memory', id: 'first-salary' }],
-    title: 'Your first salary',
-    text: 'The money lands in your account and you stare at the number twice. It is yours, every rupiah of it, and everybody seems to have a plan for it.',
+    title: 'Salary day',
+    text: 'Your salary lands in your account and you stare at the number twice. It is yours, every rupiah of it, and everybody seems to have a plan for it.',
     actions: [
       act('family', 'Treat your family to a proper dinner', 80, [
-        o('You ordered too much and nobody complained. Somebody took a photo of the bill "for the memory".', { effects: { happiness: 5, reputation: 1 }, money: -400_000, memory: SALARY('You spent your first salary on a dinner for your family.') }),
-        o('The dinner was lovely, though the wallet looks thin now.', { effects: { happiness: 3 }, money: -400_000, memory: SALARY('You spent your first salary on a dinner for your family.') }),
-        o('The restaurant was packed and the food came an hour late, but the stories were worth it.', { effects: { happiness: 2, stress: 1 }, money: -400_000, memory: SALARY('You spent your first salary on a dinner for your family.') }),
+        o('You ordered too much and nobody complained. Somebody took a photo of the bill "for the memory".', { effects: { happiness: 5, reputation: 1 }, money: -400_000, memory: SALARY('You spent your salary on a dinner for your family.') }),
+        o('The dinner was lovely, though the wallet looks thin now.', { effects: { happiness: 3 }, money: -400_000, memory: SALARY('You spent your salary on a dinner for your family.') }),
+        o('The restaurant was packed and the food came an hour late, but the stories were worth it.', { effects: { happiness: 2, stress: 1 }, money: -400_000, memory: SALARY('You spent your salary on a dinner for your family.') }),
       ], cash(500_000)),
       act('save', 'Put most of it away', 75, [
-        o('You moved it to savings before you could change your mind. Future you sent a thank-you.', { effects: { smarts: 2, stress: -2 }, memory: SALARY('You saved most of your first salary.') }),
-        o('You saved most of it, then bought one very nice pair of shoes.', { effects: { happiness: 2 }, money: -150_000, memory: SALARY('You saved most of your first salary.') }),
-        o('You saved it, and then a friend got engaged and the envelope took half of it.', { effects: { stress: 1 }, memory: SALARY('You saved most of your first salary.') }),
+        o('You moved it to savings before you could change your mind. Future you sent a thank-you.', { effects: { smarts: 2, stress: -2 }, memory: SALARY('You saved most of your salary.') }),
+        o('You saved most of it, then bought one very nice pair of shoes.', { effects: { happiness: 2 }, money: -150_000, memory: SALARY('You saved most of your salary.') }),
+        o('You saved it, and then a friend got engaged and the envelope took half of it.', { effects: { stress: 1 }, memory: SALARY('You saved most of your salary.') }),
       ], stat('smarts', 55)),
       act('self', 'Treat yourself to something nice', 80, [
-        o('A new phone case, a haircut and a plate of sate. You deserved all three.', { effects: { happiness: 5 }, money: -250_000, memory: SALARY('You treated yourself with your first salary.') }),
-        o('The thing you bought was nice, and a little smaller than you pictured.', { effects: { happiness: 2 }, money: -250_000, memory: SALARY('You treated yourself with your first salary.') }),
-        o('You bought it, then saw the same thing cheaper two stalls down.', { effects: { happiness: -1 }, money: -250_000, memory: SALARY('You treated yourself with your first salary.') }),
+        o('A new phone case, a haircut and a plate of sate. You deserved all three.', { effects: { happiness: 5 }, money: -250_000, memory: SALARY('You treated yourself with your salary.') }),
+        o('The thing you bought was nice, and a little smaller than you pictured.', { effects: { happiness: 2 }, money: -250_000, memory: SALARY('You treated yourself with your salary.') }),
+        o('You bought it, then saw the same thing cheaper two stalls down.', { effects: { happiness: -1 }, money: -250_000, memory: SALARY('You treated yourself with your salary.') }),
       ], cash(300_000)),
       act('think', 'Leave it in the account for a week and think', 80, [
-        o('A week of window-shopping in your head saved you from three bad ideas. You chose well.', { effects: { smarts: 1, stress: -1 }, memory: SALARY('You took your time deciding what to do with your first salary.') }),
-        o('You thought about it, and the money mostly stayed where it was.', { effects: { stress: -1 }, memory: SALARY('You took your time deciding what to do with your first salary.') }),
-        o('By Friday a friend had borrowed half of it, and the rest vanished into small things.', { effects: { stress: 2 }, memory: SALARY('You took your time deciding what to do with your first salary.') }),
+        o('A week of window-shopping in your head saved you from three bad ideas. You chose well.', { effects: { smarts: 1, stress: -1 }, memory: SALARY('You took your time deciding what to do with your salary.') }),
+        o('You thought about it, and the money mostly stayed where it was.', { effects: { stress: -1 }, memory: SALARY('You took your time deciding what to do with your salary.') }),
+        o('By Friday a friend had borrowed half of it, and the rest vanished into small things.', { effects: { stress: 2 }, memory: SALARY('You took your time deciding what to do with your salary.') }),
       ]),
     ],
   },
@@ -120,12 +122,12 @@ const young: EventDef[] = [
   {
     id: 'ya-arisan', kind: 'choice', stages: YA, weight: 3,
     title: 'Join the arisan?',
-    text: 'The people at the office run an arisan, with a monthly pot and a lot of gossip. Somebody asks if you want a spot on the list.',
+    text: 'The neighbours run an arisan, with a monthly pot and a lot of gossip. Somebody asks if you want a spot on the list.',
     actions: [
       act('join', 'Join with a monthly share', 70, [
-        o('Your name was drawn in the second round. The pot arrived just before payday, and you felt rich for a week.', { effects: { happiness: 4, reputation: 1 }, money: 500_000 }),
-        o('Your turn is still months away, but the monthly lunches are worth it.', { effects: { happiness: 2 }, money: -100_000 }),
-        o('Your turn came last. You kept saving, and the coffee at the meetings was very good.', { effects: { stress: 1 }, money: -100_000 }),
+        o('Your name was drawn in the second round. The pot arrived just before payday, and you felt rich for a week.', { effects: { happiness: 4, reputation: 1 }, money: 500_000, memory: ARISAN }),
+        o('Your turn is still months away, but the monthly lunches are worth it.', { effects: { happiness: 2 }, money: -100_000, memory: ARISAN }),
+        o('Your turn came last. You kept saving, and the coffee at the meetings was very good.', { effects: { stress: 1 }, money: -100_000, memory: ARISAN }),
       ], cash(200_000, 'for the first share')),
       act('thanks', 'Say thanks, maybe next year', 80, [
         o('They nodded, and you kept your wallet and your weekends.', { effects: { stress: -1 } }),
@@ -200,13 +202,13 @@ const young: EventDef[] = [
       ], cash(40_000, 'to spare')),
       act('call', 'Call your cousin for help', 70, [
         o('Your cousin arrived with a spare plug, a grin and a lecture. The engine started on the first try.', { effects: { happiness: 2 } }),
-        o('Your cousin said he was far away, but he stayed on the phone while you waited.', { effects: { stress: 2 } }),
+        o('Your cousin was far away, but stayed on the phone while you waited.', { effects: { stress: 2 } }),
         o('Your cousin did not pick up. You waited in the shade with an iced tea.', { effects: { stress: 2 } }),
       ]),
     ],
   },
   {
-    id: 'ya-flood-kos', kind: 'choice', stages: YA, weight: 3,
+    id: 'ya-flood-kos', kind: 'choice', stages: YA, weight: 3, when: SOLO,
     title: 'Flood season',
     text: 'The rains have been heavy for days, and the water is creeping up the lane toward your kos. Everyone on the ground floor is looking nervous.',
     actions: [
@@ -228,7 +230,7 @@ const young: EventDef[] = [
     ],
   },
   {
-    id: 'ya-neighbour-gas', kind: 'choice', stages: YA, weight: 3,
+    id: 'ya-neighbour-gas', kind: 'choice', stages: YA, weight: 3, when: SOLO,
     title: 'A knock at the door',
     text: 'The neighbour from the next room knocks. Their gas canister has run out, they have guests coming, and could they borrow your stove?',
     actions: [
@@ -321,13 +323,13 @@ const young: EventDef[] = [
 ]
 
 const youngNews: EventDef[] = [
-  news(YA, 'news-ya-power', 'Lights out in the kos', 'The power went out at 8 p.m. The whole kos came out onto the balcony with their phones and shared a bag of keripik.', { effects: { happiness: 2 } }),
+  news(YA, 'news-ya-power', 'Lights out in the kos', 'The power went out at 8 p.m. The whole kos came out onto the balcony with their phones and shared a bag of keripik.', { effects: { happiness: 2 } }, { when: SOLO }),
   news(YA, 'news-ya-payday', 'The payday glow', 'Your salary arrived, and for exactly four hours you felt wealthy. Then the electricity bill arrived too.', { effects: { happiness: 2, stress: 1 } }, { when: JOB }),
   news(YA, 'news-ya-tickets', 'Tickets for the holiday', 'Tickets for the trip home went on sale. The booking page crashed for everyone, and the group chat lit up with complaints.', { effects: { stress: 2 } }),
   news(YA, 'news-ya-pasar', 'A pasar bargain', 'You haggled for ten minutes at the pasar and walked away with a bag of mangoes and a new friend.', { effects: { happiness: 3 }, money: -30_000 }),
-  news(YA, 'news-ya-jemuran', 'Rain on the laundry', 'You left the washing on the line and it rained. The kos neighbour rescued yours, and mentioned it only twice.', { effects: { stress: 1, happiness: 1 } }),
+  news(YA, 'news-ya-jemuran', 'Rain on the laundry', 'You left the washing on the line and it rained. The kos neighbour rescued yours, and mentioned it only twice.', { effects: { stress: 1, happiness: 1 } }, { when: SOLO }),
   news(YA, 'news-ya-farewell', 'A farewell lunch', 'A colleague is moving on, and the whole floor chipped in for a lunch with too much fried chicken.', { effects: { happiness: 3, reputation: 1 } }, { when: JOB }),
-  news(YA, 'news-ya-guitar', 'The kos has a guitarist', 'A new kos-mate plays guitar at night. He is not good yet, but he is enthusiastic.', { effects: { happiness: 1, stress: 1 } }),
+  news(YA, 'news-ya-guitar', 'The kos has a guitarist', 'A new kos-mate plays guitar at night. The playing is not good yet, but the enthusiasm is enormous.', { effects: { happiness: 1, stress: 1 } }, { when: SOLO }),
   news(YA, 'news-ya-ojek', 'A very chatty ojek', 'Your ojek driver told you his whole life story in twelve minutes. You got off a little wiser and slightly late.', { effects: { happiness: 2 }, money: -25_000 }),
   news(YA, 'news-ya-warung', 'A new warung', 'A new warung opened at the end of your lane, with a nasi campur so good you have been three times this week.', { effects: { happiness: 3 }, money: -40_000 }),
   news(YA, 'news-ya-promo', 'A promo you did not need', 'A flash sale lasted exactly one hour. You bought a thing, then wondered what it was for.', { effects: { happiness: 1, stress: 1 }, money: -60_000 }),
@@ -580,9 +582,9 @@ const adult: EventDef[] = [
   {
     id: 'ad-motorbike-bengkel', kind: 'choice', stages: AD, weight: 3,
     title: 'The bengkel',
-    text: 'The motorbike you use most mornings makes a noise like a very small, very angry goat. You have been ignoring it for weeks.',
+    text: 'The motorbike your family shares makes a noise like a very small, very angry goat. Everybody has been ignoring it for weeks, and today it is your turn to ride it.',
     actions: [
-      act('service', 'Take it for a full service', 75, [
+      act('service', 'Take it in for a full service', 75, [
         o('The mechanic found a loose part and a lot of dust. It purrs now, and the morning ride is a pleasure.', { effects: { stress: -2, happiness: 2 }, money: -200_000 }),
         o('The bill was higher than expected, but the goat is gone.', { effects: { stress: 1 }, money: -250_000 }),
         o('The noise was still there, and the mechanic said, "Come back next week."', { effects: { stress: 3 }, money: -250_000 }),
@@ -670,7 +672,7 @@ const adult: EventDef[] = [
 
 const adultNews: EventDef[] = [
   news(AD, 'news-ad-report-card', 'Report card day', '{child} came home with a report card folded into a very small square. It turned out to be quite good.', { effects: { happiness: 3 }, closeness: { child: 3 } }, { cast: { child: { relation: 'child', minAge: 6 } } }),
-  news(AD, 'news-ad-arisan-win', 'Your name is drawn', 'At the arisan, the paper with your name came out of the jar. You went home with a pot of money and a promise to be sensible.', { effects: { happiness: 4 }, money: 500_000 }),
+  news(AD, 'news-ad-arisan-win', 'Your name is drawn', 'At the arisan, the paper with your name came out of the jar. You went home with a pot of money and a promise to be sensible.', { effects: { happiness: 4 }, money: 500_000 }, { when: [{ kind: 'memory', id: 'joined-arisan' }] }),
   news(AD, 'news-ad-ronda-coffee', 'Coffee at the pos kamling', 'On your ronda night, somebody brought a flask of coffee and a bag of fried cassava. It was the nicest shift in months.', { effects: { happiness: 2, reputation: 1 } }),
   news(AD, 'news-ad-flood-over', 'The water goes down', 'The canal fell back to its usual brown trickle. The lane smells of mud, but everyone is out sweeping and chatting.', { effects: { stress: -2, reputation: 1 } }),
   news(AD, 'news-ad-mother-call', '{mother} sends a message', '{mother} sent a photo of her new plants with the caption "Look how big!" You looked at it five times.', { effects: { happiness: 2 }, closeness: { mother: 3 } }, { cast: { mother: 'mother' } }),

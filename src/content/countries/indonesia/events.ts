@@ -1009,7 +1009,7 @@ const lifeChoices: EventDef[] = [
     ],
   },
   {
-    id: 'ya-dishes', kind: 'choice', stages: ['young-adult'], weight: 3,
+    id: 'ya-dishes', kind: 'choice', stages: ['young-adult'], weight: 3, when: [{ kind: 'children', max: 0 }],
     title: 'The dishes pile up',
     text: 'The sink is full and your housemates are all “very busy”. It is your turn, or maybe it is nobody’s.',
     actions: [
