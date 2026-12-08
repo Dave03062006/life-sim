@@ -221,11 +221,13 @@ const memory = { id: 'covered-friend', age: 15, text: 'You covered for Dewi.', p
 const remember = choice('remember', { cast: { friend: 'friend' }, recall: { memory: 'covered-friend', text: 'x' } })
 describe('memories and age gates', () => {
   const two = [friend('p-8', 'Ayu'), friend('p-9', 'Dewi')]
-  it('casts the friend a memory names', () => {
+  it('casts the friend a memory names, and nobody if they are gone', () => {
     for (let seed = 1; seed <= 30; seed++) {
       const life = testLife({ rng: seed, people: [...testLife().people, ...two], memories: [memory] })
       expect(drawEvents(life, packOf([remember])).pendingEvents.map((p) => p.cast.friend)).toEqual(['p-9'])
     }
+    const gone = testLife({ people: [...testLife().people, two[0]!], memories: [memory] })
+    expect(drawEvents(gone, packOf([remember])).pendingEvents).toEqual([])
   })
   it('checks the age condition', () => {
     const gated = packOf([choice('only-15', { when: [{ kind: 'age', min: 15, max: 15 }] })])

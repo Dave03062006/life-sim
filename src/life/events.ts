@@ -38,6 +38,14 @@ function fits(life: Life, p: Person, role: NonNullable<EventDef['cast']>[string]
   return relation !== 'crush' || (CRUSH_GENDER[life.interest ?? 'none'] as readonly string[]).includes(p.gender)
 }
 
+/** A held memory with people: all gone blocks casting; someone alive of the role's relation limits the role to them; otherwise it leaves the role free. */
+function allows(life: Life, people: string[], p: Person): boolean {
+  if (people.length === 0) return true
+  const alive = people.map((id) => personById(life, id)).filter((q) => q !== undefined)
+  if (alive.length === 0) return false
+  return !alive.some((q) => q.relation === p.relation) || alive.some((q) => q.id === p.id)
+}
+
 /** Each role picks uniformly among fitting people not already cast; null if any role cannot be filled. */
 function castFor(life: Life, ev: EventDef, rng: Rng | null): Record<string, string> | null {
   const cast: Record<string, string> = {}
@@ -49,7 +57,7 @@ function castFor(life: Life, ev: EventDef, rng: Rng | null): Record<string, stri
   const held = life.memories.filter((m) => ids.includes(m.id))
   for (const [role, relation] of Object.entries(ev.cast ?? {})) {
     const pool = life.people.filter((p) => fits(life, p, relation) && !Object.values(cast).includes(p.id) &&
-      held.every((m) => m.people.includes(p.id) || !m.people.some((id) => personById(life, id)?.relation === p.relation)))
+      held.every((m) => allows(life, m.people, p)))
     if (pool.length === 0) return null
     // without an rng (the eligibility check) take the first: pools are per relation, so any pick fills the same
     cast[role] = (rng ? rng.pick(pool) : pool[0]!).id
