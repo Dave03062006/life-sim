@@ -141,7 +141,7 @@ describe('indonesia events', () => {
     expect(events.filter((e) => e.news && (Object.values(e.news.effects ?? {}).some((v) => Math.abs(v) > 8) || Math.abs(e.news.money ?? 0) > 500_000))).toEqual([])
   })
   it('limits crush events to late teens and rare draws, and adds crushes only in romance actions', () => {
-    expect(events.filter((e) => Object.values(e.cast ?? {}).includes('crush') && (!e.stages.includes('late-teen') || e.weight > 2))).toEqual([])
+    expect(events.filter((e) => Object.values(e.cast ?? {}).map((v) => (typeof v === 'string' ? v : v.relation)).includes('crush') && (!e.stages.includes('late-teen') || e.weight > 2))).toEqual([])
     expect(outcomes.filter(({ a, o }) => o.addPerson?.relation === 'crush' && !a.romance)).toEqual([])
     expect(outcomes.filter(({ o }) => o.addPerson?.relation === 'crush')).not.toHaveLength(0)
   })

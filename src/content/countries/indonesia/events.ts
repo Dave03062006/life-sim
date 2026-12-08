@@ -430,7 +430,7 @@ const toneSample: EventDef[] = [
         o('You were almost asleep when a cousin sneezed. Back to square one.', { effects: { happiness: -1 } }),
       ]),
       act('smile', 'Give your best gummy smile', 85, [
-        o('Every auntie in the room said you were the most handsome baby in the family. They say it to all of them, but still.', { effects: { happiness: 4, reputation: 1 }, closeness: { grandparent: 4 } }),
+        o('Every auntie in the room said you were the cutest baby in the family. They say it to all of them, but still.', { effects: { happiness: 4, reputation: 1 }, closeness: { grandparent: 4 } }),
         o('You smiled, and someone pinched your cheek. It was a fair price.', { effects: { happiness: 2 } }),
         o('You smiled, then drooled on a very nice batik shirt.', { effects: { happiness: 1 } }),
       ], { open: { condition: { kind: 'stat', key: 'looks', min: 60 }, note: 'Open to you: Looks 60+' } }),
@@ -446,7 +446,7 @@ const toneSample: EventDef[] = [
         o('You wobbled, grumbled, and the weight went in the book.', { effects: { stress: 1 }, closeness: { mother: 2 } }),
         o('You kicked the whole time. Bu Kader read the scale on the third try.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
       ]),
-      act('wail', 'Wail at the nurse and her needle', 80, [
+      act('wail', 'Wail at the whole scene', 80, [
         o('You wailed so loudly that three other babies joined in. {mother} was proud, in a tired way.', { effects: { stress: 2 }, closeness: { mother: 3 } }),
         o('A short wail, a big sniff, and it was over. {mother} gave you a long cuddle.', { effects: { stress: 1, health: 1 }, closeness: { mother: 3 } }),
         o('You wailed until the end of the queue. You got a sticker, and no peace.', { effects: { stress: 3 } }),
@@ -471,7 +471,7 @@ const toneSample: EventDef[] = [
       act('lend', 'Lend him two of your pencils', 80, [
         o('Rafi whispered a thank you and smiled for the first time all morning. At the end of the day, he gave you half his bekal.', { effects: { happiness: 3, reputation: 2 }, memory: { id: 'helped-rafi', text: 'You lent Rafi your pencils when his pencil case broke.' } }),
         o('Rafi nodded and took them. He did not say much, but he remembered.', { effects: { happiness: 1, reputation: 1 } }),
-        o('Your pencils were the short ones. Rafi did not mind, but your teacher did.', { effects: { stress: 1 } }),
+        o('Your pencils were the short chewed ones. Rafi used them anyway, very politely.', { effects: { stress: 1 } }),
       ]),
       act('laugh', 'Laugh along with the others', 70, [
         o('The laughing died out when Bu Ani walked in. Nobody got in trouble, and nobody felt proud.', { effects: { happiness: -1 } }),
@@ -508,7 +508,7 @@ const toneSample: EventDef[] = [
       act('kerupuk', 'Eat the kerupuk on the string', 65, [
         o('No hands, no problem. You finished first, and brushed crumbs off your shirt like it was nothing.', { effects: { happiness: 4, reputation: 2 }, memory: { id: 'lomba-prize', text: 'You won a prize at the 17 Agustus lomba.' } }),
         o('The kerupuk swung away from you every time. You got there in the end.', { effects: { happiness: 2 } }),
-        o('You laughed so hard you could not bite. Everyone had a great time.', { effects: { happiness: 2, reputation: -1 } }),
+        o('You laughed so hard you could not bite. Everyone had a great time.', { effects: { happiness: 2 } }),
       ]),
       act('cheer', 'Stand at the side and cheer', 85, [
         o('You cheered every team and a few strangers. Someone gave you a cold drink.', { effects: { happiness: 3, stress: -2 } }),
