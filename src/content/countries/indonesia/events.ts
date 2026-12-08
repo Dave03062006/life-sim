@@ -597,6 +597,7 @@ const news: EventDef[] = [
 const stageNews = (stage: EventDef['stages'][number], id: string, title: string, text: string, news: Partial<Outcome> = {}): EventDef =>
   ({ id, kind: 'news', stages: [stage], weight: 2, title, text, news: { text, ...news } })
 
+const withAge = (min: number, e: EventDef): EventDef => ({ ...e, when: [{ kind: 'age', min }] })
 const lifeNews: EventDef[] = [
   stageNews('baby', 'news-baby-laugh', 'Your first big laugh', 'You laughed out loud at a sneezing cat. Your mother laughed so hard she had to sit down.', { effects: { happiness: 3 } }),
   stageNews('baby', 'news-baby-cold', 'A runny nose', 'You caught a small cold. Your parents took turns carrying you around the house all night.', { effects: { health: -2, happiness: -1 } }),
@@ -658,7 +659,7 @@ const earlyBaby: EventDef[] = [
         o('You floated happily in the warm water, and fell asleep on the way to your bed.', { effects: { stress: -3, health: 1 }, closeness: { mother: 3 } }),
         o('You enjoyed it right up to the towel.', { effects: { stress: -1 } }),
         o('You enjoyed it until the water went cold. Then you complained loudly.', { effects: { stress: 1 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'health', min: 60 }, note: 'Open to you: Health 60+' } }),
       act('howl', 'Howl as if it were the sea', 80, [
         o('You howled the whole bath. By the end {mother} had sung four songs and you were calm.', { effects: { stress: -1 }, closeness: { mother: 3 } }),
         o('You howled, you got dressed, you stopped. Mystery.', { effects: { stress: 1 } }),
@@ -675,7 +676,7 @@ const earlyBaby: EventDef[] = [
         o('Bu Tini the vegetable seller gave {mother} a free bunch of kangkung "for the cutie". It was a good deal.', { effects: { happiness: 3, reputation: 1 }, closeness: { mother: 3 } }),
         o('You waved, they waved, and {mother} had a long chat she did not plan for.', { effects: { happiness: 2 } }),
         o('You waved at a chicken in a cage. The chicken did not wave back.', { effects: { happiness: 1 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'looks', min: 60 }, note: 'Open to you: Looks 60+' } }),
       act('nap', 'Sleep through the whole market', 75, [
         o('The noise, the smells and the haggling rocked you to sleep. You woke up at home, with a wet patch of drool on {mother}\'s shirt.', { effects: { stress: -3, health: 1 }, closeness: { mother: 3 } }),
         o('You slept until the fish stall, then woke up to its smell.', { effects: { stress: 1 } }),
@@ -707,7 +708,7 @@ const earlyBaby: EventDef[] = [
         o('One lap round the room and you were gone. {mother} tiptoed to bed like a thief.', { effects: { stress: -3, health: 1 }, closeness: { mother: 3 } }),
         o('You dozed off, then woke up the moment you were laid down.', { effects: { stress: 1 } }),
         o('You dozed, woke, and the whole song started over.', { effects: { stress: 2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'health', min: 60 }, note: 'Open to you: Health 60+' } }),
     ],
   },
 ]
@@ -715,7 +716,7 @@ const earlyBabyNews: EventDef[] = [
   stageNews('baby', 'news-baby-tooth', 'The first tooth', 'A small white tooth poked through your gum. Your mother checked it with her finger and told the whole family on the phone.', { effects: { happiness: 2, health: -1 } }),
   stageNews('baby', 'news-baby-roll', 'You rolled over', 'You rolled over on the mat and could not roll back. Everyone clapped. You complained about it for a while.', { effects: { happiness: 3, health: 1 } }),
   stageNews('baby', 'news-baby-lullaby', 'The lullaby', 'Your grandmother hummed the same old lullaby she once hummed to your mother. You were asleep by the second line.', { effects: { stress: -3, happiness: 2 } }),
-  stageNews('baby', 'news-baby-steps', 'Three wobbly steps', 'You pulled yourself up on the sofa and let go. Three steps later you sat down hard, and the whole house cheered.', { effects: { happiness: 4, health: 1 } }),
+  withAge(1, stageNews('baby', 'news-baby-steps', 'Pulling up', 'You pulled yourself up on the sofa and stood there, wobbling and very proud. You sat down hard, and the whole house cheered.', { effects: { happiness: 4, health: 1 } })),
 ]
 const earlyChild: EventDef[] = [
   {
@@ -782,7 +783,7 @@ const earlyChild: EventDef[] = [
         o('You looked inside the rice cooker, the shoe rack and the cat basket. The teddy was in the washing pile.', { effects: { happiness: 3, smarts: 1 }, closeness: { mother: 2 } }),
         o('You found a lot of things, but not the teddy. {mother} found it in the morning.', { effects: { stress: 1 } }),
         o('You emptied a cupboard and fell asleep in the pile.', { effects: { stress: 1 }, closeness: { mother: 1 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 55 }, note: 'Open to you: Smarts 55+' } }),
       act('wail', 'Wail until it is found', 80, [
         o('Your wail brought a neighbour with a torch. The teddy was in the garden.', { effects: { stress: 1, happiness: 2 } }),
         o('You wailed until {mother} found you an old sock to hold. It had to do.', { effects: { stress: 1 }, closeness: { mother: 2 } }),
@@ -791,7 +792,7 @@ const earlyChild: EventDef[] = [
       act('sub', 'Accept a new bedtime friend', 75, [
         o('{mother} gave you her old scarf. You named it Kain and slept like a log.', { effects: { stress: -2, happiness: 2 }, closeness: { mother: 3 } }),
         o('You took the substitute, sniffed it, and agreed to a trial night.', { effects: { stress: 1 } }),
-        o('You threw it across the room, then took it back. It was too late for the teddy anyway.', { effects: { stress: 2 } }),
+        o('You threw it across the room, then took it back. It still was not the teddy.', { effects: { stress: 2 } }),
       ]),
     ],
   },
@@ -827,7 +828,7 @@ const earlyChild: EventDef[] = [
         o('You held on tight and counted the stalls. {mother} bought you a small jajan, "for being so good".', { effects: { happiness: 3 }, closeness: { mother: 4 } }),
         o('You held on until the balloons. Then you got a bit distracted.', { effects: { happiness: 1 }, closeness: { mother: 1 } }),
         o('You held on so tightly her fingers went numb.', { effects: { stress: 1 }, closeness: { mother: 2 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 55 }, note: 'Open to you: Smarts 55+' } }),
       act('balloon', 'Ask for a balloon', 70, [
         o('{mother} gave in. You were the happiest child in the market until it popped.', { effects: { happiness: 4 }, closeness: { mother: 2 } }),
         o('You asked three times. {mother} said "next time".', { effects: { happiness: -1 } }),
@@ -854,7 +855,7 @@ const earlyChild: EventDef[] = [
         o('Your boat sailed the whole length of the lane. The neighbour\'s boys cheered it to the drain.', { effects: { happiness: 3, smarts: 1, reputation: 1 } }),
         o('It sank at the first corner. You sailed another.', { effects: { happiness: 1 } }),
         o('It sank at once. You were too sad to make another.', { effects: { happiness: -1 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'smarts', min: 55 }, note: 'Open to you: Smarts 55+' } }),
       act('window', 'Draw on the foggy window', 85, [
         o('You drew a house, a sun and a very long cat. {mother} left it there for a week.', { effects: { happiness: 3, smarts: 1 }, closeness: { mother: 2 } }),
         o('You drew a circle, and then your finger got cold.', { effects: { happiness: 1 } }),
@@ -864,14 +865,14 @@ const earlyChild: EventDef[] = [
   },
   {
     id: 'sc-new-sibling', kind: 'choice', stages: BS, weight: 3, cast: { mother: 'mother' }, manners: BABY_MANNERS,
-    title: 'A baby in the house',
-    text: '{mother} came back from the bidan with a small bundle. Visitors are bringing biscuits and cooing at it. Nobody has looked at you in an hour.',
+    title: 'A new baby next door',
+    text: 'The neighbour came back from the bidan with a small bundle. {mother} brought you along to visit, and everyone is cooing at it. Nobody has looked at you in an hour.',
     actions: [
       act('help', 'Offer to help hold the baby', 70, [
         o('You held its tiny foot very carefully. {mother} said you were the best big helper, and you stood up taller.', { effects: { happiness: 4, reputation: 1 }, closeness: { mother: 4 } }),
         o('You were allowed one finger-hold. It gripped back.', { effects: { happiness: 3 }, closeness: { mother: 3 } }),
         o('You tried to lift it up and a cousin rescued everyone.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'happiness', min: 60 }, note: 'Open to you: Happiness 60+' } }),
       act('sulk', 'Sulk under the table', 80, [
         o('You sulked until a plate of kue was slid under the table. Then you came out.', { effects: { happiness: 1 }, closeness: { mother: 2 } }),
         o('You sulked, {mother} found you, and the two of you cuddled in the corner.', { effects: { stress: -1 }, closeness: { mother: 3 } }),
@@ -897,7 +898,7 @@ const earlyChild: EventDef[] = [
       act('hide', 'Hide under the blanket', 75, [
         o('Under the blanket the monster could not find you. You fell asleep hot and happy.', { effects: { stress: -1 } }),
         o('You hid, and started to sweat. The monster won.', { effects: { stress: 2 } }),
-        o('You hid so well that {mother} spent a small scare finding you in the morning.', { effects: { stress: 2 }, closeness: { mother: -1 } }),
+        o('You hid so well that {mother} had a small scare finding you in the morning.', { effects: { stress: 2 }, closeness: { mother: -1 } }),
       ]),
       act('stare', 'Stare it down', 40, [
         o('You stared at it for a long time. It did not move. You told it off and went to sleep proud.', { effects: { happiness: 3, smarts: 1, stress: -2 } }),
@@ -915,7 +916,7 @@ const earlyChild: EventDef[] = [
         o('You ate every leaf. {mother} said you would grow strong, and you flexed in the mirror after.', { effects: { health: 2, happiness: 2 }, closeness: { mother: 3 } }),
         o('You ate half and asked for the tempe back.', { effects: { health: 1 } }),
         o('You ate one leaf and gagged. {mother} gave up for the night.', { effects: { stress: 1 } }),
-      ]),
+      ], { open: { condition: { kind: 'stat', key: 'health', min: 60 }, note: 'Open to you: Health 60+' } }),
       act('hide', 'Hide the leaves under the rice', 75, [
         o('A perfect hiding job. {mother} did not spot it until washing up, and laughed.', { effects: { happiness: 2 }, closeness: { mother: 1 } }),
         o('You hid it, but a green leaf stuck to your cheek.', { effects: { stress: 1 } }),
@@ -932,8 +933,8 @@ const earlyChild: EventDef[] = [
 const earlyChildNews: EventDef[] = [
   stageNews('small-child', 'news-sc-drawing', 'A drawing on the fridge', 'You drew your family as five sticks and a very large sun. It went on the fridge door and stayed there for a year.', { effects: { happiness: 3, smarts: 1 } }),
   stageNews('small-child', 'news-sc-fireflies', 'The fireflies', 'On a warm night you were taken out to the rice field. You saw hundreds of fireflies, and said nothing for a long time.', { effects: { happiness: 3, stress: -2 } }),
-  stageNews('small-child', 'news-sc-sticker', 'A sticker from Bu Guru', 'You tidied all the blocks at TK without being asked. Bu Guru gave you a gold star sticker, and you wore it home.', { effects: { happiness: 3, reputation: 1 } }),
-  stageNews('small-child', 'news-sc-fever', 'A little fever', 'A small fever kept you home for two days. Your mother took your temperature every hour and made you soft porridge.', { effects: { health: -2, happiness: -1 } }),
+  withAge(4, stageNews('small-child', 'news-sc-sticker', 'A sticker from Bu Guru', 'You tidied all the blocks at TK without being asked. Bu Guru gave you a gold star sticker, and you wore it home.', { effects: { happiness: 3, reputation: 1 } })),
+  stageNews('small-child', 'news-sc-fever', 'Too much sun', 'You played on the lapangan until noon without a hat. You came home red and cranky, and a cold drink and a nap fixed it.', { effects: { health: -1, happiness: -1 } }),
   stageNews('small-child', 'news-sc-kite', 'Your first kite', 'Your uncle made you a kite from newspaper and bamboo. It flew for ten seconds, then landed on the neighbour\'s roof.', { effects: { happiness: 3 } }),
   stageNews('small-child', 'news-sc-ice', 'Es lilin on a hot day', 'A neighbour sold es lilin from a cooler for Rp 500. You had two, and a sticky face for the rest of the afternoon.', { effects: { happiness: 3 }, money: -500 }),
 ]

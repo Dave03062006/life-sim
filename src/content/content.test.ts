@@ -125,6 +125,14 @@ describe('indonesia events', () => {
     expect(count('small-child', 'choice')).toBeGreaterThanOrEqual(8)
     expect(count('small-child', 'news')).toBeGreaterThanOrEqual(6)
   })
+  it('keeps TK out of events that can fire before age 4', () => {
+    const early = events.filter((e) => !(e.when ?? []).some((c) => c.kind === 'age' && (c.min ?? 0) >= 4))
+    expect(early.filter((e) => e.stages.some((st) => st === 'baby' || st === 'small-child') && texts(e).some((t) => /bTKb/.test(t))).map((e) => e.id)).toEqual([])
+  })
+  it('opens at least one action to you in every baby and small-child choice event', () => {
+    const early = choices.filter((e) => e.weight > 0 && e.stages.some((st) => st === 'baby' || st === 'small-child'))
+    expect(early.filter((e) => !(e.actions ?? []).some((a) => a.open)).map((e) => e.id)).toEqual([])
+  })
   it('builds every choice event with 2-5 actions and three written outcomes each', () => {
     expect(choices.filter((e) => (e.actions?.length ?? 0) < 2 || (e.actions?.length ?? 0) > 5)).toEqual([])
     expect(outcomes.filter(({ o }) => o.text.length < 5)).toEqual([])
