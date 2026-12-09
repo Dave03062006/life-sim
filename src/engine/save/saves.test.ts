@@ -106,4 +106,18 @@ describe('saves', () => {
     expect(loaded.active).toEqual(testLife())
     expect(loaded.past[0]).toMatchObject({ version: 5, illnesses: [] })
   })
+  it.each([
+    ['people is not a list', { people: 'x' }],
+    ['stats are missing', { stats: null }],
+    ['a stat is out of range', { stats: { ...testLife().stats, health: 999999 } }],
+    ['money is not finite', { money: 1e308 * 10 }],
+    ['age is impossible', { age: 150 }],
+  ])('sets a forged save aside when %s, even with a recomputed checksum', async (_why, patch) => {
+    const file = { version: 5, active: { ...testLife(), ...patch }, past: [] }
+    const store = memoryStore()
+    await store.set('save', { checksum: checksumOf(file), file })
+    expect(await createSaves(store).load()).toEqual(EMPTY_SAVE)
+    expect(await store.get('save-damaged')).toBeDefined()
+    expect(parseSave({ checksum: checksumOf(file), file })).toBeNull()
+  })
 })

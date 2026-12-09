@@ -1,6 +1,7 @@
 import { NAMES } from '../../content/countries/indonesia/names'
 import { startingPeople } from '../../life/people'
 import { schoolForAge } from '../../life/requirements'
+import { STAT_KEYS } from '../../life/stats'
 import type { Gender, Life, Person } from '../../life/types'
 import { createRng } from '../random'
 import { checksumOf } from './checksum'
@@ -44,9 +45,26 @@ function upgrade(file: Record<string, unknown>): SaveFile {
   return { version: 5, active: file.active ? upgradeLife(file.active as Record<string, unknown>) : null, past: past.map(upgradeLife) }
 }
 
+const ARRAYS = ['journal', 'people', 'memories', 'pendingEvents', 'seenEvents', 'spentWith', 'flags', 'belongings', 'illnesses'] as const
+const inRange = (v: unknown, min: number, max: number) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
+
+/** The checksum only spots damage (anyone can recompute it), so an upgraded life must also have a shape the game can run. */
+function isSound(life: Life): boolean {
+  const l = life as unknown as Record<string, unknown>
+  return ARRAYS.every((k) => Array.isArray(l[k])) && isObject(l.stats) && STAT_KEYS.every((k) => inRange((l.stats as Record<string, unknown>)[k], 0, 100))
+    && inRange(l.age, 0, 130) && inRange(l.money, -1e15, 1e15) && inRange(l.energySpent, 0, 1000) && isObject(l.doneThisYear)
+    && typeof l.name === 'string' && typeof l.id === 'string' && (life.people as unknown[]).every((p) => isObject(p) && inRange(p.closeness, 0, 100))
+}
+
 /** Checks the checksum and version, then upgrades; null when the data is not a usable save. */
 export function parseSave(raw: unknown): SaveFile | null {
-  return isValid(raw) ? upgrade(raw.file) : null
+  if (!isValid(raw)) return null
+  try {
+    const file = upgrade(raw.file)
+    return [file.active, ...file.past].every((l) => l === null || isSound(l)) ? file : null
+  } catch {
+    return null // a malformed old life can make the upgrade itself throw
+  }
 }
 
 export function createSaves(store: KeyValueStore): Saves {

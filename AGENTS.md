@@ -68,7 +68,8 @@ Run `npm run check`, `npm test` and `npm run build` before committing.
 - Nothing is copied from BitLife.
 - Scaled effects round half away from zero: `Math.sign(x) * Math.round(Math.abs(x))`.
 - Spec numbers in use: result thresholds 0.25, 0.5, 0.85; result scales 0, 0.5, 1, 1.5; overwork +4 Stress and -2 Health per point; energy budgets 3, 5, 7, 9, 10, 12, 12, 8; minimum budget 2.
-- Saves: IndexedDB database `life-sim`. Settings: localStorage `life-sim-settings`.
+- Saves: IndexedDB database `life-sim`. Settings: localStorage `life-sim-settings`. The checksum only spots damage (anyone can recompute it), so `parseSave` also checks each life's shape and ranges; a save that fails either check is kept aside as `save-damaged`.
+- Debt (`money.ts`): past `DEEP_DEBT` (a year of normal living, Rp 42 juta) a life loses Happiness and Health each year, more the deeper it goes (capped), and is moved to a frugal lifestyle once it pays its own way. The `debt-collector` event comes once a life at that depth.
 
 ## How to add an activity
 
@@ -111,7 +112,7 @@ Add an `EventDef` to `src/content/countries/indonesia/events.ts` (type in `src/c
 
 - `id`, `kind` (`choice` or `news`), `stages`, `weight` (0 turns it off), `big` (at most one big event per age-up), `title`, `text`.
 - `cast`: roles to fill, such as `{ friend: 'friend' }`. Use `{friend}` in any text. A role picks among fitting people not already cast; if one cannot be filled the event does not fire.
-- `when`: conditions that must all hold. Kinds: `stat` (min/max), `memory`, `no-memory`, `money`, `age` (min/max).
+- `when`: conditions that must all hold. Kinds: `stat` (min/max), `memory`, `no-memory`, `money` (min/max; max catches deep debt), `age` (min/max).
 - Choice events have 2-5 `actions`, each with `label`, `chance` (0-100) and outcomes `success`, `mixed`, `fail`. An outcome has text, `effects`, `money`, `closeness` (role to change), `memory` (id and text, saved with the cast's people) and `addPerson` (a new crush, skipped when the romance question is unanswered or says none).
 - `open`: `{ condition, note }` shows an action only when the condition holds. The note says why, for example "Open to you: your choice at 15".
 - `romance: true` on an action needs the romance question answered first. Every choice event keeps at least two actions that are not romance, so nobody is boxed in.

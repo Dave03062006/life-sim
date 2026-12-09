@@ -22,7 +22,7 @@ function holds(life: Life, c: Condition): boolean {
     case 'stat': return life.stats[c.key] >= (c.min ?? 0) && life.stats[c.key] <= (c.max ?? 100)
     case 'memory': return life.memories.some((m) => m.id === c.id)
     case 'no-memory': return !life.memories.some((m) => m.id === c.id)
-    case 'money': return life.money >= c.min
+    case 'money': return (c.min === undefined || life.money >= c.min) && (c.max === undefined || life.money <= c.max)
     case 'job': return life.job !== null
     case 'partnered': return !!spouse(life) || life.people.some((q) => q.relation === 'partner' && q.since !== undefined && life.age - q.since >= c.years)
     case 'children': return children(life).length <= c.max

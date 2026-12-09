@@ -77,7 +77,7 @@ export type Condition =
   | { kind: 'stat'; key: StatKey; min?: number; max?: number }
   | { kind: 'memory'; id: string } // you have this memory
   | { kind: 'no-memory'; id: string }
-  | { kind: 'money'; min: number }
+  | { kind: 'money'; min?: number; max?: number } // max: at most this much, e.g. deep in debt
   | { kind: 'age'; min?: number; max?: number }
   | { kind: 'job' } // you hold a job
   | { kind: 'partnered'; years: number } // a spouse, or a partner for at least `years`

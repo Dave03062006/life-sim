@@ -21,6 +21,10 @@ export const INTEREST = 0.02 // on positive money, with the 'bank' flag
 // BPJS Kesehatan mandiri kelas 3: Rp 42.000/month, Rp 7.000 covered by the government, members pay Rp 35.000 (Perpres 63/2022; bisnis.com 2025-09-01, besaran iuran BPJS Kesehatan)
 export const BPJS_PREMIUM = 420_000
 export const DEBT_STRESS = 5
+// Deep debt: more than a year of normal living costs. Each further year's worth of debt adds a step of harm, up to DEBT_MAX_STEPS.
+export const DEEP_DEBT = 42_000_000
+export const DEBT_MAX_STEPS = 5
+export const DEBT_HARM = { happiness: -2, health: -1 } // per step
 export const LIVING_WITH_FAMILY = 'You live with your family. Costs start with your first full-time job or at 25.'
 
 const BPJS_AGE = 18
@@ -58,7 +62,20 @@ export function closeMoneyYear(life: Life, pack: ContentPack): Life {
     const delta = stress.stats.stress - next.stats.stress
     next = { ...stress, journal: [...stress.journal, { age, kind: 'milestone', text: `You are in debt: ${formatRupiah(next.money)}.`, changes: delta !== 0 ? [{ key: 'stress', delta }] : [] }] }
   }
+  if (next.money < -DEEP_DEBT) next = deepDebt(next)
   return next
+}
+
+/** Deep debt hurts more the deeper it goes, and forces a frugal lifestyle once you pay your own way. */
+function deepDebt(life: Life): Life {
+  const steps = Math.min(DEBT_MAX_STEPS, Math.floor(-life.money / DEEP_DEBT))
+  const after = applyChanges(life, [{ key: 'happiness', delta: DEBT_HARM.happiness * steps }, { key: 'health', delta: DEBT_HARM.health * steps }])
+  const changes: Change[] = (['happiness', 'health'] as const).filter((k) => after.stats[k] !== life.stats[k]).map((k) => ({ key: k, delta: after.stats[k] - life.stats[k] }))
+  const cutBack = life.ownWay && life.lifestyle !== 'frugal'
+  const text = cutBack
+    ? 'The debt is keeping you up at night. You cut back to a frugal lifestyle: cheaper food, no extras.'
+    : 'The debt is keeping you up at night.'
+  return { ...after, lifestyle: cutBack ? 'frugal' : life.lifestyle, journal: [...after.journal, { age: life.age, kind: 'milestone', text, changes }] }
 }
 
 export function setLifestyle(life: Life, lifestyle: Lifestyle): Life {

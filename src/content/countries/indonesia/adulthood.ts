@@ -683,4 +683,34 @@ const adultNews: EventDef[] = [
   news(AD, 'news-ad-gutter', 'The gutter holds', 'You finally fixed the leaking gutter, and the next rainstorm passed without a drip. You stood in the doorway enjoying the sound.', { effects: { stress: -2, happiness: 2 }, money: -50_000 }),
 ]
 
-export const adulthood: EventDef[] = [...young, ...youngNews, ...adult, ...adultNews]
+// Deep debt (more than a year of normal living costs, DEEP_DEBT in life/money.ts) brings a collector to the door once a life.
+// Its money is sized against that debt, so content.test.ts exempts it from the modest-money rule.
+const collector: EventDef = {
+  id: 'debt-collector', kind: 'choice', stages: ['young-adult', 'adult', 'senior'], weight: 8, when: [{ kind: 'money', max: -42_000_000 }],
+  title: 'A knock about the debt',
+  text: 'A man in a leather jacket is at the gate with a clipboard and your name on it. He says he will wait, and he looks like he means it.',
+  actions: [
+    act('pawn', 'Pawn your valuables at Pegadaian', 80, [
+      o('The pawnshop gave a fair price. The man ticked a box, nodded once and left.', { effects: { stress: -3, happiness: -2 }, money: 6_000_000 }),
+      o('The pawnshop offered less than you hoped. It covered part of it, and he said he would be back.', { effects: { stress: -1, happiness: -2 }, money: 3_000_000 }),
+      o('They only took the old watch. He looked at the amount, then at you, and wrote something down.', { effects: { stress: 2, happiness: -2 }, money: 1_000_000 }),
+    ]),
+    act('pinjol', 'Borrow from a loan app to pay him', 60, [
+      o('The loan app paid out in minutes. The man left happy. The app now sends you a reminder every morning.', { effects: { stress: -2 }, money: 5_000_000 }),
+      o('The app paid out, minus a "service fee" you do not remember agreeing to.', { effects: { stress: 1 }, money: 3_000_000 }),
+      o('The app turned you down, then texted everyone in your contacts. Even your old teacher.', { effects: { stress: 5, reputation: -4 } }),
+    ]),
+    act('plan', 'Talk him into a payment plan', 55, [
+      o('He agreed to a monthly plan. You shook hands, and the clipboard went away for now.', { effects: { stress: -4 } }),
+      o('He agreed to a plan with interest that made your eyes water.', { effects: { stress: 1 }, money: -1_000_000 }),
+      o('He did not want a plan. He wanted the money, and he said so loudly enough for the neighbours.', { effects: { stress: 4, reputation: -3 } }),
+    ], job),
+    act('hide', 'Hide and pretend nobody is home', 45, [
+      o('You held your breath behind the curtain. After an hour he left. He will be back, but not today.', { effects: { stress: 2 } }),
+      o('He left, but not before telling the neighbour why he came.', { effects: { stress: 3, reputation: -3 } }),
+      o('He waited until you had to come out for lunch. The whole street watched.', { effects: { stress: 6, reputation: -5, happiness: -3 } }),
+    ]),
+  ],
+}
+
+export const adulthood: EventDef[] = [...young, ...youngNews, ...adult, ...adultNews, collector]

@@ -91,7 +91,7 @@ The art is AI-generated, then converted to WebP by Python scripts in `tools/art/
 - Saves: the browser's IndexedDB, database `life-sim`.
 - Settings: localStorage, key `life-sim-settings`.
 
-Use Export and Import on the title screen to back up or move saves (a file called `life-sim-saves.json`). Nothing leaves your device. A damaged or newer save is kept aside and a fresh game starts.
+Use Export and Import on the title screen to back up or move saves (a file called `life-sim-saves.json`). Nothing leaves your device. A damaged, tampered or newer save is kept aside and a fresh game starts.
 
 ## More
 

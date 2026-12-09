@@ -181,7 +181,7 @@ describe('indonesia events', () => {
     expect(recorded.has('covered-friend')).toBe(true)
   })
   it('keeps effects modest', () => {
-    const big = outcomes.filter(({ e }) => e.id !== 'wedding').filter(({ o }) => Object.values(o.effects ?? {}).some((v) => Math.abs(v) > 8) || Math.abs(o.money ?? 0) > 500_000 || (o.money !== undefined && o.money !== 0 && Math.abs(o.money) < 10_000))
+    const big = outcomes.filter(({ e }) => e.id !== 'wedding' && e.id !== 'debt-collector').filter(({ o }) => Object.values(o.effects ?? {}).some((v) => Math.abs(v) > 8) || Math.abs(o.money ?? 0) > 500_000 || (o.money !== undefined && o.money !== 0 && Math.abs(o.money) < 10_000))
     expect(big).toEqual([])
     expect(events.filter((e) => e.news && (Object.values(e.news.effects ?? {}).some((v) => Math.abs(v) > 8) || Math.abs(e.news.money ?? 0) > 500_000))).toEqual([])
   })

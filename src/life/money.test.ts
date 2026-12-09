@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { packFor } from '../content'
-import { ALLOWANCE, DEBT_STRESS, LIVING_WITH_FAMILY, closeMoneyYear, netWorth, sell, sellBlocked, setLifestyle } from './money'
+import { ALLOWANCE, DEBT_STRESS, DEEP_DEBT, LIVING_WITH_FAMILY, closeMoneyYear, netWorth, sell, sellBlocked, setLifestyle } from './money'
 import { testLife } from './testLife'
 import { energyBudget } from './energy'
 import { closeYear } from './year'
@@ -116,5 +116,28 @@ describe('money', () => {
     expect(joined.flags).toContain('bpjs')
     expect(offer(joined, 'health', 'join-bpjs')?.blocked).toBe('You are already in BPJS.')
     expect(offer(testLife({ age: 17 }), 'health', 'join-bpjs')).toBeUndefined()
+  })
+  it('leaves shallow debt with only the Stress line', () => {
+    const closed = closeMoneyYear(testLife({ ...grown, money: 0 }), pack) // a year's costs: exactly at the limit, not past it
+    expect(closed.lifestyle).toBe('normal')
+    expect(closed.stats.happiness).toBe(testLife().stats.happiness)
+  })
+
+  it('forces a frugal lifestyle and costs Happiness and Health in deep debt', () => {
+    const life = testLife({ ...grown, money: -3 * DEEP_DEBT, stats: { ...testLife().stats, happiness: 60, health: 60 } })
+    const closed = closeMoneyYear(life, pack)
+    expect(closed.lifestyle).toBe('frugal')
+    expect(closed.journal.at(-1)?.text).toContain('frugal lifestyle')
+    // debt after this year's costs: 3 years + 42 juta = 4 steps
+    expect(closed.stats.happiness).toBe(60 - 2 * 4)
+    expect(closed.stats.health).toBe(60 - 1 * 4)
+  })
+
+  it('caps the harm and does not re-announce a lifestyle already frugal', () => {
+    const life = testLife({ ...grown, lifestyle: 'frugal', money: -50 * DEEP_DEBT, stats: { ...testLife().stats, happiness: 60, health: 60 } })
+    const closed = closeMoneyYear(life, pack)
+    expect(closed.stats.happiness).toBe(60 - 2 - 2 * 5) // frugal living, then five steps of debt
+    expect(closed.stats.health).toBe(60 - 1 - 1 * 5)
+    expect(closed.journal.at(-1)?.text).toBe('The debt is keeping you up at night.')
   })
 })

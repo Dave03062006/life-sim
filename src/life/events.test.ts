@@ -66,6 +66,11 @@ describe('drawing events', () => {
     }
     expect(counts).toEqual(new Set([1, 2, 3]))
   })
+  it('draws a money-max event only at or below the limit', () => {
+    const debt = packOf([news('collector', { when: [{ kind: 'money', max: -42_000_000 }] })])
+    expect(drawEvents(testLife({ money: -41_999_999 }), debt).seenEvents).toEqual([])
+    expect(drawEvents(testLife({ money: -42_000_000 }), debt).seenEvents).toEqual(['collector'])
+  })
   it('is the same for the same seed', () => {
     expect(drawEvents(testLife({ rng: 7 }), big)).toEqual(drawEvents(testLife({ rng: 7 }), big))
   })
