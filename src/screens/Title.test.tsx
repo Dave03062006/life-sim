@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { App } from '../app/App'
 import { GAME_NAME, MEDICAL_NOTE } from '../app/name'
 import { exportText } from '../app/backup'
 import { useApp } from '../app/store'
+import { useSettings } from '../engine/settings'
 import { createSaves } from '../engine/save/saves'
 import { memoryStore } from '../engine/save/storage'
 import { testLife } from '../life/testLife'
@@ -36,7 +37,7 @@ it('has no Continue without an active life, and opens the roll', async () => {
   render(<App />)
   expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
   await userEvent.click(screen.getByRole('button', { name: 'Start a life' }))
-  expect(useApp.getState().screen).toBe('new-life')
+  await waitFor(() => expect(useApp.getState().screen).toBe('new-life'))
 })
 
 const upload = (text: string) =>
@@ -94,4 +95,36 @@ it('makes the page and the top bar inert while the import question shows', async
 it('shows the medical note', async () => {
   await boot()
   expect(screen.getByText(MEDICAL_NOTE)).toBeTruthy()
+})
+
+it('opens the cover, then starts a new life', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: false })
+  try {
+    useApp.setState(useApp.getInitialState())
+    await useApp.getState().boot(createSaves(memoryStore()))
+    const newRoll = vi.spyOn(useApp.getState(), 'newRoll')
+    useApp.setState({ newRoll })
+    render(<App />)
+    const btn = screen.getByRole('button', { name: 'Start a life' })
+    fireEvent.click(btn)
+    fireEvent.click(btn)
+    vi.advanceTimersByTime(699)
+    expect(newRoll).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    expect(newRoll).toHaveBeenCalledTimes(1)
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it('starts at once with reduced motion', async () => {
+  useSettings.getState().update({ reducedMotion: 'on' })
+  useApp.setState(useApp.getInitialState())
+  await useApp.getState().boot(createSaves(memoryStore()))
+  const newRoll = vi.spyOn(useApp.getState(), 'newRoll')
+  useApp.setState({ newRoll })
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Start a life' }))
+  expect(newRoll).toHaveBeenCalledTimes(1)
+  useSettings.getState().update({ reducedMotion: 'system' })
 })

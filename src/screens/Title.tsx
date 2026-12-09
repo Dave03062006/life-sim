@@ -1,12 +1,18 @@
 import { DeskLife } from '../ui/desk/DeskLife'
 import { AnimatePresence } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { downloadText, exportText, importText } from '../app/backup'
 import { GAME_NAME, MEDICAL_NOTE } from '../app/name'
 import { useApp } from '../app/store'
 import type { SaveFile } from '../engine/save/saves'
+import { useSettings } from '../engine/settings'
+import { stageOf } from '../life/stages'
+import { scenePath, uiArt } from '../styles/art'
+import { useReducedMotion } from '../ui/useReducedMotion'
 import { ConfirmDialog } from './ConfirmDialog'
 import { TopBar } from './TopBar'
+
+export const COVER_MS = 700
 
 /** Where every visit starts: carry on with the active life, or roll a new one. */
 export function Title() {
@@ -18,12 +24,34 @@ export function Title() {
   const [bad, setBad] = useState(false)
   const pick = useRef<HTMLInputElement>(null)
   const first = useRef<HTMLButtonElement>(null)
+  const skin = useSettings((s) => s.style)
+  const reduced = useReducedMotion()
+  const [opening, setOpening] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => first.current?.focus(), [])
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const start = () => {
+    if (opening) return
+    if (reduced) return newRoll()
+    setOpening(true)
+    timer.current = setTimeout(() => newRoll(), COVER_MS)
+  }
+  const wide = uiArt('start', skin)
+  const tall = uiArt('start-tall', skin)
+  const stand = scenePath(life ? stageOf(life.age).id : 'baby', life?.gender ?? 'female', skin)
+  const room = {
+    '--room': `url("${wide ?? stand}")`,
+    '--room-tall': `url("${tall ?? wide ?? stand}")`,
+  } as CSSProperties
   return (
     <>
       <DeskLife panelOpen={settings || incoming !== null} ladybug={false} />
       <TopBar inert={incoming !== null} />
-      <main className="card screen title" inert={settings || incoming !== null}>
+      <div className={wide ? 'diary-room' : 'diary-room diary-room-blur'} style={room} aria-hidden="true" />
+      <div className="diary-book">
+      <div className="diary-under paper" aria-hidden="true" />
+      <main className={opening ? 'screen title diary-cover opening' : 'screen title diary-cover'} inert={settings || incoming !== null}>
+        <div className="diary-batik" aria-hidden="true" />
         <h1>{GAME_NAME}</h1>
         {life && (
           <p className="note">
@@ -36,16 +64,16 @@ export function Title() {
               Continue
             </button>
           )}
-          <button ref={life ? undefined : first} className={life ? 'ghost' : 'primary'} onClick={() => newRoll()}>
+          <button ref={life ? undefined : first} className={life ? 'ghost' : 'primary'} onClick={start}>
             Start a life
           </button>
+        </div>
+        <div className="diary-tabs">
           {pastCount > 0 && (
             <button className="ghost" onClick={showPast}>
               Past lives ({pastCount})
             </button>
           )}
-        </div>
-        <div className="row">
           <button
             className="ghost"
             onClick={() => {
@@ -83,6 +111,7 @@ export function Title() {
         <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
         <p className="note">{MEDICAL_NOTE}</p>
       </main>
+      </div>
       <AnimatePresence>
       {incoming && (
         <ConfirmDialog

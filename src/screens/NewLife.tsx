@@ -35,7 +35,7 @@ export function NewLife() {
   return (
     <>
       <TopBar />
-      <main className="card screen roll" inert={confirming || settings}>
+      <main className="card screen roll diary-page" inert={confirming || settings}>
         <h1>A new life</h1>
         <div className="fields">
           <label className="field">

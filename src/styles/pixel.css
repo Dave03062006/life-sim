@@ -69,3 +69,6 @@
 [data-style=pixel] .desk-ladybug-fly::after{border-radius:0}
 [data-style=pixel] .desk-corner{animation-timing-function:steps(4,end);box-shadow:none}
 :root[data-style=pixel][data-wind='1'] .dock .age{animation-timing-function:steps(4,end)}
+[data-style=pixel] .diary-cover{border-radius:0}
+[data-style=pixel] .diary-under,[data-style=pixel] .diary-page{border-radius:0}
+[data-style=pixel] .diary-tabs button{border-radius:0}
