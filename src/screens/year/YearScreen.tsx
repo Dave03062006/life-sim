@@ -1,10 +1,8 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { play } from '../../app/sound'
 import { useApp } from '../../app/store'
-import { stageOf } from '../../life/stages'
 import type { CategoryId, Life } from '../../life/types'
 import { MinigameHost } from '../../minigames/Host'
-import { ambientPath } from '../../styles/art'
 import { TopBar } from '../TopBar'
 import { ActivitySheet } from './ActivitySheet'
 import { Birthday } from './Birthday'
@@ -55,7 +53,6 @@ export function YearScreen({ life }: { life: Life }) {
     wasAsking.current = false
     if (!useApp.getState().playing) document.querySelector<HTMLButtonElement>('.dock .age')?.focus() // a mini-game takes focus itself
   }, [asking])
-  const stage = stageOf(life.age)
   const toggle = (id: CategoryId) => {
     if (openCategory !== id) play('open')
     open(openCategory === id ? null : id)
@@ -65,14 +62,8 @@ export function YearScreen({ life }: { life: Life }) {
     ageUp()
   }
 
-  const amb = {
-    '--amb-flat': `url(${ambientPath(stage.id, life.gender, 'flat')})`,
-    '--amb-pixel': `url(${ambientPath(stage.id, life.gender, 'pixel')})`,
-  } as CSSProperties
-
   return (
     <>
-      <div className="amb" style={amb} aria-hidden="true" />
       <TopBar />
       <div className="app" inert={Boolean(playing || lastResult || birthday !== null || settingsOpen || asking || jobBoardOpen)}>
         <Rail life={life} />

@@ -5,9 +5,6 @@
   --good:#14795D;--bad:#C43A30;--on-item:#fff;--good-item:#14795D;--bad-item:#C43A30;--warn:#96590A;--health:#F2674A;--happy:#F2B137;--smarts:#4D5AC7;--looks:#2F9C8C;--minor:#8B90B3;--note-on:var(--happy);
   --flash:#fff;--ill-tint:rgba(120,150,90,.22);--r:24px;--r2:18px;--ease:cubic-bezier(.2,.9,.25,1.15);--dur:.22s}
 
-/* the ambient art depends on the life stage, so the page sets --amb-flat on .amb */
-[data-style=flat] .amb{background-image:var(--amb-flat);filter:saturate(1.4) brightness(1.08)}
-[data-style=flat] .amb::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 15% 0%,rgba(255,255,255,.6),rgba(255,255,255,.15) 60%)}
 [data-style=flat] .card{box-shadow:0 2px 0 rgba(59,42,32,.18),0 14px 30px rgba(40,20,5,.35)}
 [data-style=flat] .seg button[aria-pressed=true]{box-shadow:0 1px 3px rgba(37,42,94,.18)}
 [data-style=flat] .scene{box-shadow:0 14px 30px rgba(40,20,5,.4)}
