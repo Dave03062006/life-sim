@@ -64,7 +64,7 @@
 
 /* desk life, pixel skin: hard edges and stepped motion */
 [data-style=pixel] .desk-leaf-green{border-radius:0;transform:none;clip-path:polygon(0 0,60% 0,100% 40%,100% 100%,40% 100%,0 60%)}
-[data-style=pixel] :is(.desk-ladybug-walk,.desk-ladybug-fly){border-radius:0;image-rendering:pixelated}
+[data-style=pixel] :is(.desk-ladybug-walk,.desk-ladybug-fly){border-radius:0}
 [data-style=pixel] :is(.desk-ladybug-walk,.desk-ladybug-fly)::before{border-radius:0}
 [data-style=pixel] .desk-ladybug-fly::after{border-radius:0}
 [data-style=pixel] .desk-corner{animation-timing-function:steps(4,end);box-shadow:none}

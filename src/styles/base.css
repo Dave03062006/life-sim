@@ -270,6 +270,6 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 .desk-ladybug-fly::after{content:"";position:absolute;left:-8px;top:-4px;width:38px;height:14px;border-radius:50%;background:rgba(255,255,255,.55);z-index:-1}
 :root[data-wind='1'] .dock .age{transform-origin:50% 0;animation:desk-sway 1.2s ease-in-out}
 /* a folded page corner at the journal's top-right that lifts and settles; the journal itself never moves */
-.desk-corner{position:absolute;width:44px;height:44px;transform-origin:100% 0;background:linear-gradient(225deg,transparent 50%,#e9dcc0 50%);box-shadow:-3px 3px 6px rgba(40,20,5,.25);animation:desk-flap 1.2s ease-in-out}
+.desk-corner{opacity:0;position:absolute;width:44px;height:44px;transform-origin:100% 0;background:linear-gradient(225deg,transparent 50%,#e9dcc0 50%);box-shadow:-3px 3px 6px rgba(40,20,5,.25);animation:desk-flap 1.2s ease-in-out}
 @keyframes desk-flap{0%,100%{transform:rotate(0) scale(.6);opacity:0}35%,60%{transform:rotate(-8deg) scale(1);opacity:1}}
 @keyframes desk-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(2deg)}65%{transform:rotate(-2deg)}}
