@@ -60,24 +60,24 @@ export function Title() {
         <main className={opening ? 'screen title diary-cover opening' : 'screen title diary-cover'} inert={settings || incoming !== null || opening}>
           <div className="diary-batik" aria-hidden="true" />
           <div className="diary-label paper">
-          <h1>{GAME_NAME}</h1>
-          {life && (
-            <p className="note">
-              {life.name}, aged {life.age}
-            </p>
-          )}
-          <div className="row">
+            <h1>{GAME_NAME}</h1>
             {life && (
-              <button ref={first} className="primary" onClick={continueLife}>
-                Continue
-              </button>
+              <p className="note">
+                {life.name}, aged {life.age}
+              </p>
             )}
-            <button ref={life ? undefined : first} className={life ? 'ghost' : 'primary'} onClick={start}>
-              Start a life
-            </button>
-          </div>
-          <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
-          <p className="note">{MEDICAL_NOTE}</p>
+            <div className="row">
+              {life && (
+                <button ref={first} className="primary" onClick={continueLife}>
+                  Continue
+                </button>
+              )}
+              <button ref={life ? undefined : first} className={life ? 'ghost' : 'primary'} onClick={start}>
+                Start a life
+              </button>
+            </div>
+            <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
+            <p className="note">{MEDICAL_NOTE}</p>
           </div>
           <div className="diary-tabs">
             {pastCount > 0 && (
