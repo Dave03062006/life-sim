@@ -1,5 +1,6 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MotionGlobalConfig } from 'motion/react'
 import { expect, it, vi } from 'vitest'
 import { App } from '../../app/App'
 import { useApp } from '../../app/store'
@@ -55,7 +56,7 @@ it('answers an event with a what and a how', async () => {
   expect(screen.getByText('Dimas +6', { selector: '.res .chg' }).className).toBe('chg up') // 4 scaled by Bluntly
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Back to your year' }))
   await userEvent.click(screen.getByRole('button', { name: 'Back to your year' }))
-  expect(screen.queryByRole('dialog')).toBeNull()
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(document.querySelector('.app')!.hasAttribute('inert')).toBe(false)
   expect(document.activeElement).toBe(screen.getByRole('button', { name: /Turn 17/ }))
 })
@@ -89,7 +90,7 @@ it('plays an event by keyboard alone', async () => {
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Tell the teacher' }))
   await userEvent.keyboard('{Enter}')
   await userEvent.keyboard('{Escape}')
-  expect(screen.queryByRole('dialog')).toBeNull()
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(document.activeElement).toBe(screen.getByRole('button', { name: /Turn 17/ }))
 })
 
@@ -111,7 +112,7 @@ it('asks who you are interested in, and lets Settings change it', async () => {
   for (const name of ['Men', 'Both', 'Nobody yet']) expect(screen.getByRole('button', { name })).toBeTruthy()
   await userEvent.click(screen.getByRole('button', { name: 'Both' }))
   expect(useApp.getState()).toMatchObject({ askingInterest: false, life: { interest: 'both' } })
-  expect(screen.queryByRole('dialog')).toBeNull()
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(document.activeElement).toBe(screen.getByRole('button', { name: /Turn 17/ }))
 
   await userEvent.click(screen.getByRole('button', { name: 'Settings' }))
@@ -130,3 +131,24 @@ it('says the romance question is not asked yet in Settings', async () => {
   expect(useApp.getState().life!.interest).toBe('men')
   expect(screen.queryByRole('option', { name: 'Not asked yet' })).toBeNull()
 })
+
+const withExits = async (body: () => Promise<void>) => {
+  MotionGlobalConfig.skipAnimations = false
+  try {
+    await body()
+  } finally {
+    MotionGlobalConfig.skipAnimations = true
+  }
+}
+
+it('keeps its text and ignores clicks while it closes, then hands focus to Age Up', () =>
+  withExits(async () => {
+    await start()
+    await userEvent.click(screen.getByRole('button', { name: 'Decide' }))
+    const veil = document.querySelector<HTMLElement>('.veil')!
+    act(() => useApp.getState().closeEvent())
+    expect(screen.getByRole('heading', { name: /The class trip money is missing/ })).toBeTruthy() // still leaving, not blank
+    await waitFor(() => expect(veil.style.pointerEvents).toBe('none'))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(document.activeElement).toBe(document.querySelector('.dock .age'))
+  }))

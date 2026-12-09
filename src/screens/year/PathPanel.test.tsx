@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 import { App } from '../../app/App'
@@ -36,7 +36,7 @@ it('takes a job from the job board, and the rail shows it', async () => {
   await userEvent.click(path.getByRole('button', { name: /^Job board/ }))
   const board = within(screen.getByRole('dialog', { name: /^Job board/ }))
   await userEvent.click(board.getByRole('button', { name: /Shop work/ }))
-  expect(screen.queryByRole('dialog')).toBeNull()
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(useApp.getState().life!.job?.careerId).toBeTruthy()
   expect(within(screen.getByRole('complementary')).getByText('Warung helper')).toBeTruthy()
 })
@@ -60,7 +60,7 @@ it('keeps the sheet on Escape and ignores number keys while the board is open, t
   await userEvent.keyboard('2')
   expect(useApp.getState().openCategory).toBe('school')
   await userEvent.keyboard('{Escape}')
-  expect(screen.queryByRole('dialog')).toBeNull()
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(useApp.getState().openCategory).toBe('school')
   expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Job board/ }))
 })

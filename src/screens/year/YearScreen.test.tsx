@@ -1,6 +1,7 @@
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+import { MotionGlobalConfig } from 'motion/react'
 import { App } from '../../app/App'
 import { useApp } from '../../app/store'
 import { createSaves } from '../../engine/save/saves'
@@ -109,4 +110,20 @@ it('opens Health with your illness and its treatment, and hides unknown ones', a
   expect(screen.getByRole('heading', { name: 'Your health' })).toBeTruthy()
   expect(screen.getAllByText(/Your family pays\./).length).toBeGreaterThan(0)
   expect(screen.queryByText(/Typhoid/)).toBeNull()
+})
+
+it('returns focus to the job board button after the board has left', async () => {
+  await start()
+  act(() => useApp.setState({ life: testLife({ age: 20, school: { ...testLife().school, at: null, done: ['tk', 'sd', 'smp', 'sma'] } }) }))
+  await userEvent.click(screen.getByRole('button', { name: 'Work' }))
+  const btn = screen.getByRole('button', { name: /^Job board/ })
+  MotionGlobalConfig.skipAnimations = false
+  try {
+    await userEvent.click(btn)
+    await userEvent.click(within(screen.getByRole('dialog', { name: /^Job board/ })).getByRole('button', { name: /Close/ }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(document.activeElement).toBe(btn)
+  } finally {
+    MotionGlobalConfig.skipAnimations = true
+  }
 })

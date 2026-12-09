@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 import { App } from '../app/App'
@@ -77,7 +77,7 @@ it('asks before replacing an unfinished life, with focus on keeping it', async (
   expect(within(dialog).getByText('Raka Pratama, aged 16, moves to Past lives as unfinished.')).toBeTruthy()
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Keep playing' }))
   await userEvent.keyboard('{Escape}')
-  expect(screen.queryByRole('dialog')).toBeNull()
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(useApp.getState()).toMatchObject({ screen: 'new-life', confirmAbandon: false })
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Start' }))
   await userEvent.click(screen.getByRole('button', { name: 'Start' }))
