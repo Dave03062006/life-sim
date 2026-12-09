@@ -60,3 +60,4 @@
 [data-style=pixel] .banner img{object-position:0 -112px}
 [data-style=pixel] :is(.polaroid,.note,.bubble,.flip button){border-radius:0;font-family:inherit}[data-style=pixel] .stamp{transform:none;border-radius:0}
 [data-style=pixel] .album{border-radius:0;box-shadow:0 0 0 2px var(--line),0 0 0 4px var(--edge)}[data-style=pixel] .shade{background:repeating-linear-gradient(90deg,rgba(60,35,15,.45) 0 8px,transparent 8px 16px)}[data-style=pixel] .album::before,[data-style=pixel] .album::after{border-color:var(--edge)}
+[data-style=pixel] .stat-note{border-radius:0;font-family:inherit;font-weight:500}

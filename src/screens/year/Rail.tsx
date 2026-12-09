@@ -8,6 +8,7 @@ import { isBenefit } from '../../life/stats'
 import { jobLabel } from '../../life/work'
 import type { Change, Life, StatKey } from '../../life/types'
 import { StatBar } from '../../ui/StatBar'
+import { statCauses } from './album'
 import { Album } from './AlbumView'
 
 const deltaText = ({ key, delta }: Change) => (key === 'money' ? `${delta > 0 ? '+' : ''}${formatRupiah(delta)}` : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}`)
@@ -39,7 +40,7 @@ export function Rail({ life }: { life: Life }) {
     )
   }
   const bar = (stat: StatKey, minor?: boolean) => (
-    <StatBar stat={stat} value={stats[stat]} minor={minor}>
+    <StatBar stat={stat} value={stats[stat]} minor={minor} causes={statCauses(life, stat)}>
       {delta(stat)}
     </StatBar>
   )
