@@ -15,7 +15,7 @@ const frameOf = (id: string) => FRAMES[[...id].reduce((h, c) => h + c.charCodeAt
 const MOVE: Record<Reaction, string> = { ill: 'plaster', tired: 'yawn', stressed: 'sigh', happy: 'hop', idle: 'wiggle' }
 
 const Photo = ({ flat, pixel, alt }: { flat: string; pixel: string; alt: string }) => {
-  const fadeIn = { duration: useReducedMotion() ? FADE_MS : 0.4 }
+  const fadeIn = { duration: useReducedMotion() ? FADE_MS / 1000 : 0.4 }
   return (
   <>
     <AnimatePresence initial={false}>
@@ -83,7 +83,7 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
   const stage = stageOf(life.age).id
   const people = familyOf(life)
   const open = people.find((p) => p.id === openId)
-  const flip = reduced ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: FADE_MS } } : { initial: { rotateY: 90 }, animate: { rotateY: 0 }, transition: { duration: 0.45 } }
+  const flip = reduced ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: FADE_MS / 1000 } } : { initial: { rotateY: 90 }, animate: { rotateY: 0 }, transition: { duration: 0.45 } }
 
   let body
   if (page.kind === 'family') {
