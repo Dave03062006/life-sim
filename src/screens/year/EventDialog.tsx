@@ -1,4 +1,5 @@
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { motion } from 'motion/react'
+import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { play, type Sound } from '../../app/sound'
 import { useApp } from '../../app/store'
 import { packFor } from '../../content'
@@ -7,13 +8,20 @@ import { availableActions, DEFAULT_MANNERS, type EventTier, fill } from '../../l
 import type { JournalEntry, Life, PendingEvent } from '../../life/types'
 import { eventArt } from '../../styles/art'
 import { Changes, Closeness } from '../../ui/Changes'
+import { panelMotion, useSticky, veilMotion } from '../../ui/motion'
+import { useReducedMotion } from '../../ui/useReducedMotion'
 
 const SOUND: Record<EventTier, Sound> = { success: 'good', mixed: 'ok', fail: 'bad' }
 
 /** The event waiting for an answer, or the result of the one just answered. */
 export function EventDialog({ life }: { life: Life }) {
-  const pending = useApp((s) => s.pendingEvent)
-  const last = useApp((s) => s.lastEvent)
+  // the closing dialog keeps its last content while it exits
+  const p = useApp((s) => s.pendingEvent)
+  const l = useApp((s) => s.lastEvent)
+  const live = useMemo(() => ({ pending: p, last: l }), [p, l])
+  const shown = useSticky(live.pending || live.last ? live : null)
+  const { pending, last } = shown ?? live
+  const reduced = useReducedMotion()
   const settingsOpen = useApp((s) => s.settingsOpen)
   // the result keeps the cast's names in its title after the event leaves the queue
   const [cast, setCast] = useState(pending?.cast ?? {})
@@ -22,9 +30,9 @@ export function EventDialog({ life }: { life: Life }) {
   if (!def) return null
   const art = eventArt(def.art ?? def.id)
   return (
-    <div className="veil" inert={settingsOpen}>
+    <motion.div className="veil" inert={settingsOpen} {...veilMotion(reduced)}>
       {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the mockup's veil and card, not the browser's dialog styling */}
-      <div className="card modal ev" role="dialog" aria-modal="true" aria-labelledby="event-title">
+      <motion.div className="card modal ev" {...panelMotion(reduced)} role="dialog" aria-modal="true" aria-labelledby="event-title">
         {art && (
           <div className="banner">
             <img className="fl" src={art.flat} alt="" />
@@ -32,8 +40,8 @@ export function EventDialog({ life }: { life: Life }) {
           </div>
         )}
         {last ? <Outcome life={life} title={fill(def.title, life, cast)} tier={last.tier} entry={last.entry} /> : pending && <Choice life={life} def={def} pending={pending} />}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }
 

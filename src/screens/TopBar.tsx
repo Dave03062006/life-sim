@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { GAME_NAME } from '../app/name'
@@ -64,7 +65,7 @@ export function TopBar({ inert = false }: { inert?: boolean }) {
           </button>
         </div>
       </header>
-      {settings && <SettingsDialog onClose={close} />}
+      <AnimatePresence>{settings && <SettingsDialog onClose={close} />}</AnimatePresence>
     </>
   )
 }

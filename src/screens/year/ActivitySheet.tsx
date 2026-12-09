@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import { play } from '../../app/sound'
 import { packFor } from '../../content'
@@ -5,6 +6,8 @@ import { type ActivityOffer, offersFor } from '../../life/activities'
 import { formatRupiah } from '../../life/format'
 import type { CategoryId, Life } from '../../life/types'
 import { Icon } from '../../ui/Icon'
+import { panelMotion } from '../../ui/motion'
+import { useReducedMotion } from '../../ui/useReducedMotion'
 import { CATEGORY, categoryLabel } from './labels'
 import { HealthPanel } from './HealthPanel'
 import { MoneyPanel } from './MoneyPanel'
@@ -67,6 +70,7 @@ interface SheetProps {
 /** The activities of one category, rising over the journal. */
 export function ActivitySheet({ life, category, onBegin, onClose, onHeight }: SheetProps) {
   const sheet = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion()
   const offers = offersFor(life, category, packFor(life.country))
   const { blurb } = CATEGORY[category]
   const label = categoryLabel(life, category)
@@ -76,7 +80,7 @@ export function ActivitySheet({ life, category, onBegin, onClose, onHeight }: Sh
   useLayoutEffect(() => () => onHeight(0), [onHeight])
 
   return (
-    <section className="card sheet" aria-label="Activities" ref={sheet}>
+    <motion.section className="card sheet" aria-label="Activities" ref={sheet} {...panelMotion(reduced)}>
       <header className="sh">
         <div>
           <h2>{label}</h2>
@@ -96,6 +100,6 @@ export function ActivitySheet({ life, category, onBegin, onClose, onHeight }: Sh
           <Card key={o.def.id} offer={o} onBegin={onBegin} />
         ))}
       </div>
-    </section>
+    </motion.section>
   )
 }

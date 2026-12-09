@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { App } from '../../app/App'
@@ -86,6 +86,18 @@ it('gives focus back to the card that was pressed, and Escape closes a result', 
   await userEvent.click(card)
   await userEvent.keyboard('{Escape}')
   expect(useApp.getState().lastResult).toBeNull()
+  expect(document.activeElement).toBe(card)
+})
+
+it('keeps the result text while it closes and then returns focus to the card', async () => {
+  await start()
+  act(() => useApp.setState({ life: testLife({ energySpent: 5 }) }))
+  await userEvent.click(screen.getByRole('button', { name: 'Rest' }))
+  const card = screen.getByRole('button', { name: /Sleep in/ })
+  await userEvent.click(card)
+  expect(screen.getByRole('dialog', { name: /Sleep in/ })).toBeTruthy()
+  await userEvent.click(screen.getByRole('button', { name: 'Back to your year' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(document.activeElement).toBe(card)
 })
 

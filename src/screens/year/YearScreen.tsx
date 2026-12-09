@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { play } from '../../app/sound'
 import { useApp } from '../../app/store'
@@ -70,16 +71,16 @@ export function YearScreen({ life }: { life: Life }) {
         <main className="main">
           <div className="stage">
             <Journal life={life} cover={openCategory ? cover : 0} />
-            {openCategory && <ActivitySheet life={life} category={openCategory} onBegin={onBegin} onClose={() => open(null)} onHeight={setCover} />}
+            <AnimatePresence>{openCategory && <ActivitySheet key="sheet" life={life} category={openCategory} onBegin={onBegin} onClose={() => open(null)} onHeight={setCover} />}</AnimatePresence>
           </div>
           <Dock life={life} open={openCategory} onToggle={toggle} onAgeUp={onAgeUp} />
         </main>
       </div>
-      {lastResult && !playing && <Result def={lastResult.def} tier={lastResult.tier} entry={lastResult.entry} onClose={closeResult} />}
+      <AnimatePresence>{lastResult && !playing && <Result key="result" def={lastResult.def} tier={lastResult.tier} entry={lastResult.entry} onClose={closeResult} />}</AnimatePresence>
       <MinigameHost />
-      {(pendingEvent || lastEvent) && <EventDialog life={life} />}
-      {askingInterest && <InterestDialog />}
-      {jobBoardOpen && <JobBoard life={life} />}
+      <AnimatePresence>{(pendingEvent || lastEvent) && <EventDialog key="event" life={life} />}</AnimatePresence>
+      <AnimatePresence>{askingInterest && <InterestDialog key="interest" />}</AnimatePresence>
+      <AnimatePresence>{jobBoardOpen && <JobBoard key="jobs" life={life} />}</AnimatePresence>
       {birthday !== null && <Birthday age={birthday} onDone={endBirthday} />}
     </>
   )

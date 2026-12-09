@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useMemo, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { useApp } from '../app/store'
@@ -104,11 +105,13 @@ export function NewLife() {
           </button>
         </div>
       </main>
+      <AnimatePresence>
       {confirming && life && (
         <ConfirmDialog title="Start a new life?" yes="Start new life" no="Keep playing" onAnswer={answer}>
           {life.name}, aged {life.age}, moves to Past lives as unfinished.
         </ConfirmDialog>
       )}
+      </AnimatePresence>
     </>
   )
 }

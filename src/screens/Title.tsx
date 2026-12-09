@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { downloadText, exportText, importText } from '../app/backup'
 import { GAME_NAME, MEDICAL_NOTE } from '../app/name'
@@ -80,6 +81,7 @@ export function Title() {
         <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
         <p className="note">{MEDICAL_NOTE}</p>
       </main>
+      <AnimatePresence>
       {incoming && (
         <ConfirmDialog
           title="Import saves"
@@ -93,6 +95,7 @@ export function Title() {
           Replace your current life and past lives with this file?
         </ConfirmDialog>
       )}
+      </AnimatePresence>
     </>
   )
 }

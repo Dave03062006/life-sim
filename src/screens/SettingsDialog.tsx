@@ -1,9 +1,11 @@
+import { motion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { MEDICAL_NOTE } from '../app/name'
 import { useApp } from '../app/store'
 import { packFor } from '../content'
 import { useSettings } from '../engine/settings'
 import type { Interest } from '../life/types'
+import { panelMotion, veilMotion } from '../ui/motion'
 import { useReducedMotion } from '../ui/useReducedMotion'
 import { INTEREST_LABEL } from './year/labels'
 
@@ -29,10 +31,11 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
   }, [])
 
   return (
-    <div className="scrim">
-      <div
+    <motion.div className="scrim" {...veilMotion(reduced)}>
+      <motion.div
         ref={ref}
         className="card dialog"
+        {...panelMotion(reduced)}
         // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a modal <dialog> needs showModal(), which jsdom lacks
         role="dialog"
         aria-modal="true"
@@ -85,7 +88,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         <button className="primary" onClick={onClose}>
           Close
         </button>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }
