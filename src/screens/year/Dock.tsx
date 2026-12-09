@@ -52,7 +52,7 @@ export function Dock({ life, open, onToggle, onAgeUp }: DockProps) {
       </div>
       <div className="cats">
         {categories.slice(0, 4).map(cat)}
-        <button className="age" onClick={onAgeUp}>
+        <button className="age" onClick={onAgeUp} onKeyDown={(e) => e.repeat && e.preventDefault()}>
           <small>Age up</small>
           <b>Turn {life.age + 1}</b>
         </button>

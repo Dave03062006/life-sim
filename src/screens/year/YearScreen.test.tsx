@@ -160,3 +160,10 @@ it('writes in only the new year, and later entries appear at once', async () => 
   expect(added?.classList.contains('write')).toBe(false)
   expect(write()).toBe(before)
 })
+
+it('ignores a held key on Age up', async () => {
+  await start()
+  const button = screen.getByRole('button', { name: /Turn 17/ })
+  expect(fireEvent.keyDown(button, { key: 'Enter' })).toBe(true)
+  expect(fireEvent.keyDown(button, { key: 'Enter', repeat: true })).toBe(false)
+})
