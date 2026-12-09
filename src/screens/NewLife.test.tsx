@@ -99,3 +99,8 @@ it('goes back to the title with the Back button, keeping the active life', async
   expect(useApp.getState()).toMatchObject({ screen: 'title', roll: null })
   expect(useApp.getState().life!.id).toBe('life-test')
 })
+
+it('keeps its family block apart from the album family page', async () => {
+  await open()
+  expect(screen.getByText('Family').parentElement!.className).toBe('family')
+})

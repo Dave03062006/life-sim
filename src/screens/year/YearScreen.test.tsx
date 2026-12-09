@@ -167,3 +167,15 @@ it('ignores a held key on Age up', async () => {
   expect(fireEvent.keyDown(button, { key: 'Enter' })).toBe(true)
   expect(fireEvent.keyDown(button, { key: 'Enter', repeat: true })).toBe(false)
 })
+
+it('closes only the stat card on Escape, leaving the activity sheet open', async () => {
+  await start()
+  await userEvent.click(screen.getByRole('button', { name: 'Rest' }))
+  expect(useApp.getState().openCategory).toBe('rest')
+  await userEvent.click(screen.getByRole('button', { name: 'Health: what changed' }))
+  expect(screen.getByText('No changes yet this year')).toBeTruthy()
+  await userEvent.keyboard('{Escape}')
+  expect(useApp.getState().openCategory).toBe('rest')
+  await userEvent.keyboard('{Escape}')
+  expect(useApp.getState().openCategory).toBeNull()
+})

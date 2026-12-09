@@ -21,7 +21,7 @@ src/
   styles/     the two skins' tokens, the art manifest, sprite helpers
   screens/    TopBar, SettingsDialog, Title (with export and import), NewLife, ConfirmDialog, Summary, PastLives,
               year/ (EventDialog, InterestDialog, PeopleList and the rest of the year screen)
-  ui/         shared parts: bar, icon, changes list, reduced-motion hook
+  ui/         shared parts: bar, icon, changes list, reduced-motion hook, `motion.ts` (panel presets), `desk/` (desk life)
   dev/        simulate.ts, the life simulator used by tests (a frame meter comes later)
 tools/art/    the Python conversion scripts
 scripts/      (later) browser checks: play-through, accessibility, keyboard, screenshots
@@ -34,13 +34,13 @@ docs/         the design, build plans, (later) a code tour
 
 Spec: `docs/superpowers/specs/2026-12-09-diary-redesign-design.md`.
 
-- Look: a desk, cream paper pages, tape, and *Patrick Hand* for headings, the age number and year lines. The Pixel skin keeps *Pixelify Sans* everywhere and has its own notebook styling. Colours stay in the skin files; the start screen cloth is the `--cloth` token.
+- Look: a desk, cream paper pages, tape, and *Patrick Hand* for headings, the age number and year lines. The Pixel skin keeps *Pixelify Sans* everywhere and has its own notebook styling. Colours live in the skin files, except the diary's paper and ink constants in `base.css`; the start screen cloth is the `--cloth` token.
 - Motion (`src/ui/motion.ts`): `panelMotion(reduced)` and `veilMotion(reduced)` return the presets for panels and their veils; `useSticky(value)` keeps the last non-null value so a closing panel keeps its content; `FADE_MS` (120) is the reduced-motion fade. Under `prefers-reduced-motion` or the Settings option (`useReducedMotion()`) every movement is a fade of at most `FADE_MS`. Tests run with `MotionGlobalConfig.skipAnimations = true`.
 - Age Up page-turn: `src/screens/year/PageTurn.tsx`, lasting `TURN_MS`. It can be skipped, and a held key (`repeat`) counts once, so a life never ages twice.
 - Album profile: `AlbumView.tsx`, with the pure helpers in `album.ts` and `reactions.ts` (UI randomness uses `Math.random`, never the life's RNG). `StatBar` takes `causes` to show what changed a stat this year.
 - Desk life: `src/ui/desk/`. `schedule.ts` picks a gap of 40 to 90 s and a happening (wind or ladybug); `canHappen` blocks it while one is running, a panel is open, the tab is hidden, motion is reduced, or the "Desk life" setting (`deskLife`, default on) is off.
 - Start screen: `Title.tsx`, the cover opens over `COVER_MS`.
-- Art: Dave's files are named `E_Start`, `E_StartTall`, `E_Desk` and `E_Kit` (a 4x4 sheet, order in `KIT` in `src/styles/art.ts`). `uiArt(name, skin)` and `kitSheet(skin)` return null until they are in the manifest, and the UI falls back to CSS stand-ins.
+- Art: Dave's files are named `E_Start`, `E_StartTall`, `E_Desk` and `E_Kit` (a 4x4 sheet, order in `KIT` in `src/styles/art.ts`). `uiArt(name, skin)` and `kitSheet(skin)` return null until they are in the manifest, and the UI falls back to CSS stand-ins. Only the start images, the desk and the leaf and ladybug sprites are wired; the tape, corners, polaroids, stamps and ribbon stay CSS for now. `applySkin` sets `--desk` from `uiArt('desk', skin)`. `ambientPath` and the manifest `ambient` section are currently unused but kept.
 - CSS lesson: component classes in `base.css` are global. Scope them under their screen or give them a prefix. A bare `.note` and a bare `.leaf` both leaked across screens during Plan 8.
 
 ## Commands
@@ -61,7 +61,7 @@ Run `npm run check`, `npm test` and `npm run build` before committing.
 
 - TypeScript strict, with `noUncheckedIndexedAccess`.
 - `src/life/` is pure: no React, no DOM, no `Date`, no `Math.random`. All randomness comes from `src/engine/random.ts`.
-- Components never hold raw colour values; colours come from the skin token files.
+- Components never hold raw colour values; colours come from the skin token files (`base.css` keeps the diary's paper/ink constants).
 - Text is plain English inside the data. The game's name appears only as `GAME_NAME` (`src/app/name.ts`).
 - Every unavailable activity states its reason. There are no once-a-year caps.
 - Pixel art is displayed at exactly twice its logical size.

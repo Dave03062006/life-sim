@@ -2,6 +2,8 @@ import { Fragment, type CSSProperties, useEffect, useRef, useState } from 'react
 import { motion } from 'motion/react'
 import type { JournalEntry, Life } from '../../life/types'
 import { Changes, Closeness } from '../../ui/Changes'
+import { FADE_MS } from '../../ui/motion'
+import { useReducedMotion } from '../../ui/useReducedMotion'
 import { Lifeline } from './Lifeline'
 
 const TAG: Partial<Record<JournalEntry['kind'], string>> = { event: 'Event', memory: 'Remembered' }
@@ -16,6 +18,7 @@ function byAge(journal: readonly JournalEntry[], age: number): [number, JournalE
 /** The story so far, a heading per year, newest at the bottom. `cover` is how much of its foot the activity sheet hides. */
 export function Journal({ life, cover }: { life: Life; cover: number }) {
   const entries = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
   const newest = life.journal.at(-1)
   // the lines present when the age changed are written in; later ones just appear
   const [fresh, setFresh] = useState({ age: life.age, n: 0 })
@@ -32,7 +35,7 @@ export function Journal({ life, cover }: { life: Life; cover: number }) {
       <header className="jh">
         <div className="agebig">
           <span className="label">Age</span>
-          <motion.b key={life.age} initial={{ opacity: 0, scale: 1.3 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }}>
+          <motion.b key={life.age} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.3 }} animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }} transition={{ duration: reduced ? FADE_MS / 1000 : 0.3 }}>
             {life.age}
           </motion.b>
         </div>

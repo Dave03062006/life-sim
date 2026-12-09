@@ -29,9 +29,9 @@ it('skips to the end on a tap or a key, once', () => {
 
 it('shows confetti only when a new stage starts', () => {
   const { container, rerender } = render(<PageTurn age={6} newStage onDone={() => {}} />)
-  expect(container.querySelector('.confetti')).not.toBeNull()
+  expect(container.querySelector('.turn-confetti')).not.toBeNull()
   rerender(<PageTurn age={7} newStage={false} onDone={() => {}} />)
-  expect(container.querySelector('.confetti')).toBeNull()
+  expect(container.querySelector('.turn-confetti')).toBeNull()
 })
 
 it('calls onDone at once with reduced motion', () => {

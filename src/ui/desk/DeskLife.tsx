@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useSettings } from '../../engine/settings'
 import { kitIndex, kitSheet, type KitId } from '../../styles/art'
 import { useReducedMotion } from '../useReducedMotion'
-import { canHappen, nextGap, pickHappening, type Happening } from './schedule'
+import { nextGap, pickHappening, type Happening } from './schedule'
 
 /** One kit piece: the sprite when the sheet exists, a CSS stand-in otherwise. */
 function Piece({ id }: { id: KitId }) {
@@ -46,7 +46,7 @@ export function DeskLife({ panelOpen, ladybug = true }: { panelOpen: boolean; la
       later(tick, nextGap(Math.random))
     }
     function tick() {
-      if (canHappen({ running: live, panelOpen: false, hidden: document.hidden, reduced: false, enabled: true })) {
+      if (live === null && !document.hidden) {
         const h = ladybug ? pickHappening(Math.random) : 'wind'
         const r = document.querySelector('.journal')?.getBoundingClientRect()
         setEdge({ left: (r?.left ?? 40) + 40, top: Math.min((r?.bottom ?? innerHeight * 0.8) - 22, innerHeight - 30), right: r?.right ?? 0, topEdge: r?.top ?? 0 })

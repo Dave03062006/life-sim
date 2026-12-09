@@ -4,18 +4,19 @@ import { stageOf } from '../../life/stages'
 import type { Life } from '../../life/types'
 import { energyLeft } from '../../life/energy'
 import { scenePath } from '../../styles/art'
-import { panelMotion } from '../../ui/motion'
+import { FADE_MS, panelMotion } from '../../ui/motion'
 import { useReducedMotion } from '../../ui/useReducedMotion'
 import { albumPages, closenessStamp, familyOf, lastMoment } from './album'
 import { relationLabel } from './labels'
 import { lineFor, pickReaction, type Reaction } from './reactions'
 
-const fadeIn = { duration: 0.4 }
 const FRAMES = ['#e8c9a0', '#b7d3c4', '#c9b8e0', '#f0b8b0', '#a9c8e8']
 const frameOf = (id: string) => FRAMES[[...id].reduce((h, c) => h + c.charCodeAt(0), 0) % FRAMES.length]
 const MOVE: Record<Reaction, string> = { ill: 'plaster', tired: 'yawn', stressed: 'sigh', happy: 'hop', idle: 'wiggle' }
 
-const Photo = ({ flat, pixel, alt }: { flat: string; pixel: string; alt: string }) => (
+const Photo = ({ flat, pixel, alt }: { flat: string; pixel: string; alt: string }) => {
+  const fadeIn = { duration: useReducedMotion() ? FADE_MS : 0.4 }
+  return (
   <>
     <AnimatePresence initial={false}>
       <motion.img key={flat} className="fl" src={flat} alt={alt} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeIn} />
@@ -24,7 +25,8 @@ const Photo = ({ flat, pixel, alt }: { flat: string; pixel: string; alt: string 
       <motion.img key={pixel} className="px" src={pixel} alt={alt} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeIn} />
     </AnimatePresence>
   </>
-)
+  )
+}
 
 /** The profile as a photo album: today, earlier stages, then the family. */
 export function Album({ life, ill }: { life: Life; ill: boolean }) {
@@ -36,7 +38,7 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null)
   const [age, setAge] = useState(life.age)
   if (age !== life.age) { setAge(life.age); setIndex(0); setOpenId(null); setReact(null) }
-  const swipe = useRef(0)
+  const swipe = useRef<number | null>(null)
   const root = useRef<HTMLDivElement>(null)
   const page = pages[Math.min(index, pages.length - 1)]!
   const go = (to: number) => {
@@ -56,7 +58,11 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
 
   useEffect(() => {
     if (!openId) return
-    const esc = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setOpenId(null)
+    const esc = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.stopPropagation() // the sheet's own Escape (keys.ts) must not close too
+      setOpenId(null)
+    }
     const away = (e: PointerEvent) => !(e.target as Element).closest('.album-note, .polaroid') && setOpenId(null)
     document.addEventListener('keydown', esc)
     document.addEventListener('pointerdown', away)
@@ -77,18 +83,18 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
   const stage = stageOf(life.age).id
   const people = familyOf(life)
   const open = people.find((p) => p.id === openId)
-  const flip = reduced ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.12 } } : { initial: { rotateY: 90 }, animate: { rotateY: 0 }, transition: { duration: 0.45 } }
+  const flip = reduced ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: FADE_MS } } : { initial: { rotateY: 90 }, animate: { rotateY: 0 }, transition: { duration: 0.45 } }
 
   let body
   if (page.kind === 'family') {
     body = (
-      <div className="family">
+      <div className="album-family">
         {people.length === 0 && <p>Just you now.</p>}
         {people.map((p) => (
           <button key={p.id} type="button" className="polaroid" aria-label={`${p.name}, ${relationLabel(p)}, ${closenessStamp(p.closeness)}`} onClick={() => setOpenId(p.id)}>
             <i style={{ background: frameOf(p.id) }}>{p.name[0]}</i>
             <b>{p.name}</b>
-            <u className="stamp">{closenessStamp(p.closeness)}</u>
+            <u className="album-stamp">{closenessStamp(p.closeness)}</u>
           </button>
         ))}
         <AnimatePresence>
@@ -112,28 +118,33 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
         <span className="tape" aria-hidden="true" />
         {page.kind === 'today' ? (
           <button type="button" className="poke" aria-label={`Poke ${life.name}`} onClick={poke}>
-            <span key={react?.n} className={`pk ${react?.move ?? ''}`}>
+            <span key={react?.n} className={`album-pk ${react?.move ?? ''}`}>
               <Photo flat={scenePath(st, life.gender, 'flat')} pixel={scenePath(st, life.gender, 'pixel')} alt={alt} />
             </span>
           </button>
         ) : (
           <Photo flat={scenePath(st, life.gender, 'flat')} pixel={scenePath(st, life.gender, 'pixel')} alt={alt} />
         )}
-        {page.kind === 'today' && react && <span className="bubble" aria-hidden="true">{react.line}</span>}
-        {page.kind === 'stage' && <figcaption className="cap">{page.caption}</figcaption>}
-        <figcaption className="badges">{page.kind === 'today' && energyLeft(life) < 0 && <span className="badge">Overworked</span>}</figcaption>
+        {page.kind === 'today' && react && <span className="album-bubble" aria-hidden="true">{react.line}</span>}
+        {page.kind === 'stage' && <figcaption className="album-cap">{page.caption}</figcaption>}
+        <div className="badges">{page.kind === 'today' && energyLeft(life) < 0 && <span className="badge">Overworked</span>}</div>
       </figure>
     )
   }
-  const end = (e: ReactPointerEvent<HTMLDivElement>) => { const dx = e.clientX - swipe.current; if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1)) }
+  const end = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (swipe.current === null) return
+    const dx = e.clientX - swipe.current
+    swipe.current = null
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1))
+  }
   return (
     // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- swipe and arrows only enhance the real Previous/Next buttons
-    <div ref={root} tabIndex={-1} className="album" onKeyDown={onKey} onPointerDown={(e) => (swipe.current = e.clientX)} onPointerUp={end} onPointerCancel={() => (swipe.current = Infinity)}>
-      <motion.div key={index} className="pg" {...flip}>
+    <div ref={root} tabIndex={-1} className="album" onKeyDown={onKey} onPointerDown={(e) => (swipe.current = e.clientX)} onPointerUp={end} onPointerCancel={() => (swipe.current = null)}>
+      <motion.div key={index} className="album-pg" {...flip}>
         {body}
-        {!reduced && <motion.i className="shade" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.45 }} />}
+        {!reduced && <motion.i className="album-shade" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.45 }} />}
       </motion.div>
-      <output className="sr">{react?.line ?? ''}</output>
+      <output className="album-sr">{react?.line ?? ''}</output>
       <div className="flip">
         <button type="button" aria-label="Previous page" aria-disabled={index === 0} onClick={() => go(index - 1)}>‹</button>
         <button type="button" className="today" onClick={() => go(0)}>Today</button>

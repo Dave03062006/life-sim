@@ -28,6 +28,7 @@ export function StatBar({ stat, value, minor, causes, children }: { stat: StatKe
     const away = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false)
     const esc = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
+      e.stopPropagation() // the sheet's own Escape (keys.ts) must not close too
       setOpen(false)
       sticker.current?.focus()
     }

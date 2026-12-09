@@ -61,7 +61,7 @@ export function PageTurn({ age, newStage, onDone }: { age: number; newStage: boo
         <b>{age}</b>
       </div>
       {newStage && (
-        <div className="confetti">
+        <div className="turn-confetti">
           {SCRAPS.map((i) => (
             <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 6) * 40}ms`, background: `var(--c${i % 4})` }} />
           ))}

@@ -29,8 +29,8 @@ export function Title() {
   const [opening, setOpening] = useState(false)
   const hasIncoming = useRef(false)
   useEffect(() => {
-    hasIncoming.current = incoming !== null
-  }, [incoming])
+    hasIncoming.current = incoming !== null || settings
+  }, [incoming, settings])
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => first.current?.focus(), [])
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -39,7 +39,7 @@ export function Title() {
     if (reduced) return newRoll()
     setOpening(true)
     timer.current = setTimeout(() => {
-      if (hasIncoming.current) setOpening(false) // an import arrived mid-opening: let it be answered first
+      if (hasIncoming.current) setOpening(false) // an import or the settings arrived mid-opening: let them be answered first
       else newRoll()
     }, COVER_MS)
   }

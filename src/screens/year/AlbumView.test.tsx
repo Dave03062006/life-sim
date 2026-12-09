@@ -50,6 +50,7 @@ it('shows the family with stamps and a note card', async () => {
   render(<Album life={testLife()} ill={false} />)
   toFamily()
   const mother = await screen.findByRole('button', { name: /Siti/ })
+  expect(mother.parentElement!.className).toBe("album-family")
   expect(mother.textContent).toContain('Dekat')
   fireEvent.click(mother)
   expect(screen.getByText('Mother · 42')).toBeTruthy()

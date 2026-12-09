@@ -70,7 +70,7 @@ npm run build   # type check and production build
 
 ## The two skins
 
-The same screen has two looks: a flat one and a pixel-art one. You can switch at any time. Colours live only in the skin files in `src/styles/` (`flat.css`, `pixel.css`). Pixel art is shown at exactly twice its logical size.
+The same screen has two looks: a flat one and a pixel-art one. You can switch at any time. Colours live in the skin files in `src/styles/` (`flat.css`, `pixel.css`); `base.css` holds the diary's own paper and ink constants. Pixel art is shown at exactly twice its logical size.
 
 ## The diary look
 
@@ -78,9 +78,9 @@ The game is a family diary on a wooden desk. Each screen is a cream paper page w
 
 - Your profile is a photo album: flip through the pages and poke the photos for a reaction. A stat sticker shows what changed it this year.
 - Now and then the desk comes alive: wind lifts a page corner, or a ladybug walks by. This happens every 40 to 90 seconds, never while a panel is open, and you can turn it off with "Desk life" in Settings.
-- The start screen is a cloth-bound diary on the table; tap it and it opens.
+- The start screen is a cloth-bound diary on the table; press "Start a life" and it opens.
 - With reduced motion (your device setting or the one in Settings), everything becomes a short fade and desk life stays off.
-- Until Dave's drawn images arrive, plain CSS stands in for the desk, the start screen and the tape and stickers.
+- Until Dave's drawn images arrive, plain CSS stands in for the desk, the start screen and the tape and stickers. Only the start images, the desk and the leaf and ladybug sprites are wired; the tape, corners, polaroids, stamps and ribbon stay CSS for now.
 
 ## How art is made
 
