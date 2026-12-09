@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties, useEffect, useRef } from 'react'
+import { Fragment, type CSSProperties, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import type { JournalEntry, Life } from '../../life/types'
 import { Changes, Closeness } from '../../ui/Changes'
@@ -17,6 +17,9 @@ function byAge(journal: readonly JournalEntry[], age: number): [number, JournalE
 export function Journal({ life, cover }: { life: Life; cover: number }) {
   const entries = useRef<HTMLDivElement>(null)
   const newest = life.journal.at(-1)
+  // the lines present when the age changed are written in; later ones just appear
+  const [fresh, setFresh] = useState({ age: life.age, n: 0 })
+  if (fresh.age !== life.age) setFresh({ age: life.age, n: life.journal.length })
 
   useEffect(() => {
     const el = entries.current
@@ -39,14 +42,17 @@ export function Journal({ life, cover }: { life: Life; cover: number }) {
         {byAge(life.journal, life.age).map(([age, list]) => (
           <Fragment key={age}>
             <h3 className="yr">Age {age}</h3>
-            {list.map((e, i) => (
-              <p key={i} className={['e', e.kind === 'activity' && 'did', e.kind === 'memory' && 'mem', age < life.age && 'old', e === newest && 'new', age === life.age && 'write'].filter(Boolean).join(' ')} style={age === life.age ? ({ '--i': i } as CSSProperties) : undefined}>
+            {list.map((e, i) => {
+              const write = age === life.age && life.journal.indexOf(e) < fresh.n
+              return (
+              <p key={i} className={['e', e.kind === 'activity' && 'did', e.kind === 'memory' && 'mem', age < life.age && 'old', e === newest && 'new', write && 'write'].filter(Boolean).join(' ')} style={write ? ({ '--i': i } as CSSProperties) : undefined}>
                 {TAG[e.kind] && <span className="tagm">{TAG[e.kind]}</span>}
                 {e.text}
                 <Changes changes={e.changes} />
                 <Closeness moved={e.people} people={life.people} />
               </p>
-            ))}
+              )
+            })}
             {age === life.age && !list.some((e) => e.kind === 'activity') && <p className="e">The year is yours. Pick something to do below.</p>}
           </Fragment>
         ))}

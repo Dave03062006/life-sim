@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { MotionGlobalConfig } from 'motion/react'
@@ -44,7 +44,7 @@ it('rests, and shows the change in the journal', async () => {
   await userEvent.click(screen.getByRole('button', { name: /Sleep in/ }))
   await userEvent.click(screen.getByRole('button', { name: 'Back to your year' }))
   expect(screen.getByText('8 of 10 left')).toBeTruthy()
-  expect(screen.getByText('Energy +3')).toBeTruthy()
+  await waitFor(() => expect(screen.getByText('Energy +3')).toBeTruthy()) // the result's own copy leaves as it closes
 })
 
 it('ages up', async () => {
@@ -126,4 +126,37 @@ it('returns focus to the job board button after the board has left', async () =>
   } finally {
     MotionGlobalConfig.skipAnimations = true
   }
+})
+
+it('a key or tap that skips the page-turn cannot also press Age up', async () => {
+  await start()
+  act(() => useApp.setState({ life: testLife({ age: 8 }) }))
+  useSettings.getState().update({ reducedMotion: 'off' })
+  const calls = vi.fn<() => void>(useApp.getState().ageUp)
+  act(() => useApp.setState({ ageUp: calls }))
+  const button = screen.getByRole('button', { name: /Turn 9/ })
+  await userEvent.click(button)
+  expect(calls).toHaveBeenCalledTimes(1)
+  // the key's default action (a click on the focused button) is cancelled
+  expect(fireEvent.keyDown(button, { key: 'Enter' })).toBe(false)
+  await waitFor(() => expect(document.querySelector('.turn')).toBeNull())
+  // and so is a click that follows a tap which skipped the turn
+  fireEvent.click(button)
+  expect(calls).toHaveBeenCalledTimes(1)
+})
+
+it('writes in only the new year, and later entries appear at once', async () => {
+  await start()
+  await userEvent.click(screen.getByRole('button', { name: /Turn 17/ }))
+  await waitFor(() => expect(useApp.getState().birthday).toBeNull())
+  const write = () => document.querySelectorAll('.e.write').length
+  expect(write()).toBeGreaterThan(0)
+  const before = write()
+  act(() => {
+    const life = useApp.getState().life!
+    useApp.setState({ life: { ...life, journal: [...life.journal, { age: life.age, kind: 'activity', text: 'Slept in.', changes: [] }] } })
+  })
+  const added = [...document.querySelectorAll('.e')].find((n) => n.textContent?.includes('Slept in.'))
+  expect(added?.classList.contains('write')).toBe(false)
+  expect(write()).toBe(before)
 })
