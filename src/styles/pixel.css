@@ -58,3 +58,4 @@
 [data-style=pixel] .ev{width:min(768px,100%)}
 [data-style=pixel] .banner{aspect-ratio:auto;height:320px}
 [data-style=pixel] .banner img{object-position:0 -112px}
+[data-style=pixel] :is(.polaroid,.note,.bubble,.flip button){border-radius:0;font-family:inherit}[data-style=pixel] .stamp{transform:none;border-radius:0}

@@ -239,3 +239,16 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 .scene .tape{width:52px;height:18px;top:1px;margin:0}.scene .tape:nth-of-type(1){left:-16px;transform:rotate(-35deg)}.scene .tape:nth-of-type(2){left:auto;right:-16px;transform:rotate(35deg)}
 .act:active:not(:disabled),.cat:active{transform:scale(.94)}
 :is(.top,.who) :focus-visible{outline-color:#fffaf0}
+.album{position:relative;display:grid;gap:8px;perspective:900px}.leaf{position:relative;transform-origin:left center}
+.album .poke{all:unset;position:absolute;inset:0;cursor:pointer;display:block}.album .poke:focus-visible,.album .flip button:focus-visible,.polaroid:focus-visible{outline:3px solid var(--line,#3b2a20);outline-offset:2px}
+.poke.hop{animation:hop .5s}.poke.yawn{animation:yawn 1s}.poke.sigh{animation:sigh .9s}.poke.plaster{animation:plaster .6s}.poke.wiggle{animation:wiggle .5s}
+@keyframes hop{40%{transform:translateY(-12px)}}@keyframes yawn{50%{transform:scale(1.04,.96)}}@keyframes sigh{50%{transform:translateY(4px)}}@keyframes plaster{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}@keyframes wiggle{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.bubble{position:absolute;z-index:3;left:8px;right:8px;bottom:8px;padding:6px 10px;background:#fffaf0;color:#3b2a20;border-radius:12px;font-size:14px;text-align:center;pointer-events:none}
+.cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:6px 8px;background:#fffaf0cc;color:#3b2a20;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.flip{display:flex;justify-content:center;gap:8px}.flip button{min-width:44px;min-height:44px;border:2px solid #3b2a20;border-radius:8px;background:#fffaf0;color:#3b2a20;cursor:pointer;font:inherit}.flip button:disabled{opacity:.4;cursor:default}.flip .today{padding:0 16px;background:#c9d8b0}
+.family{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center;width:var(--rail);min-height:var(--rail);padding:14px;background:#fffaf0;border:8px solid #fffaf0;border-radius:4px;box-sizing:border-box;color:#3b2a20}
+.polaroid{display:grid;justify-items:center;gap:2px;width:92px;min-height:44px;padding:6px 6px 8px;border:0;background:#fff;box-shadow:0 1px 4px #0004;color:inherit;font:inherit;cursor:pointer}.polaroid i{display:grid;place-items:center;width:76px;height:76px;font-style:normal;font-size:28px}.polaroid b{font-weight:400}
+.stamp{text-decoration:none;font-size:12px;padding:0 6px;border:1.5px solid #8a3b2a;color:#8a3b2a;border-radius:3px;transform:rotate(-4deg)}
+.note{position:absolute;z-index:4;left:14px;right:14px;bottom:14px;display:grid;gap:4px;padding:12px;background:#fff8c9;box-shadow:0 2px 8px #0005;color:#3b2a20}
+:root[data-motion=reduce] .poke{animation:none}

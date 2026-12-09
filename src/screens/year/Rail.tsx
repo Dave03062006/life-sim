@@ -1,19 +1,15 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { useApp } from '../../app/store'
 import { packFor } from '../../content'
-import { energyLeft } from '../../life/energy'
 import { formatRupiah } from '../../life/format'
-import { stageOf } from '../../life/stages'
 import { schoolLabel } from '../../life/school'
 import { knownIllnesses } from '../../life/illness'
 import { isBenefit } from '../../life/stats'
 import { jobLabel } from '../../life/work'
 import type { Change, Life, StatKey } from '../../life/types'
-import { scenePath } from '../../styles/art'
 import { StatBar } from '../../ui/StatBar'
+import { Album } from './AlbumView'
 
-const fadeIn = { duration: 0.4 }
 const deltaText = ({ key, delta }: Change) => (key === 'money' ? `${delta > 0 ? '+' : ''}${formatRupiah(delta)}` : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}`)
 
 /** The newest result's changes, numbered so each new result floats its numbers again. */
@@ -26,10 +22,6 @@ function useLastChanges() {
 
 /** The character: their room, who they are, their stats and money. */
 export function Rail({ life }: { life: Life }) {
-  const stage = stageOf(life.age).id
-  const flat = scenePath(stage, life.gender, 'flat')
-  const pixel = scenePath(stage, life.gender, 'pixel')
-  const alt = `${life.name} at home`
   const { stats } = life
   const last = useLastChanges()
   const status = schoolLabel(life) ?? jobLabel(life)
@@ -53,17 +45,7 @@ export function Rail({ life }: { life: Life }) {
   )
   return (
     <aside className="rail">
-      <figure className={ill.some((i) => i.treated === null) ? 'scene ill' : 'scene'}>
-        <span className="tape" aria-hidden="true" />
-        <span className="tape" aria-hidden="true" />
-        <AnimatePresence initial={false}>
-          <motion.img key={flat} className="fl" src={flat} alt={alt} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeIn} />
-        </AnimatePresence>
-        <AnimatePresence initial={false}>
-          <motion.img key={pixel} className="px" src={pixel} alt={alt} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeIn} />
-        </AnimatePresence>
-        <figcaption className="badges">{energyLeft(life) < 0 && <span className="badge">Overworked</span>}</figcaption>
-      </figure>
+      <Album life={life} ill={ill.some((i) => i.treated === null)} />
       <div className="who">
         <h1>{life.name}</h1>
         <p>
