@@ -24,6 +24,7 @@ export function Journal({ life, cover }: { life: Life; cover: number }) {
 
   return (
     <article className="card journal">
+      <span className="tape" aria-hidden="true" />
       <header className="jh">
         <div className="agebig">
           <span className="label">Age</span>

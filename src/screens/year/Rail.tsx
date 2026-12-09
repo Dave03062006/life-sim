@@ -50,6 +50,8 @@ export function Rail({ life }: { life: Life }) {
   return (
     <aside className="rail">
       <figure className={ill.some((i) => i.treated === null) ? 'scene ill' : 'scene'}>
+        <span className="tape" aria-hidden="true" />
+        <span className="tape" aria-hidden="true" />
         <img className="fl" src={scenePath(stage, life.gender, 'flat')} alt={alt} />
         <img className="px" src={scenePath(stage, life.gender, 'pixel')} alt={alt} />
         <figcaption className="badges">{energyLeft(life) < 0 && <span className="badge">Overworked</span>}</figcaption>

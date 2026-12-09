@@ -1,5 +1,6 @@
 import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource-variable/pixelify-sans'
+import '@fontsource/patrick-hand/400.css'
 import './styles/base.css'
 import './minigames/minigames.css'
 import './styles/flat.css'

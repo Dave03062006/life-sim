@@ -34,3 +34,19 @@ it('labels events and memories, and shows closeness changes', () => {
   expect(screen.getByText('Siti −3').className).toBe('chg down')
   expect(screen.queryByText(/\+4/)).toBeNull() // p-9 is no longer in this life
 })
+
+it('heads each year with a handwritten "Age N" line', () => {
+  render(
+    <Journal
+      life={testLife({
+        age: 2,
+        journal: [
+          { age: 0, kind: 'event', text: 'You were born.', changes: [] },
+          { age: 2, kind: 'activity', text: 'You learned to walk.', changes: [] },
+        ],
+      })}
+      cover={0}
+    />,
+  )
+  expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Age 0', 'Age 2'])
+})
