@@ -3,6 +3,8 @@ import { testLife } from '../../life/testLife'
 import { checksumOf } from './checksum'
 import { createSaves, EMPTY_SAVE, parseSave, type SaveFile } from './saves'
 import { memoryStore } from './storage'
+import { simulateLife } from '../../dev/simulate'
+import { packFor } from '../../content'
 
 describe('saves', () => {
   it('stores and reads a save', async () => {
@@ -120,4 +122,27 @@ describe('saves', () => {
     expect(await store.get('save-damaged')).toBeDefined()
     expect(parseSave({ checksum: checksumOf(file), file })).toBeNull()
   })
+  it.each([
+    ['a journal entry is null', { journal: [null] }],
+    ['a memory is null', { memories: [null] }],
+    ['school is missing', { school: undefined }],
+    ['school is empty', { school: {} }],
+    ['the lifestyle is unknown', { lifestyle: 'bogus' }],
+    ['the country is unknown', { country: 'mars' }],
+    ['the age is fractional', { age: 20.5 }],
+    ['rng is a string', { rng: 'x' }],
+    ['the city is missing', { city: undefined }],
+    ['a person has a bogus relation', { people: [{ ...testLife().people[0], relation: 'boss' }] }],
+    ['the job is in no career', { job: { careerId: 'astronaut', step: 0, performance: 50, years: 0 } }],
+    ['money is absurd', { money: 1e14 }],
+  ])('rejects a forged life when %s', (_why, patch) => {
+    const file = { version: 5, active: { ...testLife(), ...patch }, past: [] }
+    expect(parseSave({ checksum: checksumOf(file), file })).toBeNull()
+  })
+  it('accepts every life the simulator plays to the end', () => {
+    const pack = packFor('indonesia')
+    const past = Array.from({ length: 40 }, (_, i) => simulateLife(i + 1, pack).life)
+    const file = { version: 5, active: testLife(), past }
+    expect(parseSave({ checksum: checksumOf(file), file })).not.toBeNull()
+  }, 60_000)
 })

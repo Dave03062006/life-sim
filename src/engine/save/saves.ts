@@ -2,6 +2,7 @@ import { NAMES } from '../../content/countries/indonesia/names'
 import { startingPeople } from '../../life/people'
 import { schoolForAge } from '../../life/requirements'
 import { STAT_KEYS } from '../../life/stats'
+import { packFor } from '../../content'
 import type { Gender, Life, Person } from '../../life/types'
 import { createRng } from '../random'
 import { checksumOf } from './checksum'
@@ -45,15 +46,45 @@ function upgrade(file: Record<string, unknown>): SaveFile {
   return { version: 5, active: file.active ? upgradeLife(file.active as Record<string, unknown>) : null, past: past.map(upgradeLife) }
 }
 
-const ARRAYS = ['journal', 'people', 'memories', 'pendingEvents', 'seenEvents', 'spentWith', 'flags', 'belongings', 'illnesses'] as const
-const inRange = (v: unknown, min: number, max: number) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
+// The checksum only spots damage (anyone can recompute it), so every life must also have a shape the game can run.
+// Each check below matches a crash or a corrupt state found by the playtest team; a failing save is set aside.
+type Check = (v: unknown) => boolean
+const num = (min: number, max: number, whole = false): Check => (v) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max && (!whole || Number.isInteger(v))
+const str: Check = (v) => typeof v === 'string'
+const bool: Check = (v) => typeof v === 'boolean'
+const oneOf = (...values: unknown[]): Check => (v) => values.includes(v)
+const orNull = (check: Check): Check => (v) => v === null || check(v)
+const listOf = (check: Check): Check => (v) => Array.isArray(v) && v.every(check)
+const shape = (fields: Record<string, Check>): Check => (v) => isObject(v) && Object.entries(fields).every(([k, check]) => check(v[k]))
 
-/** The checksum only spots damage (anyone can recompute it), so an upgraded life must also have a shape the game can run. */
+const LEVELS = ['tk', 'sd', 'smp', 'sma', 'smk', 'paket-c', 'uni']
+const FIELDS = ['engineering', 'health', 'education', 'business', 'arts']
+const RELATIONS = ['mother', 'father', 'sibling', 'grandparent', 'friend', 'crush', 'partner', 'spouse', 'child']
+const stat = num(0, 100)
+const isPerson = shape({ id: str, name: str, relation: oneOf(...RELATIONS), gender: oneOf('female', 'male'), age: num(0, 200), closeness: stat })
+const isEntry = shape({ age: num(0, 130), kind: oneOf('milestone', 'activity', 'event', 'memory'), text: str, changes: listOf(shape({ key: str, delta: num(-1e15, 1e15) })) })
+const isMemory = shape({ id: str, age: num(0, 130), text: str, people: listOf(str) })
+const isSchooling = shape({
+  at: orNull(oneOf(...LEVELS)), year: num(0, 20, true), effort: num(0, 1000), grade: orNull(stat), done: listOf(oneOf(...LEVELS)),
+  field: orNull(oneOf(...FIELDS)), degrees: listOf(oneOf(...FIELDS)), funding: orNull(oneOf('scholarship', 'family', 'self')),
+})
+const isIllness = shape({ id: str, since: num(0, 130), stage: num(0, 20, true), known: bool, treated: orNull(oneOf('cured', 'controlled', 'eased')) })
+const isLifeShape = shape({
+  id: str, name: str, city: str, country: (v) => v === 'indonesia', gender: oneOf('female', 'male'),
+  rng: num(0, 2 ** 32, true), age: num(0, 130, true), money: num(-1e13, 1e13), energySpent: num(0, 1000), restsThisYear: num(0, 1000, true),
+  stats: shape(Object.fromEntries(STAT_KEYS.map((k) => [k, stat]))), doneThisYear: isObject,
+  journal: listOf(isEntry), people: listOf(isPerson), memories: listOf(isMemory),
+  interest: orNull(oneOf('women', 'men', 'both', 'none')), pendingEvents: listOf(shape({ eventId: str, cast: isObject })),
+  seenEvents: listOf(str), spentWith: listOf(str), flags: listOf(str), belongings: listOf(str), illnesses: listOf(isIllness),
+  wealth: oneOf('struggling', 'getting-by', 'comfortable', 'well-off'), death: orNull(shape({ age: num(0, 130), cause: str })),
+  school: isSchooling, lifestyle: oneOf('frugal', 'normal', 'comfortable'), ownWay: bool,
+  job: orNull(shape({ careerId: str, step: num(0, 50, true), performance: stat, years: num(0, 130, true) })),
+})
+
 function isSound(life: Life): boolean {
-  const l = life as unknown as Record<string, unknown>
-  return ARRAYS.every((k) => Array.isArray(l[k])) && isObject(l.stats) && STAT_KEYS.every((k) => inRange((l.stats as Record<string, unknown>)[k], 0, 100))
-    && inRange(l.age, 0, 130) && inRange(l.money, -1e15, 1e15) && inRange(l.energySpent, 0, 1000) && isObject(l.doneThisYear)
-    && typeof l.name === 'string' && typeof l.id === 'string' && (life.people as unknown[]).every((p) => isObject(p) && inRange(p.closeness, 0, 100))
+  if (!isLifeShape(life)) return false
+  const pack = packFor(life.country)
+  return life.job === null || (pack.careers.find((c) => c.id === life.job!.careerId)?.steps[life.job.step] !== undefined)
 }
 
 /** Checks the checksum and version, then upgrades; null when the data is not a usable save. */
