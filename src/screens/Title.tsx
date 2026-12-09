@@ -57,69 +57,69 @@ export function Title() {
       <div className={wide ? 'diary-room' : 'diary-room diary-room-blur'} style={room} aria-hidden="true" />
       <div className="diary-book">
         <div className="diary-under" aria-hidden="true" />
-      <main className={opening ? 'screen title diary-cover opening' : 'screen title diary-cover'} inert={settings || incoming !== null || opening}>
-        <div className="diary-batik" aria-hidden="true" />
-        <div className="diary-label paper">
-        <h1>{GAME_NAME}</h1>
-        {life && (
-          <p className="note">
-            {life.name}, aged {life.age}
-          </p>
-        )}
-        <div className="row">
+        <main className={opening ? 'screen title diary-cover opening' : 'screen title diary-cover'} inert={settings || incoming !== null || opening}>
+          <div className="diary-batik" aria-hidden="true" />
+          <div className="diary-label paper">
+          <h1>{GAME_NAME}</h1>
           {life && (
-            <button ref={first} className="primary" onClick={continueLife}>
-              Continue
-            </button>
+            <p className="note">
+              {life.name}, aged {life.age}
+            </p>
           )}
-          <button ref={life ? undefined : first} className={life ? 'ghost' : 'primary'} onClick={start}>
-            Start a life
-          </button>
-        </div>
-        <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
-        <p className="note">{MEDICAL_NOTE}</p>
-        </div>
-        <div className="diary-tabs">
-          {pastCount > 0 && (
-            <button className="ghost" onClick={showPast}>
-              Past lives ({pastCount})
+          <div className="row">
+            {life && (
+              <button ref={first} className="primary" onClick={continueLife}>
+                Continue
+              </button>
+            )}
+            <button ref={life ? undefined : first} className={life ? 'ghost' : 'primary'} onClick={start}>
+              Start a life
             </button>
-          )}
-          <button
-            className="ghost"
-            onClick={() => {
-              const { life, past } = useApp.getState()
-              downloadText('life-sim-saves.json', exportText({ version: 5, active: life, past }))
-            }}
-          >
-            Export
-          </button>
-          <button className="ghost" onClick={() => pick.current?.click()}>
-            Import
-          </button>
-          <input
-            ref={pick}
-            type="file"
-            accept=".json,application/json"
-            aria-label="Import file"
-            tabIndex={-1}
-            style={{ display: 'none' }}
-            onChange={async (e) => {
-              const file = e.target.files?.[0]
-              e.target.value = ''
-              if (!file) return
-              let parsed = null
-              try {
-                parsed = importText(await file.text())
-              } catch {
-                // an unreadable file is reported like a bad one
-              }
-              setBad(!parsed)
-              setIncoming(parsed)
-            }}
-          />
-        </div>
-      </main>
+          </div>
+          <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
+          <p className="note">{MEDICAL_NOTE}</p>
+          </div>
+          <div className="diary-tabs">
+            {pastCount > 0 && (
+              <button className="ghost" onClick={showPast}>
+                Past lives ({pastCount})
+              </button>
+            )}
+            <button
+              className="ghost"
+              onClick={() => {
+                const { life, past } = useApp.getState()
+                downloadText('life-sim-saves.json', exportText({ version: 5, active: life, past }))
+              }}
+            >
+              Export
+            </button>
+            <button className="ghost" onClick={() => pick.current?.click()}>
+              Import
+            </button>
+            <input
+              ref={pick}
+              type="file"
+              accept=".json,application/json"
+              aria-label="Import file"
+              tabIndex={-1}
+              style={{ display: 'none' }}
+              onChange={async (e) => {
+                const file = e.target.files?.[0]
+                e.target.value = ''
+                if (!file) return
+                let parsed = null
+                try {
+                  parsed = importText(await file.text())
+                } catch {
+                  // an unreadable file is reported like a bad one
+                }
+                setBad(!parsed)
+                setIncoming(parsed)
+              }}
+            />
+          </div>
+        </main>
       </div>
       <AnimatePresence>
       {incoming && (

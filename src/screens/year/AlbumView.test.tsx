@@ -53,6 +53,8 @@ it('shows the family with stamps and a note card', async () => {
   expect(mother.textContent).toContain('Dekat')
   fireEvent.click(mother)
   expect(screen.getByText('Mother · 42')).toBeTruthy()
+  expect(screen.getByRole('dialog', { name: /Siti/ }).className).toBe('album-note')
+  expect(document.querySelector('.note')).toBeNull()
   expect(screen.getByText(/No moments yet/)).toBeTruthy()
   fireEvent.keyDown(document, { key: 'Escape' })
   await waitFor(() => expect(screen.queryByText('Mother · 42')).toBeNull())
