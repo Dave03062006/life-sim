@@ -63,3 +63,16 @@ it('says "Just you now." when nobody is left', async () => {
   toFamily()
   expect(await screen.findByText('Just you now.')).toBeTruthy()
 })
+
+it('keeps focus in the album after a flip and on the poke button after a poke', () => {
+  const { container } = render(<Album life={testLife()} ill={false} />)
+  const album = container.querySelector<HTMLElement>('.album')!
+  const poke = screen.getByRole('button', { name: 'Poke Raka Pratama' })
+  poke.focus()
+  fireEvent.click(poke)
+  expect(document.activeElement).toBe(poke)
+  fireEvent.keyDown(poke, { key: 'ArrowRight' })
+  expect(album.contains(document.activeElement)).toBe(true)
+  fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' })
+  expect(screen.getByText(/^Age 6–11/)).toBeTruthy()
+})
