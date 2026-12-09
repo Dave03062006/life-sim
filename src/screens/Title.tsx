@@ -27,6 +27,10 @@ export function Title() {
   const skin = useSettings((s) => s.style)
   const reduced = useReducedMotion()
   const [opening, setOpening] = useState(false)
+  const hasIncoming = useRef(false)
+  useEffect(() => {
+    hasIncoming.current = incoming !== null
+  }, [incoming])
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => first.current?.focus(), [])
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -34,7 +38,10 @@ export function Title() {
     if (opening) return
     if (reduced) return newRoll()
     setOpening(true)
-    timer.current = setTimeout(() => newRoll(), COVER_MS)
+    timer.current = setTimeout(() => {
+      if (hasIncoming.current) setOpening(false) // an import arrived mid-opening: let it be answered first
+      else newRoll()
+    }, COVER_MS)
   }
   const wide = uiArt('start', skin)
   const tall = uiArt('start-tall', skin)
@@ -49,9 +56,10 @@ export function Title() {
       <TopBar inert={incoming !== null} />
       <div className={wide ? 'diary-room' : 'diary-room diary-room-blur'} style={room} aria-hidden="true" />
       <div className="diary-book">
-      <div className="diary-under paper" aria-hidden="true" />
-      <main className={opening ? 'screen title diary-cover opening' : 'screen title diary-cover'} inert={settings || incoming !== null}>
+        <div className="diary-under" aria-hidden="true" />
+      <main className={opening ? 'screen title diary-cover opening' : 'screen title diary-cover'} inert={settings || incoming !== null || opening}>
         <div className="diary-batik" aria-hidden="true" />
+        <div className="diary-label paper">
         <h1>{GAME_NAME}</h1>
         {life && (
           <p className="note">
@@ -67,6 +75,9 @@ export function Title() {
           <button ref={life ? undefined : first} className={life ? 'ghost' : 'primary'} onClick={start}>
             Start a life
           </button>
+        </div>
+        <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
+        <p className="note">{MEDICAL_NOTE}</p>
         </div>
         <div className="diary-tabs">
           {pastCount > 0 && (
@@ -108,8 +119,6 @@ export function Title() {
             }}
           />
         </div>
-        <p role="alert">{bad ? "That file isn't a life-sim save, or it's damaged." : ''}</p>
-        <p className="note">{MEDICAL_NOTE}</p>
       </main>
       </div>
       <AnimatePresence>

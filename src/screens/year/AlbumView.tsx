@@ -57,7 +57,7 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
   useEffect(() => {
     if (!openId) return
     const esc = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && setOpenId(null)
-    const away = (e: PointerEvent) => !(e.target as Element).closest('.note, .polaroid') && setOpenId(null)
+    const away = (e: PointerEvent) => !(e.target as Element).closest('.album-note, .polaroid') && setOpenId(null)
     document.addEventListener('keydown', esc)
     document.addEventListener('pointerdown', away)
     return () => { document.removeEventListener('keydown', esc); document.removeEventListener('pointerdown', away) }
@@ -94,7 +94,7 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
         <AnimatePresence>
           {open && (
             // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- non-modal note card; Escape and outside tap close it
-            <motion.div key={open.id} className="note" role="dialog" aria-label={open.name} {...panelMotion(reduced)}>
+            <motion.div key={open.id} className="album-note" role="dialog" aria-label={open.name} {...panelMotion(reduced)}>
               <b>{open.name}</b>
               <span>{relationLabel(open)} · {open.age}</span>
               <span>{lastMoment(life, open.id) ? `Last moment: ${lastMoment(life, open.id)}` : 'No moments yet'}</span>

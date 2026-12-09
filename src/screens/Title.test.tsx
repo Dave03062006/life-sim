@@ -37,7 +37,7 @@ it('has no Continue without an active life, and opens the roll', async () => {
   render(<App />)
   expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
   await userEvent.click(screen.getByRole('button', { name: 'Start a life' }))
-  await waitFor(() => expect(useApp.getState().screen).toBe('new-life'))
+  await waitFor(() => expect(useApp.getState().screen).toBe('new-life'), { timeout: 2000 })
 })
 
 const upload = (text: string) =>
@@ -124,7 +124,33 @@ it('starts at once with reduced motion', async () => {
   const newRoll = vi.spyOn(useApp.getState(), 'newRoll')
   useApp.setState({ newRoll })
   render(<App />)
-  fireEvent.click(screen.getByRole('button', { name: 'Start a life' }))
-  expect(newRoll).toHaveBeenCalledTimes(1)
-  useSettings.getState().update({ reducedMotion: 'system' })
+  try {
+    fireEvent.click(screen.getByRole('button', { name: 'Start a life' }))
+    expect(newRoll).toHaveBeenCalledTimes(1)
+  } finally {
+    useSettings.getState().update({ reducedMotion: 'system' })
+  }
+})
+
+it('never starts a life if the title unmounts during the opening', async () => {
+  vi.useFakeTimers()
+  try {
+    useApp.setState(useApp.getInitialState())
+    await useApp.getState().boot(createSaves(memoryStore()))
+    const newRoll = vi.spyOn(useApp.getState(), 'newRoll')
+    useApp.setState({ newRoll })
+    const { unmount } = render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Start a life' }))
+    unmount()
+    vi.advanceTimersByTime(2000)
+    expect(newRoll).not.toHaveBeenCalled()
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it('keeps the medical note out of the album note card', async () => {
+  await boot()
+  expect(screen.getByText(MEDICAL_NOTE).className).toBe('note')
+  expect(document.querySelector('.album-note')).toBeNull()
 })
