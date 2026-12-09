@@ -72,6 +72,16 @@ npm run build   # type check and production build
 
 The same screen has two looks: a flat one and a pixel-art one. You can switch at any time. Colours live only in the skin files in `src/styles/` (`flat.css`, `pixel.css`). Pixel art is shown at exactly twice its logical size.
 
+## The diary look
+
+The game is a family diary on a wooden desk. Each screen is a cream paper page with taped corners, written in a handwriting font (Patrick Hand). The Pixel skin keeps its pixel font and its chunkier notebook. Panels slide up like cards and drop back down, and Age Up turns the page (press any key or tap to skip it; holding a key only counts once).
+
+- Your profile is a photo album: flip through the pages and poke the photos for a reaction. A stat sticker shows what changed it this year.
+- Now and then the desk comes alive: wind lifts a page corner, or a ladybug walks by. This happens every 40 to 90 seconds, never while a panel is open, and you can turn it off with "Desk life" in Settings.
+- The start screen is a cloth-bound diary on the table; tap it and it opens.
+- With reduced motion (your device setting or the one in Settings), everything becomes a short fade and desk life stays off.
+- Until Dave's drawn images arrive, plain CSS stands in for the desk, the start screen and the tape and stickers.
+
 ## How art is made
 
 The art is AI-generated, then converted to WebP by Python scripts in `tools/art/`. See [tools/art/README.md](tools/art/README.md).

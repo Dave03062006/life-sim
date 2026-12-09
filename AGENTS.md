@@ -30,6 +30,19 @@ design/       source art, prompts and mockups; not part of the build
 docs/         the design, build plans, (later) a code tour
 ```
 
+## The diary look (Plan 8)
+
+Spec: `docs/superpowers/specs/2026-12-09-diary-redesign-design.md`.
+
+- Look: a desk, cream paper pages, tape, and *Patrick Hand* for headings, the age number and year lines. The Pixel skin keeps *Pixelify Sans* everywhere and has its own notebook styling. Colours stay in the skin files; the start screen cloth is the `--cloth` token.
+- Motion (`src/ui/motion.ts`): `panelMotion(reduced)` and `veilMotion(reduced)` return the presets for panels and their veils; `useSticky(value)` keeps the last non-null value so a closing panel keeps its content; `FADE_MS` (120) is the reduced-motion fade. Under `prefers-reduced-motion` or the Settings option (`useReducedMotion()`) every movement is a fade of at most `FADE_MS`. Tests run with `MotionGlobalConfig.skipAnimations = true`.
+- Age Up page-turn: `src/screens/year/PageTurn.tsx`, lasting `TURN_MS`. It can be skipped, and a held key (`repeat`) counts once, so a life never ages twice.
+- Album profile: `AlbumView.tsx`, with the pure helpers in `album.ts` and `reactions.ts` (UI randomness uses `Math.random`, never the life's RNG). `StatBar` takes `causes` to show what changed a stat this year.
+- Desk life: `src/ui/desk/`. `schedule.ts` picks a gap of 40 to 90 s and a happening (wind or ladybug); `canHappen` blocks it while one is running, a panel is open, the tab is hidden, motion is reduced, or the "Desk life" setting (`deskLife`, default on) is off.
+- Start screen: `Title.tsx`, the cover opens over `COVER_MS`.
+- Art: Dave's files are named `E_Start`, `E_StartTall`, `E_Desk` and `E_Kit` (a 4x4 sheet, order in `KIT` in `src/styles/art.ts`). `uiArt(name, skin)` and `kitSheet(skin)` return null until they are in the manifest, and the UI falls back to CSS stand-ins.
+- CSS lesson: component classes in `base.css` are global. Scope them under their screen or give them a prefix. A bare `.note` and a bare `.leaf` both leaked across screens during Plan 8.
+
 ## Commands
 
 Node 22.12 or newer.
