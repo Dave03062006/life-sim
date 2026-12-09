@@ -259,3 +259,16 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 .stat-note{position:absolute;z-index:5;top:100%;left:0;margin-top:4px;max-width:min(260px,calc(100vw - 32px));display:grid;gap:4px;padding:10px 12px;background:#fff8c9;box-shadow:0 2px 8px #0005;color:#3b2a20;font-size:13px;font-weight:600}
 .stat-note p{margin:0}
 :root[data-motion=reduce] .sticker{transition:none}
+
+/* desk life: ambient, decorative, never takes a tap */
+.desk-life{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.desk-mover{position:absolute;left:0;top:0;width:28px;height:28px}
+.desk-piece{display:block;width:100%;height:100%;position:relative}
+.desk-leaf-green{background:#5f9c4a;border-radius:2px 90% 2px 90%;transform:rotate(45deg) scale(.8)}
+.desk-ladybug-walk,.desk-ladybug-fly{background:radial-gradient(circle at 35% 40%,#222 0 11%,transparent 12%),radial-gradient(circle at 65% 55%,#222 0 11%,transparent 12%),#c8321f;border-radius:50%;width:22px!important;height:22px!important}
+.desk-ladybug-walk::before,.desk-ladybug-fly::before{content:"";position:absolute;left:7px;top:-5px;width:8px;height:8px;border-radius:50%;background:#222}
+.desk-ladybug-fly::after{content:"";position:absolute;left:-8px;top:-4px;width:38px;height:14px;border-radius:50%;background:rgba(255,255,255,.55);z-index:-1}
+:root[data-wind='1'] .journal{transform-origin:100% 0;animation:desk-flap 1.2s ease-in-out}
+:root[data-wind='1'] .dock .age{transform-origin:50% 0;animation:desk-sway 1.2s ease-in-out}
+@keyframes desk-flap{0%,100%{transform:rotate(0)}35%,60%{transform:rotate(6deg)}}
+@keyframes desk-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(2deg)}65%{transform:rotate(-2deg)}}

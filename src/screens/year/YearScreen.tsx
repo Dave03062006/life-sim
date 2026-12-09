@@ -1,3 +1,4 @@
+import { DeskLife } from '../../ui/desk/DeskLife'
 import { AnimatePresence } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { play } from '../../app/sound'
@@ -67,6 +68,7 @@ export function YearScreen({ life }: { life: Life }) {
   return (
     <>
       <TopBar />
+      <DeskLife panelOpen={Boolean(openCategory || settingsOpen || asking || lastResult || jobBoardOpen || birthday !== null || playing)} />
       <div className="app" inert={Boolean(playing || lastResult || birthday !== null || settingsOpen || asking || jobBoardOpen)}>
         <Rail life={life} />
         <main className="main">

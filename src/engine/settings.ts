@@ -10,9 +10,11 @@ export interface DeviceSettings {
   reducedMotion: 'system' | 'on' | 'off'
   /** Gentler mini-games (see modifiersFor). */
   relaxed: boolean
+  /** Ambient leaf and ladybug around the diary. */
+  deskLife: boolean
 }
 
-export const DEFAULT_SETTINGS: DeviceSettings = { style: 'flat', sound: true, reducedMotion: 'system', relaxed: false }
+export const DEFAULT_SETTINGS: DeviceSettings = { style: 'flat', sound: true, reducedMotion: 'system', relaxed: false, deskLife: true }
 
 interface SettingsStore extends DeviceSettings {
   update(changes: Partial<DeviceSettings>): void
