@@ -11,7 +11,7 @@ import { INTEREST_LABEL } from './year/labels'
 
 /** Settings that belong to this device, the current life's romantic interest, and the medical note. */
 export function SettingsDialog({ onClose }: { onClose: () => void }) {
-  const { relaxed, deskLife, update } = useSettings()
+  const { relaxed, deskLife, sound, update } = useSettings()
   const reduced = useReducedMotion()
   const life = useApp((s) => s.life)
   const setInterest = useApp((s) => s.setInterest)
@@ -48,6 +48,9 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         </label>
         <label>
           <input type="checkbox" checked={relaxed} onChange={(e) => update({ relaxed: e.target.checked })} /> Relaxed mini-games
+        </label>
+        <label>
+          <input type="checkbox" checked={sound} onChange={(e) => update({ sound: e.target.checked })} /> Sound
         </label>
         <label>
           <input type="checkbox" checked={deskLife} onChange={(e) => update({ deskLife: e.target.checked })} /> Desk life

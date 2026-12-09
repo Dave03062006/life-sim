@@ -68,7 +68,7 @@ export function openYear(life: Life, pack: ContentPack): Life {
   const age = life.age + 1
   const { happiness, reputation } = life.stats
   const changes: Change[] = [
-    { key: 'stress', delta: currentStep(life)?.step.hours === 'full' ? -5 : -10 },
+    { key: 'stress', delta: life.money < 0 ? 0 : currentStep(life)?.step.hours === 'full' ? -5 : -10 }, // no calm while in debt
     { key: 'happiness', delta: towardFifty(happiness) },
     { key: 'reputation', delta: towardFifty(reputation) },
     { key: 'health', delta: age >= 65 ? -2 : age >= 45 ? -1 : 0 },

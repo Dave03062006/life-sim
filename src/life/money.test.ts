@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { packFor } from '../content'
-import { ALLOWANCE, DEBT_STRESS, DEEP_DEBT, LIVING_WITH_FAMILY, closeMoneyYear, netWorth, sell, sellBlocked, setLifestyle } from './money'
+import { ALLOWANCE, DEBT_STRESS, DEEP_DEBT, DEEP_DEBT_FRUGAL, lifestyleBlocked, LIVING_WITH_FAMILY, closeMoneyYear, netWorth, sell, sellBlocked, setLifestyle } from './money'
 import { testLife } from './testLife'
 import { energyBudget } from './energy'
-import { closeYear } from './year'
+import { closeYear, openYear } from './year'
 import { finishActivity, offersFor } from './activities'
 import type { Life } from './types'
 
@@ -140,4 +140,18 @@ describe('money', () => {
     expect(closed.stats.health).toBe(60 - 1 - 1 * 5)
     expect(closed.journal.at(-1)?.text).toBe('The debt is keeping you up at night.')
   })
+  it('keeps a life in deep debt on the frugal lifestyle', () => {
+    const deep = testLife({ ...grown, lifestyle: 'frugal', money: -DEEP_DEBT - 1 })
+    expect(lifestyleBlocked(deep, 'comfortable')).toBe(DEEP_DEBT_FRUGAL)
+    expect(lifestyleBlocked(deep, 'frugal')).toBeNull()
+    expect(() => setLifestyle(deep, 'normal')).toThrow(DEEP_DEBT_FRUGAL)
+    expect(lifestyleBlocked({ ...deep, money: -DEEP_DEBT }, 'normal')).toBeNull()
+  })
+
+  it('lets debt Stress stand: no yearly calm while in debt', () => {
+    const calm = (money: number) => openYear(testLife({ ...grown, money, stats: { ...testLife().stats, stress: 30 } }), pack).stats.stress
+    expect(calm(0)).toBe(20)
+    expect(calm(-1)).toBe(30)
+  })
 })
+

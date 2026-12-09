@@ -686,7 +686,7 @@ const adultNews: EventDef[] = [
 // Deep debt (more than a year of normal living costs, DEEP_DEBT in life/money.ts) brings a collector to the door once a life.
 // Its money is sized against that debt, so content.test.ts exempts it from the modest-money rule.
 const collector: EventDef = {
-  id: 'debt-collector', kind: 'choice', stages: ['young-adult', 'adult', 'senior'], weight: 8, when: [{ kind: 'money', max: -42_000_000 }],
+  id: 'debt-collector', kind: 'choice', stages: ['young-adult', 'adult', 'senior'], weight: 8, when: [{ kind: 'money', max: -42_000_001 }], // past DEEP_DEBT, as in money.ts
   title: 'A knock about the debt',
   text: 'A man in a leather jacket is at the gate with a clipboard and your name on it. He says he will wait, and he looks like he means it.',
   actions: [
@@ -696,8 +696,8 @@ const collector: EventDef = {
       o('They only took the old watch. He looked at the amount, then at you, and wrote something down.', { effects: { stress: 2, happiness: -2 }, money: 1_000_000 }),
     ]),
     act('pinjol', 'Borrow from a loan app to pay him', 60, [
-      o('The loan app paid out in minutes. The man left happy. The app now sends you a reminder every morning.', { effects: { stress: -2 }, money: 5_000_000 }),
-      o('The app paid out, minus a "service fee" you do not remember agreeing to.', { effects: { stress: 1 }, money: 3_000_000 }),
+      o('The loan app paid him in minutes and the man left happy. You owe the app instead, and it sends a reminder every morning.', { effects: { stress: -2 } }),
+      o('The app paid him, then added a "service fee" you do not remember agreeing to.', { effects: { stress: 1 }, money: -1_000_000 }),
       o('The app turned you down, then texted everyone in your contacts. Even your old teacher.', { effects: { stress: 5, reputation: -4 } }),
     ]),
     act('plan', 'Talk him into a payment plan', 55, [

@@ -91,6 +91,10 @@ function Choice({ life, def, pending }: { life: Life; def: EventDef; pending: Pe
         onChoose={(i) => setPicked((p) => ({ ...p, what: i }))}
       />
       <Options label="How?" id="ev-how" items={manners.map((m) => ({ id: m.id, label: m.label, note: null }))} chosen={picked.how} onChoose={(i) => setPicked((p) => ({ ...p, how: i }))} />
+      {/* says the pick back, so it is clear what Decide will do */}
+      <p className="ev-pick" aria-live="polite">
+        {actions[what]!.action.label} · {manners[picked.how]!.label}
+      </p>
       <button className="primary" onClick={go}>
         Decide
       </button>

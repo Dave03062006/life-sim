@@ -8,7 +8,7 @@ import { useSettings } from '../engine/settings'
 import { finishActivity, GOOD_SCORE, offersFor } from '../life/activities'
 import { drawEvents, dropStale, resolveEvent, type EventTier } from '../life/events'
 import { modifiersFor } from '../life/modifiers'
-import { sell as sellItem, sellBlocked, setLifestyle as applyLifestyle } from '../life/money'
+import { lifestyleBlocked, sell as sellItem, sellBlocked, setLifestyle as applyLifestyle } from '../life/money'
 import { findMove, takePath as takeMove } from '../life/path'
 import { personById } from '../life/people'
 import { treat, treatmentOffers } from '../life/treatment'
@@ -303,7 +303,7 @@ export const useApp = create<AppState>()((set, get) => {
     },
     setLifestyle(lifestyle) {
       const { life } = get()
-      if (!life || !life.ownWay || busy(get())) return
+      if (!life || lifestyleBlocked(life, lifestyle) || busy(get())) return
       const next = applyLifestyle(life, lifestyle)
       persist(next)
       set({ life: next })

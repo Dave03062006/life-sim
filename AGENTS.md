@@ -69,7 +69,7 @@ Run `npm run check`, `npm test` and `npm run build` before committing.
 - Scaled effects round half away from zero: `Math.sign(x) * Math.round(Math.abs(x))`.
 - Spec numbers in use: result thresholds 0.25, 0.5, 0.85; result scales 0, 0.5, 1, 1.5; overwork +4 Stress and -2 Health per point; energy budgets 3, 5, 7, 9, 10, 12, 12, 8; minimum budget 2.
 - Saves: IndexedDB database `life-sim`. Settings: localStorage `life-sim-settings`. The checksum only spots damage (anyone can recompute it), so `parseSave` also checks every field of each life (types, ranges, known values such as country, lifestyle and career; list entries one by one); a save that fails either check is kept aside as `save-damaged`.
-- Debt (`money.ts`): past `DEEP_DEBT` (a year of normal living, Rp 42 juta) a life loses Happiness and Health each year, more the deeper it goes (capped), and is moved to a frugal lifestyle once it pays its own way. The `debt-collector` event comes once a life at that depth.
+- Debt (`money.ts`): past `DEEP_DEBT` (a year of normal living, Rp 42 juta) a life loses Happiness and Health each year, more the deeper it goes (capped), and is moved to a frugal lifestyle once it pays its own way; it stays locked to frugal (`lifestyleBlocked`) until the debt is back under that line. Any debt also skips the yearly Stress relief in `openYear`. The `debt-collector` event comes once a life at that depth.
 
 ## How to add an activity
 

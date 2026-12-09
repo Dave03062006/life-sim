@@ -2,7 +2,7 @@ import { play } from '../../app/sound'
 import { useApp } from '../../app/store'
 import { packFor } from '../../content'
 import { formatRupiah } from '../../life/format'
-import { LIFESTYLE, LIVING_WITH_FAMILY, sellBlocked } from '../../life/money'
+import { LIFESTYLE, LIVING_WITH_FAMILY, lifestyleBlocked, sellBlocked } from '../../life/money'
 import type { Life, Lifestyle } from '../../life/types'
 
 const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`)
@@ -22,9 +22,10 @@ export function MoneyPanel({ life }: { life: Life }) {
           <legend>Lifestyle</legend>
           {(Object.keys(LIFESTYLE) as Lifestyle[]).map((key) => {
             const l = LIFESTYLE[key]
+            const why = lifestyleBlocked(life, key)
             return (
               <label key={key} className="opt">
-                <input type="radio" name="lifestyle" checked={life.lifestyle === key} onChange={() => {
+                <input type="radio" name="lifestyle" checked={life.lifestyle === key} disabled={why !== null} onChange={() => {
                     play('tap')
                     setLifestyle(key)
                   }}
@@ -33,6 +34,7 @@ export function MoneyPanel({ life }: { life: Life }) {
                 <small>
                   {formatRupiah(l.cost)} a year · {effects(l.happiness, l.health)}
                 </small>
+                {why && <small className="why">{why}</small>}
               </label>
             )
           })}

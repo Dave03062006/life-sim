@@ -164,6 +164,7 @@ kbd{font:inherit;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6p
 .opt small.why{color:var(--warn)}
 .opt[aria-pressed=true]{background:var(--ink);color:var(--solid)}
 .opt[aria-pressed=true] small{color:var(--note-on)}
+.ev-pick{font-weight:700;font-size:14px;color:var(--ink2);text-align:center}
 .opt:disabled{cursor:not-allowed;color:var(--ink2)}
 .opts .opt{text-align:left}
 .lifestyle{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0}.lifestyle legend{font-weight:800;margin-bottom:6px}
@@ -197,7 +198,8 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 /* pixel type is larger, so the side rail is packed a little tighter to fit a 900px-tall window */
 @media (min-width:940px){[data-style=pixel] .stats{gap:7px;padding:12px 16px}}
 @media (max-width:1340px){.cat{width:74px}.age{min-width:140px;margin:0 6px;padding:0 14px}.hint{display:none}}
-@media (max-height:820px){.scene{height:220px}.agebig b{font-size:48px}}
+/* the family page is always as tall as the photo, so paging never resizes the layout */
+@media (max-height:820px){.scene,.album .album-family{height:220px}.agebig b{font-size:48px}}
 /* below 1180px the dock cannot hold everything in one row: the age button moves up beside the energy meter */
 @media (max-width:1179px){
   .dock{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 2px;padding:10px 10px 8px}
@@ -215,9 +217,9 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
   .rail{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px 20px;overflow:visible}
   .album{grid-row:1/3;align-self:start}
-  .scene{height:256px}
+  .scene,.album .album-family{height:256px}
   .who h1{font-family:var(--hand);font-size:22px}
-  .stats{padding:10px 14px;gap:6px 24px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-content:space-between}
+  .stats{padding:10px 14px;gap:6px 24px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));align-content:space-between}
   .stats .rule{display:none}
   .journal{padding:14px 18px 0}
   .jh{gap:20px;padding-bottom:10px}
@@ -250,7 +252,7 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 .album-cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:6px 8px;background:#fffaf0cc;color:#3b2a20;font-size:13px}
 .album-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .flip{display:flex;justify-content:center;gap:8px}.flip button{min-width:44px;min-height:44px;border:2px solid #3b2a20;border-radius:8px;background:#fffaf0;color:#3b2a20;cursor:pointer;font:inherit}.flip button[aria-disabled=true]{opacity:.4;cursor:default}.flip .today{padding:0 16px;background:#c9d8b0}
-.album-family{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center;width:var(--rail);min-height:var(--rail);padding:14px;background:#fffaf0;border:8px solid #fffaf0;border-radius:4px;box-sizing:border-box;color:#3b2a20}
+.album-family{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center;width:var(--rail);height:var(--rail);overflow:auto;padding:14px;background:#fffaf0;border:8px solid #fffaf0;border-radius:4px;box-sizing:border-box;color:#3b2a20}
 .polaroid{display:grid;justify-items:center;gap:2px;width:92px;min-height:44px;padding:6px 6px 8px;border:0;background:#fff;box-shadow:0 1px 4px #0004;color:inherit;font:inherit;cursor:pointer}.polaroid i{display:grid;place-items:center;width:76px;height:76px;font-style:normal;font-size:28px}.polaroid b{font-weight:400}
 .album-stamp{text-decoration:none;font-size:12px;padding:0 6px;border:1.5px solid #8a3b2a;color:#8a3b2a;border-radius:3px;transform:rotate(-4deg)}
 .album-note{position:absolute;z-index:4;left:14px;right:14px;bottom:14px;display:grid;gap:4px;padding:12px;background:#fff8c9;box-shadow:0 2px 8px #0005;color:#3b2a20}

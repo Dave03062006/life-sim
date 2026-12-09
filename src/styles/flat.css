@@ -26,5 +26,6 @@
 [data-style=flat] .banner{border-radius:var(--r) var(--r) 0 0}
 /* the top bar and the name under the photo sit on the desk, not on paper, so they take light ink */
 [data-style=flat] :is(.top,.who){--ink:#fffaf0;--ink2:#f6e8cc;--track:rgba(40,20,5,.35);color:var(--ink);text-shadow:0 1px 2px rgba(40,20,5,.5)}
+[data-style=flat] .top{--track:rgba(40,20,5,.72)} /* pills stay readable over the bright title-room photo (4.5:1) */
 [data-style=flat] .seg button[aria-pressed=true]{color:#3b2a20;text-shadow:none}
 

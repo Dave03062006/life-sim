@@ -52,7 +52,7 @@ export function TopBar({ inert = false }: { inert?: boolean }) {
               </button>
             ))}
           </div>
-          <button className="ghost snd" aria-pressed={!sound} onClick={() => update({ sound: !sound })}>
+          <button className="ghost snd" onClick={() => update({ sound: !sound })}>
             {sound ? 'Sound on' : 'Sound off'}
           </button>
           {inYear && (

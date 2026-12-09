@@ -78,8 +78,14 @@ function deepDebt(life: Life): Life {
   return { ...after, lifestyle: cutBack ? 'frugal' : life.lifestyle, journal: [...after.journal, { age: life.age, kind: 'milestone', text, changes }] }
 }
 
+export const DEEP_DEBT_FRUGAL = 'Frugal only while you owe more than Rp 42 juta.'
+/** Why this lifestyle cannot be picked now, or null. */
+export const lifestyleBlocked = (life: Life, lifestyle: Lifestyle): string | null =>
+  !life.ownWay ? LIVING_WITH_FAMILY : lifestyle !== 'frugal' && life.money < -DEEP_DEBT ? DEEP_DEBT_FRUGAL : null
+
 export function setLifestyle(life: Life, lifestyle: Lifestyle): Life {
-  if (!life.ownWay) throw new Error(LIVING_WITH_FAMILY)
+  const blocked = lifestyleBlocked(life, lifestyle)
+  if (blocked) throw new Error(blocked)
   const text = `You switched to a ${LIFESTYLE[lifestyle].label} lifestyle.`
   return { ...life, lifestyle, journal: [...life.journal, { age: life.age, kind: 'milestone', text, changes: [] }] }
 }
