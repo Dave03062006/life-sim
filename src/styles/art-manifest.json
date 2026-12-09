@@ -214,5 +214,7 @@
       "flat": "/art/event-class-trip-flat.webp",
       "pixel": "/art/event-class-trip-pixel.webp"
     }
-  }
+  },
+  "ui": {},
+  "kit": null
 }

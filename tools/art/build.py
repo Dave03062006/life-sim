@@ -9,7 +9,7 @@ def webp(im, name, q=88, lossless=False): im.save(os.path.join(OUT, name), 'WEBP
 def web(name): return '/art/' + name
 def load(name): return Image.open(f'{SRC}/{name}.png').convert('RGB')
 names = json.load(open('tools/art/names.json'))
-manifest = {'icons': {'sheet': {}, 'index': {}}, 'scenes': {}, 'ambient': {}, 'games': {}, 'events': {}}
+manifest = {'icons': {'sheet': {}, 'index': {}}, 'scenes': {}, 'ambient': {}, 'games': {}, 'events': {}, 'ui': {}, 'kit': None}
 # pixel grid per wide kind
 GRID = {'game': (360, 240), 'event': (384, 256)}
 
@@ -69,5 +69,30 @@ webp(flat, 'icons-flat.webp', 90)
 webp(pix, 'icons-pixel.webp', lossless=True)
 manifest['icons']['sheet'] = {s: web(f'icons-{s}.webp') for s in ('flat', 'pixel')}
 manifest['icons']['index'] = {n: i * 16 + j for i, sheet in enumerate(sorted(names)) for j, n in enumerate(names[sheet])}
+
+# ---- diary images (section E): each is built only when both skins exist
+def both(stem): return os.path.exists(f'{SRC}/{stem}-flat.png') and os.path.exists(f'{SRC}/{stem}-pixel.png')
+# name -> (stem, flat size, pixel grid); the tall room is 960x1440 so it keeps the phone's 2:3 shape
+UI = {'start': ('ui-start', (1440, 960), (384, 256)), 'start-tall': ('ui-start-tall', (960, 1440), (256, 384)),
+      'desk': ('ui-desk', (512, 512), (128, 128))}
+for name, (stem, size, grid) in UI.items():
+    if not both(stem): continue
+    webp(load(f'{stem}-flat').resize(size, Image.LANCZOS), f'{stem}-flat.webp', 86)
+    webp(upscale(snap_to_grid(load(f'{stem}-pixel'), *grid, 40), 4), f'{stem}-pixel.webp', lossless=True)
+    manifest['ui'][name] = {s: web(f'{stem}-{s}.webp') for s in ('flat', 'pixel')}
+if both('kit'):  # 4x4 sprite of 128px tiles, same cutting as the icon sheets
+    imf, imp = load('kit-flat'), load('kit-pixel')
+    (bgf, bf), (bgp, bp) = find_icons(imf), find_icons(imp)
+    med = float(np.median([max(w, h) for _, _, w, h, _c in bf])) / 0.78
+    Sp = min(256, max(max(w, h) for _, _, w, h, _c in bp) / 0.88)
+    kf = Image.new('RGB', (4 * T, 4 * T), (255, 255, 255)); kp = Image.new('RGBA', (4 * T, 4 * T), (0, 0, 0, 0))
+    for i in range(16):
+        pos = ((i % 4) * T, (i // 4) * T)
+        cx, cy, w, h, cell = bf[i]
+        kf.paste(crop_square(imf, cx, cy, max(max(w, h) / 0.78, 0.86 * med), (255, 255, 255), cell).resize((T, T), Image.LANCZOS), pos)
+        cx, cy, w, h, cell = bp[i]
+        kp.paste(upscale(flood_alpha(snap_to_grid(crop_square(imp, cx, cy, Sp, bgp, cell), 32, 32, 24), bgp), 4), pos)
+    webp(kf, 'kit-flat.webp', 90); webp(kp, 'kit-pixel.webp', lossless=True)
+    manifest['kit'] = {s: web(f'kit-{s}.webp') for s in ('flat', 'pixel')}
 with open('src/styles/art-manifest.json', 'w') as fh: json.dump(manifest, fh, indent=2); fh.write(chr(10))
 for f in sorted(os.listdir(OUT)): print(f, Image.open(os.path.join(OUT, f)).size, os.path.getsize(os.path.join(OUT, f)))

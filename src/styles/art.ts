@@ -53,3 +53,25 @@ export function eventArt(eventId: string): Record<Skin, string> | null {
   const events: Pair = manifest.events
   return events[eventId] ?? null
 }
+
+/** The diary images exist only once Dave has drawn them; callers fall back to CSS on null. */
+export function uiArt(name: 'start' | 'start-tall' | 'desk', skin: Skin): string | null {
+  const ui: Partial<Pair> = manifest.ui
+  return ui[name]?.[skin] ?? null
+}
+
+export const KIT = [
+  'tape-yellow', 'tape-teal', 'tape-terracotta', 'corner', 'polaroid', 'stamp-round', 'stamp-rect', 'ribbon',
+  'leaf-green', 'leaf-dry', 'ladybug-walk', 'ladybug-fly', 'scrap-cream', 'scrap-teal', 'star', 'heart',
+] as const
+export type KitId = (typeof KIT)[number]
+
+export function kitSheet(skin: Skin): string | null {
+  const kit: Record<Skin, string> | null = manifest.kit
+  return kit?.[skin] ?? null
+}
+
+/** Position of a piece in the 4x4 kit sheet, reading order. */
+export function kitIndex(id: KitId): number {
+  return KIT.indexOf(id)
+}

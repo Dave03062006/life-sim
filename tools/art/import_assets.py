@@ -17,3 +17,5 @@ for skin in ('Flat', 'Pixel'):
     for a, k in STAGE.items():
         for who, g in (('Boy', 'male'), ('Girl', 'female')): copy(f'{a}_{who}_{skin}', f'scene-{k}-{g}-{s}')
     for n in range(1, 10): copy(f'B_{n:02}_{skin}', f'icons-{n:02}-{s}')
+    for a, k in (('E_Start', 'ui-start'), ('E_StartTall', 'ui-start-tall'), ('E_Desk', 'ui-desk'), ('E_Kit', 'kit')):
+        copy(f'{a}_{skin}', f'{k}-{s}')

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import manifest from './art-manifest.json'
-import { gameScenePath, hasIcon, iconIndex, scenePath } from './art'
+import { gameScenePath, hasIcon, iconIndex, kitIndex, kitSheet, scenePath, uiArt } from './art'
 
 it('finds an icon, then its fallback, then the first icon', () => {
   expect(iconIndex('act-futsal', 'cat-body')).toBe(28)
@@ -22,4 +22,11 @@ it('names only files that exist', () => {
   const paths = JSON.stringify(manifest).match(/\/art\/[^"]+/g) ?? []
   expect(paths.length).toBeGreaterThan(8)
   for (const p of paths) expect({ p, found: existsSync(`public${p}`) }).toEqual({ p, found: true })
+})
+it('gives no UI art or kit until the images exist', () => {
+  expect(uiArt('start', 'flat')).toBeNull()
+  expect(kitSheet('flat')).toBeNull()
+})
+it('numbers the kit in sheet order', () => {
+  expect(kitIndex('ladybug-fly')).toBe(11)
 })
