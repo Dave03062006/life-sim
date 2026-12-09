@@ -293,6 +293,49 @@ Files: `event-<id>-flat.png` and `event-<id>-pixel.png`.
 
 ---
 
+## E. Diary redesign art (8 images)
+
+For Plan 8, the diary look. Save them in `assets/` as `E_Start_Flat.png`, `E_Start_Pixel.png`, `E_StartTall_Flat.png`, `E_StartTall_Pixel.png`, `E_Desk_Flat.png`, `E_Desk_Pixel.png`, `E_Kit_Flat.png`, `E_Kit_Pixel.png`.
+
+Use one chat per skin, starting with that skin's style block. For the Pixel versions of E1 and E2, upload the Flat image and say *"Redraw this exact scene in the Pixel style."*
+
+### E1. Start screen room (1536×1024 landscape)
+
+> The front room of the family home from the character scenes, in warm late-afternoon light, seen from a low angle across a wooden table. **In the foreground, on the table, lies a closed cloth-bound diary**: deep teal fabric cover with a small batik-pattern band across it, a red ribbon bookmark hanging out of the bottom, and slightly worn corners. Beside it: a glass of iced tea and a pencil. In the background, softly out of focus: the louvred window with the mango tree, a standing fan, a wooden cabinet with family photo frames (faces not detailed), batik fabric over a chair. **Keep the middle of the diary cover plain and uncluttered** (the game places its menu there). No people. No text anywhere, including on the diary.
+
+### E2. Start screen room, phone version (1024×1536 portrait)
+
+> The same room and the same diary as the previous image, recomposed as a tall portrait picture: the diary lies in the lower half of the picture, larger, and the window with the mango tree fills the top. Same light, same objects, the diary cover's middle plain. No people. No text.
+
+### E3. Wooden desk texture (1024×1024)
+
+> A seamless, tileable texture of a warm wooden desk top seen straight from above: medium-brown teak planks running left to right, soft natural grain, a few gentle knots, a soft even light with no shadows of objects. Flat, even and **perfectly tileable on all four edges**, with no objects, no vignette, no text.
+
+(Pixel version: the same as a pixel-art wood texture with visible pixel grain, tileable, in the Pixel palette's wood browns.)
+
+### E4. Craft kit sheet (1024×1024)
+
+A 4×4 grid of 16 separate pieces, the same rules as the icon sheets in section B: evenly spaced, each centred in its own cell, Flat on plain pure white and Pixel on plain deep navy (#0f1a3c). **Keep the order exactly.**
+
+1. A strip of washi tape, mustard yellow with small white dots, torn ends, laid horizontally.
+2. A strip of washi tape, teal with a thin batik pattern, torn ends, laid horizontally.
+3. A strip of washi tape, terracotta with thin cream stripes, torn ends, laid horizontally.
+4. A single cream paper photo corner (a small triangle pocket).
+5. An empty white polaroid frame, straight on, with a thicker bottom border.
+6. An empty round rubber-stamp ring, in deep red ink, slightly uneven like a real stamp print.
+7. An empty rectangular rubber-stamp frame, in deep green ink, slightly uneven.
+8. A red satin ribbon bookmark hanging straight down, with a V-cut end.
+9. A single green mango leaf, slightly curled.
+10. A single dry golden-brown leaf, slightly curled.
+11. A small ladybug seen from above, walking, wings closed.
+12. The same ladybug seen from above, wings open, flying.
+13. A torn scrap of cream paper.
+14. A torn scrap of pale teal paper.
+15. A small paper star cut-out, mustard yellow.
+16. A small paper heart cut-out, terracotta.
+
+---
+
 ## Totals
 
 | Group | Images |
@@ -301,7 +344,8 @@ Files: `event-<id>-flat.png` and `event-<id>-pixel.png`.
 | B. Icon sheets (incl. B2) | 18 |
 | C. Mini-game scenes | 16 |
 | D. Event and milestone pictures | 10 |
-| **Total** | **63** |
+| E. Diary redesign art | 8 |
+| **Total** | **71** |
 
 ### B2. Icon sheets for Plan 7's new activities (4 more images, 1024×1024)
 
