@@ -4,7 +4,7 @@ Every picture the game needs, including remakes of the 14 existing images. Each 
 
 ## How to use this sheet
 
-1. **One image per message.** Paste the style block, then the image prompt.
+1. **One image per message.** Paste the style block, then the image prompt. The one exception is the Pixel character scenes, which come as three 2×2 grids (section A9).
 2. **Size.** Ask for the size given under each image: **1024×1024** (square) or **1536×1024** (landscape).
 3. **Character consistency.** Make the boy's images in one ChatGPT chat, and the girl's in another. After the first image in a chat, start each new prompt with: *"Same character as the previous image, same face and skin tone, now older:"*. For the Pixel versions, upload the matching Flat image and say *"Redraw this exact scene in the Pixel style below."* That keeps both skins of a scene identical.
 4. **Save** each result as a PNG with the exact file name given (for example `scene-child-female-flat.png`). Send them to me in batches. Plan 7b converts them and wires them into the game.
@@ -35,9 +35,9 @@ The character stands or sits in the **centre**, full body visible, facing the vi
 
 ---
 
-## A. Character scenes (28 images, 1024×1024)
+## A. Character scenes (19 images, 1024×1024)
 
-Each stage below has **two prompts, Flat and Pixel**, with the same content. Paste the skin's style block, then the description.
+Each stage below has the same content in **Flat and Pixel**. Make the 14 Flat scenes one per message: paste the FLAT style block, then the description. The Pixel scenes come as 3 grids plus the 2 seniors (section A9).
 
 ### A1. Baby (shared by boy and girl)
 Files: `scene-baby-flat.png`, `scene-baby-pixel.png`
@@ -102,6 +102,24 @@ Files: `scene-senior-male-flat.png`, `scene-senior-male-pixel.png`, `scene-senio
 > **Girl:** a 70-year-old Indonesian woman (same person, elderly): silver hair in a small bun, glasses, in a soft batik kebaya-style blouse and a long batik skirt, with a woven fan in her hand, cheerful.
 >
 > **Room (both):** the front terrace of the family home in the late afternoon: a wooden bench, potted plants and orchids, a birdcage (with a bird), a small table with a teapot and two cups, the mango tree in the garden, a terracotta-tiled floor, warm golden light.
+
+### A9. Pixel scenes as 2×2 grids (saves 9 images)
+
+Make every **Flat** scene first, one per message, as above. Then, instead of 14 separate Pixel scenes, make **3 grid images** of four scenes each, plus the 2 senior Pixel scenes on their own (A8, one per message).
+
+Pixel art keeps its look at a quarter of the size, so each grid cell (512×512) is enlarged in the game without going blurry. Flat scenes stay one per image, because their soft gradients would blur.
+
+**How to make each grid:** upload the four Flat images named below in one message, in the order listed, and paste the **PIXEL style block**, then this prompt:
+
+> Redraw these four uploaded images as **one 1024×1024 image split into a 2×2 grid of four equal square panels**, in the Pixel style above. Each panel is one uploaded image, redrawn as the exact same scene: same character, clothes, pose, room and objects. Put them in upload order: first image top-left, second top-right, third bottom-left, fourth bottom-right. Separate the panels with a thin straight line of plain deep navy (#0f1a3c). Each panel is a complete scene that fills its square, with the character in the centre. No text or numbers anywhere, and no labels on the panels.
+
+| Grid file | Top-left | Top-right | Bottom-left | Bottom-right |
+|---|---|---|---|---|
+| `scenes-pixel-1.png` | baby (A1) | small child (A2) | child, boy (A3) | child, girl (A3) |
+| `scenes-pixel-2.png` | early teen, boy (A4) | late teen, boy (A5) | young adult, man (A6) | adult, man (A7) |
+| `scenes-pixel-3.png` | early teen, girl (A4) | late teen, girl (A5) | young adult, woman (A6) | adult, woman (A7) |
+
+Make grid 2 in the boy's chat and grid 3 in the girl's chat. If one panel comes out wrong (a different face, a missing panel, text), ask ChatGPT to redo only that panel and keep the other three. Plan 7b cuts each grid into the 12 separate `scene-…-pixel` files, so you don't need to cut anything.
 
 ---
 
@@ -279,15 +297,15 @@ Files: `event-<id>-flat.png` and `event-<id>-pixel.png`.
 
 | Group | Images |
 |---|---|
-| A. Character scenes | 28 |
+| A. Character scenes (14 Flat, 3 Pixel grids, 2 Pixel seniors) | 19 |
 | B. Icon sheets (incl. B2) | 18 |
 | C. Mini-game scenes | 16 |
 | D. Event and milestone pictures | 10 |
-| **Total** | **72** |
+| **Total** | **63** |
 
 ### B2. Icon sheets for Plan 7's new activities (4 more images, 1024×1024)
 
-Same rules as section B (4×4 grid, same style, Flat on white, Pixel on deep navy #0f1a3c, the order matters). Files: `icons-08-flat.png`, `icons-08-pixel.png`, `icons-09-flat.png`, `icons-09-pixel.png`. Totals become **72 images**.
+Same rules as section B (4×4 grid, same style, Flat on white, Pixel on deep navy #0f1a3c, the order matters). Files: `icons-08-flat.png`, `icons-08-pixel.png`, `icons-09-flat.png`, `icons-09-pixel.png`. These four are already counted in the totals above.
 
 **Sheet 08**
 1. Two mugs on an office desk with a small star (mentoring).
