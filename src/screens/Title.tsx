@@ -21,7 +21,7 @@ export function Title() {
   useEffect(() => first.current?.focus(), [])
   return (
     <>
-      <DeskLife panelOpen={false} />
+      <DeskLife panelOpen={settings || incoming !== null} ladybug={false} />
       <TopBar inert={incoming !== null} />
       <main className="card screen title" inert={settings || incoming !== null}>
         <h1>{GAME_NAME}</h1>

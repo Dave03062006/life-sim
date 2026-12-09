@@ -61,3 +61,11 @@
 [data-style=pixel] :is(.polaroid,.note,.bubble,.flip button){border-radius:0;font-family:inherit}[data-style=pixel] .stamp{transform:none;border-radius:0}
 [data-style=pixel] .album{border-radius:0;box-shadow:0 0 0 2px var(--line),0 0 0 4px var(--edge)}[data-style=pixel] .shade{background:repeating-linear-gradient(90deg,rgba(60,35,15,.45) 0 8px,transparent 8px 16px)}[data-style=pixel] .album::before,[data-style=pixel] .album::after{border-color:var(--edge)}
 [data-style=pixel] .stat-note{border-radius:0;font-family:inherit;font-weight:500}
+
+/* desk life, pixel skin: hard edges and stepped motion */
+[data-style=pixel] .desk-leaf-green{border-radius:0;transform:none;clip-path:polygon(0 0,60% 0,100% 40%,100% 100%,40% 100%,0 60%)}
+[data-style=pixel] :is(.desk-ladybug-walk,.desk-ladybug-fly){border-radius:0;image-rendering:pixelated}
+[data-style=pixel] :is(.desk-ladybug-walk,.desk-ladybug-fly)::before{border-radius:0}
+[data-style=pixel] .desk-ladybug-fly::after{border-radius:0}
+[data-style=pixel] .desk-corner{animation-timing-function:steps(4,end);box-shadow:none}
+:root[data-style=pixel][data-wind='1'] .dock .age{animation-timing-function:steps(4,end)}
