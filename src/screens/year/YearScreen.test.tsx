@@ -54,15 +54,15 @@ it('ages up', async () => {
   expect(screen.getByText(/became a KTP/)).toBeTruthy()
 })
 
-it('shows the birthday for a moment, then the new year', async () => {
+it('turns the page for a moment, then the new year', async () => {
   await start()
   useSettings.getState().update({ reducedMotion: 'off' })
   vi.useFakeTimers()
   try {
     act(() => useApp.getState().ageUp())
-    expect(screen.getByText('Happy birthday')).toBeTruthy()
-    act(() => vi.advanceTimersByTime(1250))
-    expect(screen.queryByText('Happy birthday')).toBeNull()
+    expect(document.querySelector('.turn')).not.toBeNull()
+    act(() => vi.advanceTimersByTime(800))
+    expect(document.querySelector('.turn')).toBeNull()
   } finally {
     vi.useRealTimers()
   }

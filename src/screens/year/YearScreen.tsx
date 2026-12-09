@@ -2,16 +2,17 @@ import { AnimatePresence } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { play } from '../../app/sound'
 import { useApp } from '../../app/store'
+import { stageOf } from '../../life/stages'
 import type { CategoryId, Life } from '../../life/types'
 import { MinigameHost } from '../../minigames/Host'
 import { TopBar } from '../TopBar'
 import { ActivitySheet } from './ActivitySheet'
-import { Birthday } from './Birthday'
 import { Dock } from './Dock'
 import { EventDialog } from './EventDialog'
 import { InterestDialog } from './InterestDialog'
 import { JobBoard } from './JobBoard'
 import { Journal } from './Journal'
+import { PageTurn } from './PageTurn'
 import { Rail } from './Rail'
 import { Result } from './Result'
 
@@ -81,7 +82,7 @@ export function YearScreen({ life }: { life: Life }) {
       <AnimatePresence>{(pendingEvent || lastEvent) && <EventDialog key="event" life={life} />}</AnimatePresence>
       <AnimatePresence>{askingInterest && <InterestDialog key="interest" />}</AnimatePresence>
       <AnimatePresence>{jobBoardOpen && <JobBoard key="jobs" life={life} />}</AnimatePresence>
-      {birthday !== null && <Birthday age={birthday} onDone={endBirthday} />}
+      {birthday !== null && <PageTurn age={birthday} newStage={stageOf(birthday).from === birthday} onDone={endBirthday} />}
     </>
   )
 }

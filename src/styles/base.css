@@ -56,7 +56,7 @@ kbd{font:inherit;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6p
 .app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:20px;min-height:0}
 .rail{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;scrollbar-width:thin;padding:16px;margin:-16px}
 .scene{position:relative;width:var(--rail);height:var(--rail);flex:none;border-radius:4px;border:8px solid #fffaf0;background:#fffaf0;transform:rotate(-1deg)}
-.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:filter .6s}
+.scene img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:filter .6s}
 .badges{position:absolute;left:10px;top:10px;display:grid;gap:6px;justify-items:start}
 .scene.ill::after{content:"";position:absolute;inset:0;background:var(--ill-tint);pointer-events:none}
 .badges-row{display:flex;flex-wrap:wrap;gap:6px}
@@ -176,11 +176,21 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 .folks{display:flex;flex-wrap:wrap;gap:10px}
 .person{display:grid;gap:6px;min-width:132px}
 .people .done{display:block;font-weight:600;line-height:1.7}
-.turn{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);text-align:center;animation:turnbg 1.25s forwards}
-.turn small{font-size:15px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-.turn b{display:block;font-size:min(46vh,340px);font-weight:800;letter-spacing:-.06em;line-height:.9;animation:turnnum 1.25s var(--ease) forwards}
-@keyframes turnnum{0%{transform:scale(.3);opacity:0}22%{transform:scale(1.08);opacity:1}34%,80%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}
-@keyframes turnbg{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+.turn{position:fixed;inset:0;z-index:30;perspective:1600px;pointer-events:auto}
+.leaf{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper,#f6ecd6);transform-origin:left center;animation:turnpage .8s var(--ease) forwards;backface-visibility:hidden}
+.leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,35,15,.35),transparent 40%,rgba(60,35,15,.2));pointer-events:none}
+.leaf b{font-family:var(--hand);font-size:min(40vh,300px);font-weight:400;color:var(--ink,#3b2a20);letter-spacing:-.05em}
+@keyframes turnpage{to{transform:rotateY(-160deg)}}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;opacity:0;animation:scrap .8s ease-in forwards}
+.confetti i:nth-child(odd){transform:rotate(30deg)}
+:root{--c0:#e6a23c;--c1:#d9534f;--c2:#5b9bd5;--c3:#7bb661}
+@keyframes scrap{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(540deg)}}
+.dock .age:active{animation:tug .15s}
+@keyframes tug{50%{transform:translateY(6px)}}
+.e.write{animation:write .3s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes write{from{opacity:0;transform:translateX(-6px)}}
+:root[data-motion=reduce] .e.write{animation-duration:.12s;animation-delay:0s}
 
 /* ---------- media queries ---------- */
 /* pixel type is larger, so the side rail is packed a little tighter to fit a 900px-tall window */

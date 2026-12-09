@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment, type CSSProperties, useEffect, useRef } from 'react'
+import { motion } from 'motion/react'
 import type { JournalEntry, Life } from '../../life/types'
 import { Changes, Closeness } from '../../ui/Changes'
 import { Lifeline } from './Lifeline'
@@ -28,7 +29,9 @@ export function Journal({ life, cover }: { life: Life; cover: number }) {
       <header className="jh">
         <div className="agebig">
           <span className="label">Age</span>
-          <b>{life.age}</b>
+          <motion.b key={life.age} initial={{ opacity: 0, scale: 1.3 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }}>
+            {life.age}
+          </motion.b>
         </div>
         <Lifeline life={life} />
       </header>
@@ -37,7 +40,7 @@ export function Journal({ life, cover }: { life: Life; cover: number }) {
           <Fragment key={age}>
             <h3 className="yr">Age {age}</h3>
             {list.map((e, i) => (
-              <p key={i} className={['e', e.kind === 'activity' && 'did', e.kind === 'memory' && 'mem', age < life.age && 'old', e === newest && 'new'].filter(Boolean).join(' ')}>
+              <p key={i} className={['e', e.kind === 'activity' && 'did', e.kind === 'memory' && 'mem', age < life.age && 'old', e === newest && 'new', age === life.age && 'write'].filter(Boolean).join(' ')} style={age === life.age ? ({ '--i': i } as CSSProperties) : undefined}>
                 {TAG[e.kind] && <span className="tagm">{TAG[e.kind]}</span>}
                 {e.text}
                 <Changes changes={e.changes} />
