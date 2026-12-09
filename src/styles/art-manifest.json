@@ -72,15 +72,135 @@
     }
   },
   "scenes": {
+    "adult-female": {
+      "flat": "/art/scene-adult-female-flat.webp",
+      "pixel": "/art/scene-adult-female-pixel.webp"
+    },
+    "adult-male": {
+      "flat": "/art/scene-adult-male-flat.webp",
+      "pixel": "/art/scene-adult-male-pixel.webp"
+    },
+    "baby-female": {
+      "flat": "/art/scene-baby-female-flat.webp",
+      "pixel": "/art/scene-baby-female-pixel.webp"
+    },
+    "baby-male": {
+      "flat": "/art/scene-baby-male-flat.webp",
+      "pixel": "/art/scene-baby-male-pixel.webp"
+    },
+    "child-female": {
+      "flat": "/art/scene-child-female-flat.webp",
+      "pixel": "/art/scene-child-female-pixel.webp"
+    },
+    "child-male": {
+      "flat": "/art/scene-child-male-flat.webp",
+      "pixel": "/art/scene-child-male-pixel.webp"
+    },
+    "early-teen-female": {
+      "flat": "/art/scene-early-teen-female-flat.webp",
+      "pixel": "/art/scene-early-teen-female-pixel.webp"
+    },
+    "early-teen-male": {
+      "flat": "/art/scene-early-teen-male-flat.webp",
+      "pixel": "/art/scene-early-teen-male-pixel.webp"
+    },
+    "late-teen-female": {
+      "flat": "/art/scene-late-teen-female-flat.webp",
+      "pixel": "/art/scene-late-teen-female-pixel.webp"
+    },
     "late-teen-male": {
       "flat": "/art/scene-late-teen-male-flat.webp",
       "pixel": "/art/scene-late-teen-male-pixel.webp"
+    },
+    "senior-female": {
+      "flat": "/art/scene-senior-female-flat.webp",
+      "pixel": "/art/scene-senior-female-pixel.webp"
+    },
+    "senior-male": {
+      "flat": "/art/scene-senior-male-flat.webp",
+      "pixel": "/art/scene-senior-male-pixel.webp"
+    },
+    "small-child-female": {
+      "flat": "/art/scene-small-child-female-flat.webp",
+      "pixel": "/art/scene-small-child-female-pixel.webp"
+    },
+    "small-child-male": {
+      "flat": "/art/scene-small-child-male-flat.webp",
+      "pixel": "/art/scene-small-child-male-pixel.webp"
+    },
+    "young-adult-female": {
+      "flat": "/art/scene-young-adult-female-flat.webp",
+      "pixel": "/art/scene-young-adult-female-pixel.webp"
+    },
+    "young-adult-male": {
+      "flat": "/art/scene-young-adult-male-flat.webp",
+      "pixel": "/art/scene-young-adult-male-pixel.webp"
     }
   },
   "ambient": {
+    "adult-female": {
+      "flat": "/art/ambient-adult-female-flat.webp",
+      "pixel": "/art/ambient-adult-female-pixel.webp"
+    },
+    "adult-male": {
+      "flat": "/art/ambient-adult-male-flat.webp",
+      "pixel": "/art/ambient-adult-male-pixel.webp"
+    },
+    "baby-female": {
+      "flat": "/art/ambient-baby-female-flat.webp",
+      "pixel": "/art/ambient-baby-female-pixel.webp"
+    },
+    "baby-male": {
+      "flat": "/art/ambient-baby-male-flat.webp",
+      "pixel": "/art/ambient-baby-male-pixel.webp"
+    },
+    "child-female": {
+      "flat": "/art/ambient-child-female-flat.webp",
+      "pixel": "/art/ambient-child-female-pixel.webp"
+    },
+    "child-male": {
+      "flat": "/art/ambient-child-male-flat.webp",
+      "pixel": "/art/ambient-child-male-pixel.webp"
+    },
+    "early-teen-female": {
+      "flat": "/art/ambient-early-teen-female-flat.webp",
+      "pixel": "/art/ambient-early-teen-female-pixel.webp"
+    },
+    "early-teen-male": {
+      "flat": "/art/ambient-early-teen-male-flat.webp",
+      "pixel": "/art/ambient-early-teen-male-pixel.webp"
+    },
+    "late-teen-female": {
+      "flat": "/art/ambient-late-teen-female-flat.webp",
+      "pixel": "/art/ambient-late-teen-female-pixel.webp"
+    },
     "late-teen-male": {
       "flat": "/art/ambient-late-teen-male-flat.webp",
       "pixel": "/art/ambient-late-teen-male-pixel.webp"
+    },
+    "senior-female": {
+      "flat": "/art/ambient-senior-female-flat.webp",
+      "pixel": "/art/ambient-senior-female-pixel.webp"
+    },
+    "senior-male": {
+      "flat": "/art/ambient-senior-male-flat.webp",
+      "pixel": "/art/ambient-senior-male-pixel.webp"
+    },
+    "small-child-female": {
+      "flat": "/art/ambient-small-child-female-flat.webp",
+      "pixel": "/art/ambient-small-child-female-pixel.webp"
+    },
+    "small-child-male": {
+      "flat": "/art/ambient-small-child-male-flat.webp",
+      "pixel": "/art/ambient-small-child-male-pixel.webp"
+    },
+    "young-adult-female": {
+      "flat": "/art/ambient-young-adult-female-flat.webp",
+      "pixel": "/art/ambient-young-adult-female-pixel.webp"
+    },
+    "young-adult-male": {
+      "flat": "/art/ambient-young-adult-male-flat.webp",
+      "pixel": "/art/ambient-young-adult-male-pixel.webp"
     }
   },
   "games": {

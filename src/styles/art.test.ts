@@ -9,9 +9,10 @@ it('finds an icon, then its fallback, then the first icon', () => {
   expect(iconIndex('not-drawn-yet', 'nor-this')).toBe(0)
   expect([hasIcon('act-futsal'), hasIcon('not-drawn-yet')]).toEqual([true, false])
 })
-it('falls back to the nearest stage, then the other gender', () => {
+it('has its own scene for every stage and gender', () => {
   expect(scenePath('late-teen', 'male', 'flat')).toBe('/art/scene-late-teen-male-flat.webp')
-  expect(scenePath('adult', 'female', 'pixel')).toBe('/art/scene-late-teen-male-pixel.webp')
+  expect(scenePath('adult', 'female', 'pixel')).toBe('/art/scene-adult-female-pixel.webp')
+  expect(scenePath('baby', 'female', 'flat')).toBe('/art/scene-baby-female-flat.webp')
 })
 it('has a mini-game scene for Body and a plain panel elsewhere', () => {
   expect(gameScenePath('body', 'flat')).toBe('/art/game-body-flat.webp')
