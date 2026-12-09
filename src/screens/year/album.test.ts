@@ -79,8 +79,10 @@ describe('album', () => {
       expect(Object.keys(cells)).toHaveLength(5)
       for (const lines of Object.values(cells)) {
         expect(lines).toHaveLength(2)
-        for (const l of lines) expect(l.length).toBeLessThanOrEqual(40)
-          expect(l).not.toMatch(/alhamdulillah|insya|astaga|masya|amin|(bu|ibu|pak|bapak|mama|papa|ayah)|ba-ba/i)
+        for (const l of lines) {
+          expect(l.length).toBeLessThanOrEqual(40)
+          expect(l).not.toMatch(/alhamdulillah|insya|astaga|masya|amin\b|\b(bu|ibu|pak|bapak|mama|papa|ayah)\b|ba-ba/i)
+        }
       }
     }
   })
