@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { energyBudget, energyLeft } from '../../life/energy'
 import { stageOf } from '../../life/stages'
 import type { CategoryId, Life } from '../../life/types'
@@ -24,6 +25,8 @@ interface DockProps {
 export function Dock({ life, open, onToggle, onAgeUp }: DockProps) {
   const budget = energyBudget(life)
   const left = energyLeft(life)
+  const [last, setLast] = useState({ left, spent: -1 })
+  if (last.left !== left) setLast({ left, spent: left < last.left ? left : -1 }) // derived state: only a change in `left` moves the mark
   const categories = stageOf(life.age).categories
   const cat = (id: CategoryId) => (
     <button key={id} className="cat" aria-pressed={open === id} onClick={() => onToggle(id)}>
@@ -38,7 +41,7 @@ export function Dock({ life, open, onToggle, onAgeUp }: DockProps) {
         <b>Energy</b>
         <div className="pips" aria-hidden="true">
           {Array.from({ length: budget }, (_, i) => (
-            <i key={i} className={i < left ? undefined : 'off'} />
+            <i key={i} className={i < left ? undefined : i === last.spent ? 'off spent' : 'off'} />
           ))}
           {Array.from({ length: Math.max(0, -left) }, (_, i) => (
             <i key={`over-${i}`} className="over" />
