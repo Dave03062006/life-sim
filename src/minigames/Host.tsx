@@ -1,4 +1,4 @@
-import { type PointerEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
 import { packFor } from '../content'
 import { illnessEffects } from '../life/illness'
 import { RESULT_SOUND, play } from '../app/sound'
@@ -81,6 +81,7 @@ function Game({ def, mods, seed }: { def: ActivityDef; mods: Modifiers; seed: nu
   const modal = useRef<HTMLDivElement>(null)
   const ballEl = useRef<HTMLElement>(null)
   const back = useRef<HTMLButtonElement>(null)
+  const typeBox = useRef<HTMLInputElement>(null)
   const { ball, instruction = entry.instruction, verb = entry.verb } = THEMES[theme] ?? {}
   const hasBall = ball && type === 'timing' // the futsal ball belongs to Timing only
 
@@ -118,6 +119,7 @@ function Game({ def, mods, seed }: { def: ActivityDef; mods: Modifiers; seed: nu
       const input = inputOf(e, rules.input === 'text')
       // a focused button (Skip, Back) answers its own keys
       if (!input || game.current.over || e.target instanceof HTMLButtonElement) return
+      if (e.target === typeBox.current && input.kind === 'text' && input.text !== '') return // the box's input event sends it
       e.preventDefault()
       if (!e.repeat) send(input)
     }
@@ -140,7 +142,14 @@ function Game({ def, mods, seed }: { def: ActivityDef; mods: Modifiers; seed: nu
     }
   }, [game, rules])
 
-  useEffect(() => modal.current?.focus(), [])
+  useEffect(() => (typeBox.current ?? modal.current)?.focus(), [])
+  // Phones have no keydown for letters: a box over the words opens the keyboard and reports what was typed.
+  const typed = (e: FormEvent<HTMLInputElement>) => {
+    const ev = e.nativeEvent as InputEvent
+    if ((ev.inputType ?? '').startsWith('delete')) send({ kind: 'text', text: '' })
+    else for (const ch of ev.data ?? '') send({ kind: 'text', text: ch })
+    e.currentTarget.value = ' ' // a space to delete, so Backspace always fires
+  }
 
   // The result lands when the ball does; the timer covers a tab that draws no frames.
   useEffect(() => {
@@ -199,11 +208,14 @@ function Game({ def, mods, seed }: { def: ActivityDef; mods: Modifiers; seed: nu
         <h2 id="game-title">{def.title}</h2>
         <p>{instruction}</p>
         {life && illnessEffects(life, packFor(life.country)).map((label) => <p key={label} className="note">{label}</p>)}
-        <div onPointerDown={shown || skipped ? undefined : pointer('down')} onPointerMove={shown || skipped ? undefined : pointer('move')}>
+        <div className="gamearea" onPointerDown={shown || skipped ? undefined : pointer('down')} onPointerMove={shown || skipped ? undefined : pointer('move')}>
           <View view={view} def={def} send={send} effects={effects && hit ? 'flash zoom' : undefined}>
             {hasBall && <i className="ball" ref={ballEl} />}
             {shown && !skipped && <div className={reduced ? 'shout shown' : 'shout on'}>{wordFor(theme, result.tier)}</div>}
           </View>
+          {rules.input === 'text' && !shown && !skipped && (
+            <input ref={typeBox} className="typebox" aria-label="Type the words here" defaultValue=" " inputMode="text" autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} onInput={typed} />
+          )}
         </div>
         <div className="mf">
           <div className="res">

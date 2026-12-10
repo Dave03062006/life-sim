@@ -47,7 +47,7 @@ export const wider: Record<string, StageId[]> = {
   library: CH_UP, english: CH_UP, chess: CH_UP, diary: CH_UP, 'puzzle-cube': CH_UP, code: ET_UP,
   futsal: [CH, ET, LT, YA, AD], jog: CH_UP, gym: [LT, YA, AD, SE], badminton: CH_UP, swim: CH_UP, silat: CH_UP,
   checkup: ET_UP, dentist: [SC, ...CH_UP], 'eat-better': CH_UP, counsellor: [ET, LT],
-  cook: [SC, ...CH_UP], 'family-dinner': [B, SC, ...CH_UP], 'call-nenek': [SC, ...CH_UP], 'new-friend': CH_UP,
+  cook: [SC, ...CH_UP], 'family-dinner': [B, SC, ...CH_UP], 'call-nenek': [SC, ...CH_UP], 'new-friend': CH_UP, 'look-for-love': [LT, YA, AD],
   'sell-snacks': [CH, ET, LT], tutor: [LT, YA, AD, SE], 'save-bank': CH_UP, motorbike: [LT, YA, AD, SE], 'join-bpjs': GROWN, clothes: ET_UP, 'warung-shift': [LT, YA, AD],
   band: ET_UP, warnet: [ET, LT, YA], film: CH_UP, karaoke: ET_UP, 'ride-town': ET_UP, comics: CH_UP,
   nap: [B, SC, ...CH_UP], 'sleep-in': CH_UP, meditate: ET_UP, pijat: GROWN, holiday: CH_UP, 'do-nothing': CH_UP,
@@ -99,6 +99,9 @@ const base: ActivityDef[] = [
       good: 'You made a new friend: {name}.',
       great: 'You made a new friend: {name}.',
     },
+  }),
+  a('look-for-love', 'people', 'Look for someone', 'Say yes to the invitations. Maybe someone catches your eye.', '', 1, 0, { happiness: 2 }, 'You met {name}, and you keep thinking about them.', {
+    makes: 'crush', requires: [{ kind: 'single', reason: 'You already have someone.' }],
   }),
   a('warung-shift', 'money', 'Shift at the warung', 'Serve customers at Bu Yanti’s food stall.', 'memory', 2, 60000, { stress: 2 }, 'You worked shifts at the warung.'),
   a('sell-snacks', 'money', 'Sell snacks at school', 'Buy kue in bulk and sell it at break time.', 'quiz', 1, 35000, { reputation: 1 }, 'You sold snacks at break time.'),

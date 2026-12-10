@@ -215,6 +215,11 @@ export const useApp = create<AppState>()((set, get) => {
       if (!def) return
       const offer = offersFor(life, def.category, pack).find((o) => o.def.id === activityId)
       if (!offer || offer.blocked) return
+      if (def.makes === 'crush' && life.interest === null) {
+        set({ askingInterest: true }) // the romance question comes first
+        resume = () => get().begin(activityId)
+        return
+      }
       if (def.minigame) return play(life, def)
       const { life: next, tier, entry } = finishActivity(life, def, GOOD_SCORE)
       set({ life: next, lastResult: { def, tier, entry } })

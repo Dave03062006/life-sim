@@ -25,7 +25,7 @@ It is in the same genre as BitLife, but has its own name, look and writing. Noth
 - Ageing up, with the KTP milestone at 17.
 - Events when you age up. Pick what to do and how (calmly, bluntly, with a joke); the how and your luck shape the result.
 - Memories. Big moments leave a dot on the lifeline, open extra options to you later, and are quoted back in later events.
-- Your family and friends, each with a closeness. Spend time, talk, give a gift, or ask a crush out.
+- Your family and friends, each with a closeness. Spend time, talk, give a gift, or ask a crush out. From 15, Look for someone (People) finds a crush while you are single.
 - The romance question, asked once and changeable in Settings.
 - Two art styles, switchable at any time.
 - Settings: sound, reduce motion, relaxed mini-games.

@@ -124,6 +124,23 @@ it('sends printable keys and Backspace as text in a text game', async () => {
     GAMES.typing = real
   }
 })
+it('takes phone typing through the box over the words', async () => {
+  const spyRules = { ...typing, step: vi.fn<typeof typing.step>(typing.step) }
+  const real = GAMES.typing
+  GAMES.typing = { ...real, rules: spyRules }
+  try {
+    await begin('homework')
+    frame(0)
+    const box = screen.getByLabelText('Type the words here')
+    expect(document.activeElement).toBe(box)
+    fireEvent(box, new InputEvent('input', { data: 'a', inputType: 'insertText', bubbles: true }))
+    fireEvent(box, new InputEvent('input', { inputType: 'deleteContentBackward', bubbles: true }))
+    frame(20)
+    expect(spyRules.step).toHaveBeenCalledWith(expect.anything(), ['a', ''].map((text) => ({ kind: 'text', text })))
+  } finally {
+    GAMES.typing = real
+  }
+})
 it('sends Space and digits as text in Typing and keeps the year screen keys quiet', async () => {
   const spyRules = { ...typing, step: vi.fn<typeof typing.step>(typing.step) }
   const real = GAMES.typing

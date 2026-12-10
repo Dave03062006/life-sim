@@ -2,7 +2,7 @@ import { createRng } from '../../engine/random'
 import { STEP, type GameRules, type Modifiers } from '../framework'
 
 const LENGTH = 5
-export interface MemoryView { phase: 'watch' | 'repeat' | 'done'; lit: number | null; entered: number[]; length: number; pads: 4 }
+export interface MemoryView { phase: 'watch' | 'repeat' | 'done'; lit: number | null; entered: number[]; right: boolean[]; length: number; pads: 4 }
 export interface MemoryState { mods: Modifiers; seq: number[]; steps: number; entered: number[] }
 
 const cycle = (m: Modifiers) => 0.8 * m.preview // seconds per pad: lit 0.6, gap 0.2
@@ -31,7 +31,7 @@ export const memory: GameRules<MemoryState, MemoryView> = {
     const t = s.steps * STEP
     const slot = Math.floor(t / cycle(s.mods))
     const lit = watching && t - slot * cycle(s.mods) < 0.6 * s.mods.preview ? s.seq[slot]! : null
-    return { phase: watching ? 'watch' : isDone(s) ? 'done' : 'repeat', lit, entered: s.entered, length: LENGTH, pads: 4 }
+    return { phase: watching ? 'watch' : isDone(s) ? 'done' : 'repeat', lit, entered: s.entered, right: s.entered.map((p, i) => p === s.seq[i]), length: LENGTH, pads: 4 }
   },
   done: isDone,
   score(s) {

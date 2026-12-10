@@ -178,6 +178,8 @@ describe('resolving events', () => {
     const life = testLife({ pendingEvents: [...pending('gone-from-pack'), ...pending('cover-friend', { friend: 'p-9' }), ...pending('bad-day'), ...pending('nope')] })
     expect(dropStale(life, pack).pendingEvents).toEqual([...pending('bad-day'), ...pending('nope')])
     expect(dropStale(testLife({ pendingEvents: pending('nope') }), pack).pendingEvents).toEqual([])
+    const mother = testLife().people.find((p) => p.relation === 'mother')!.id
+    expect(dropStale(testLife({ pendingEvents: pending('propose', { them: mother }) }), pack).pendingEvents).toEqual([]) // a forged cast
     const fine = testLife({ pendingEvents: pending('bad-day') })
     expect(dropStale(fine, pack)).toBe(fine)
   })

@@ -7,7 +7,7 @@ import { addPerson, nudgeCloseness, personById } from './people'
 import { stageOf } from './stages'
 import { applyChanges, roundAway } from './stats'
 import { currentStep, nextStepOf } from './work'
-import type { Change, Gender, JournalEntry, Life, Person, StatKey } from './types'
+import type { Change, Gender, JournalEntry, Life, Person, Relation, StatKey } from './types'
 
 export const DEFAULT_MANNERS: { id: string; label: string; kind: MannerKind }[] = [
   { id: 'calm', label: 'Calmly', kind: 'calm' },
@@ -30,7 +30,7 @@ function holds(life: Life, c: Condition): boolean {
   }
 }
 
-const CRUSH_GENDER = { women: ['female'], men: ['male'], both: ['female', 'male'], none: [] } as const
+export const CRUSH_GENDER = { women: ['female'], men: ['male'], both: ['female', 'male'], none: [] } as const
 
 function fits(life: Life, p: Person, role: NonNullable<EventDef['cast']>[string]): boolean {
   const { relation, minAge, maxAge } = typeof role === 'string' ? { relation: role, minAge: 0, maxAge: Infinity } : { maxAge: Infinity, ...role }
@@ -155,9 +155,19 @@ const MANNER_SCALE: Record<MannerKind, (tier: EventTier) => number> = {
 }
 
 /** Drops leading pending events that cannot show: gone from the pack, or a cast person has left. */
+/** The person events have no cast in content; who they may be about. */
+const PERSON_EVENT_ROLE: Record<string, Relation> = { 'ask-out': 'crush', propose: 'partner', wedding: 'spouse' }
+
+/** Drops leading pending events that can no longer happen, or whose cast does not fit (a forged save). */
 export function dropStale(life: Life, pack: ContentPack): Life {
-  const first = life.pendingEvents.findIndex((p) =>
-    pack.events.some((e) => e.id === p.eventId) && Object.values(p.cast).every((id) => personById(life, id)))
+  const first = life.pendingEvents.findIndex((p) => {
+    const ev = pack.events.find((e) => e.id === p.eventId)
+    return ev !== undefined && Object.entries(p.cast).every(([role, id]) => {
+      const person = personById(life, id)
+      const want = ev.cast?.[role] ?? PERSON_EVENT_ROLE[p.eventId]
+      return person !== undefined && (want === undefined || person.relation === (typeof want === 'string' ? want : want.relation))
+    })
+  })
   if (first === 0 || life.pendingEvents.length === 0) return life // unchanged: no needless save
   return { ...life, pendingEvents: first < 0 ? [] : life.pendingEvents.slice(first) }
 }

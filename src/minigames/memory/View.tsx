@@ -26,8 +26,14 @@ export function MemoryView({ view, def, send, children }: Props) {
         ))}
       </div>
       <p className="memstatus">
-        {view.phase === 'watch' ? 'Watch…' : 'Your turn'}{' '}
-        <span aria-hidden="true">{Array.from({ length: view.length }, (_, i) => (i < view.entered.length ? '●' : '○')).join(' ')}</span>
+        {view.phase === 'watch' ? 'Watch… your turn comes next' : 'Your turn'}{' '}
+        {/* each entry is marked at once: a dot when right, a cross when wrong */}
+        <span aria-hidden="true">{Array.from({ length: view.length }, (_, i) => (i >= view.entered.length ? '○' : view.right[i] ? '●' : '✕')).join(' ')}</span>
+      </p>
+      <p className="sr-only" aria-live="polite">
+        {view.phase === 'watch'
+          ? view.lit !== null ? `Pad ${view.lit + 1}, ${labels[view.lit]}` : ''
+          : `${view.entered.length} of ${view.length} entered${view.right.at(-1) === false ? ', last one wrong' : ''}`}
       </p>
       {children}
     </div>

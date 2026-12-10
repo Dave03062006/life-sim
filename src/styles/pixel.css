@@ -7,7 +7,7 @@
 
 [data-style=pixel] *{image-rendering:pixelated}
 [data-style=pixel] :is(.card,.scene,.act,.age,.seg,.primary,.meter,.pitch,.opt){--frame:0 -2px 0 0 var(--line),0 2px 0 0 var(--line),-2px 0 0 0 var(--line),2px 0 0 0 var(--line),-2px -2px 0 0 var(--edge),2px -2px 0 0 var(--edge),-2px 2px 0 0 var(--edge),2px 2px 0 0 var(--edge),0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge);box-shadow:var(--frame);border-radius:0}
-[data-style=pixel] :is(.act,.seg,.meter,.opt){--line:#3F58B0}
+[data-style=pixel] :is(.act,.seg,.meter,.opt){--line:#6F86D6}
 [data-style=pixel] :is(.label,.yr,.tagm){color:var(--accent);font-size:13px;font-weight:500;letter-spacing:.08em}
 [data-style=pixel] :is(.who h1,.agebig b,.sh h2,.modal h2,.money b){font-weight:700;letter-spacing:0;text-shadow:2px 2px 0 var(--edge)}
 [data-style=pixel] .agebig b{color:var(--accent);text-shadow:4px 4px 0 var(--edge);letter-spacing:.02em}

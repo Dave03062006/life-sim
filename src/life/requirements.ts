@@ -26,6 +26,7 @@ export function blockedBy(life: Life, reqs: readonly Requirement[]): string | nu
       : r.kind === 'flag' ? life.flags.includes(r.flag)
       : r.kind === 'no-flag' ? !life.flags.includes(r.flag)
       : r.kind === 'owns' ? life.belongings.includes(r.item)
+      : r.kind === 'single' ? !life.people.some((p) => p.relation === 'crush' || p.relation === 'partner' || p.relation === 'spouse')
       : r.kind === 'job' ? life.job !== null
       : true
     if (!ok) return r.reason

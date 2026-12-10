@@ -23,8 +23,8 @@ describe('indonesia content', () => {
     expect(THEMES['entrance-test']?.count).toBe(10)
     expect(questionsFor(THEMES['entrance-test']!.quiz!, 1, 10)).toHaveLength(10)
   })
-  it('offers 55 late-teen activities, at least four in every category', () => {
-    expect(lateTeen).toHaveLength(55)
+  it('offers 56 late-teen activities, at least four in every category', () => {
+    expect(lateTeen).toHaveLength(56)
     for (const c of stageOf(16).categories) {
       expect({ c, ok: lateTeen.filter((a) => a.category === c).length >= 4 }).toEqual({ c, ok: true })
     }

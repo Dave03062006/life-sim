@@ -33,6 +33,16 @@ describe('activities', () => {
     const s = finishActivity(once, act('jog'), 0.6).life
     expect([s.stats.health, s.stats.stress, s.doneThisYear.jog]).toEqual([60, 34, 2])
   })
+  it('finds a crush who fits the romance answer, and only while single', () => {
+    const single = testLife({ age: 17, interest: 'men', people: testLife().people.filter((p) => !['crush', 'partner', 'spouse'].includes(p.relation)) })
+    const found = finishActivity(single, act('look-for-love'), GOOD_SCORE)
+    const crush = found.life.people.find((p) => p.relation === 'crush')!
+    expect(crush.gender).toBe('male')
+    expect(found.entry.text).toContain(crush.name)
+    expect(offer(found.life, 'look-for-love').blocked).toBe('You already have someone.')
+    const alone = finishActivity({ ...single, interest: 'none' }, act('look-for-love'), GOOD_SCORE)
+    expect(alone.life.people.some((p) => p.relation === 'crush')).toBe(false)
+  })
   it('lets a free activity fade to nothing when repeated', () => {
     let life = testLife({ age: 40, stats: { ...testLife().stats, happiness: 10 } })
     for (let i = 0; i < 30; i++) life = finishActivity(life, act('call-relative'), 1).life

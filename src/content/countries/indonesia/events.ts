@@ -989,18 +989,18 @@ const lifeChoices: EventDef[] = [
   },
   {
     id: 'ya-two-offers', kind: 'choice', stages: ['young-adult'], weight: 3,
-    title: 'Two offers',
-    text: 'One job pays a little more but is far from home. The other pays less and is ten minutes away.',
+    title: 'Two short contracts',
+    text: 'Two places want you for a month of contract work. One pays a little more but is far from home. The other pays less and is ten minutes away.',
     actions: [
-      act('far', 'Take the higher pay', 65, [
-        o('The pay is better and your colleagues are friendly. The commute is long, but it was worth it.', { effects: { stress: 2, reputation: 2 }, money: 300_000 }),
-        o('The pay is better, though the commute eats your mornings.', { effects: { stress: 4 }, money: 200_000 }),
-        o('The job was harder than described and the commute drained you.', { effects: { stress: 6, happiness: -3 }, money: 100_000 }),
+      act('far', 'Take the far one', 65, [
+        o('The month paid well and the people were friendly. The commute was long, but it was worth it.', { effects: { stress: 2, reputation: 2 }, money: 300_000 }),
+        o('The pay was better, though the commute ate your mornings.', { effects: { stress: 4 }, money: 200_000 }),
+        o('The work was harder than described and the commute drained you.', { effects: { stress: 6, happiness: -3 }, money: 100_000 }),
       ]),
-      act('near', 'Take the job near home', 75, [
-        o('You get home early, cook and sleep well. The pay is enough.', { effects: { happiness: 3, stress: -3 }, money: 150_000 }),
+      act('near', 'Take the one near home', 75, [
+        o('You got home early, cooked and slept well. The pay was enough.', { effects: { happiness: 3, stress: -3 }, money: 150_000 }),
         o('Quiet, steady work. Nothing exciting, but nothing to fear either.', { effects: { stress: -1 }, money: 100_000 }),
-        o('The work was dull and you wondered about the other offer.', { effects: { happiness: -2 }, money: 100_000 }),
+        o('The work was dull and you wondered about the other contract.', { effects: { happiness: -2 }, money: 100_000 }),
       ]),
       act('think', 'Ask for a few days to think', 70, [
         o('Both places respected the request, and you chose calmly.', { effects: { stress: -2, reputation: 1 } }),

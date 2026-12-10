@@ -12,6 +12,7 @@ export type Requirement =
   | { kind: 'flag'; flag: string; reason: string }
   | { kind: 'no-flag'; flag: string; reason: string }
   | { kind: 'owns'; item: string; reason: string }
+  | { kind: 'single'; reason: string } // no crush, partner or spouse
   | { kind: 'job'; reason: string } // you hold a job
 export interface CareerStep { title: string; salary: number; hours: 'full' | 'part'; requires?: Requirement[] }
 export interface CareerDef { id: string; name: string; minAge: number; steps: CareerStep[]; business?: true; startCost?: number }
@@ -37,7 +38,7 @@ export interface ActivityDef {
   buys?: string // a belonging id, added when the activity finishes
   with?: Relation // one person of this relation joins (a woman first, so a grandmother before a grandfather); blocked when there is none
   together?: Relation[] // everyone of these relations joins, closeness +2 each
-  makes?: 'friend' // a Good or Great result adds a new same-age friend of your gender
+  makes?: 'friend' | 'crush' // a Good or Great result adds a new same-age friend of your gender, or a crush who fits your romance answer
   lines: string | Record<ResultTier, string> // journal text
 }
 export interface ContentPack {

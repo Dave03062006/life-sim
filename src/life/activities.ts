@@ -8,6 +8,7 @@ import { formatRupiah } from './format'
 import { blockedBy } from './requirements'
 import { addPerson, nudgeCloseness } from './people'
 import { stageOf } from './stages'
+import { CRUSH_GENDER } from './events'
 import { treatmentOffers } from './treatment'
 import { applyChanges, isBenefit, roundAway } from './stats'
 import type { CategoryId, Change, JournalEntry, Life, Person, Relation, StatKey } from './types'
@@ -166,6 +167,19 @@ export function finishActivity(life: Life, plain: ActivityDef, score: number, pe
     after = addPerson(after, { id: '', name, relation: 'friend', gender: life.gender, age: life.age, closeness: NEW_FRIEND_CLOSENESS })
     text = text.replace('{name}', name)
     rng = r.state
+  }
+  if (def.makes === 'crush' && (tier === 'good' || tier === 'great')) {
+    const genders = CRUSH_GENDER[life.interest ?? 'none']
+    if (genders.length === 0) text = 'You looked around, then decided you are happy on your own for now.'
+    else {
+      const r = createRng(rng)
+      const gender = r.pick([...genders])
+      const taken = new Set([...life.name.split(' '), ...after.people.map((p) => p.name)])
+      const name = r.pick(NAMES[gender].filter((n) => !taken.has(n)))
+      after = addPerson(after, { id: '', name, relation: 'crush', gender, age: life.age + r.int(-1, 2), closeness: 40 })
+      text = text.replace('{name}', name)
+      rng = r.state
+    }
   }
 
   const entry: JournalEntry = { age: life.age, kind: 'activity', text, changes, ...(company.length > 0 && { people: moved }) }
