@@ -1,7 +1,7 @@
 import { act, fireEvent, render } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useSettings } from '../../engine/settings'
-import { PageTurn, TURN_MS } from './PageTurn'
+import { PageTurn, REDUCED_MS, TURN_MS } from './PageTurn'
 
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => {
@@ -34,10 +34,18 @@ it('shows confetti only when a new stage starts', () => {
   expect(container.querySelector('.turn-confetti')).toBeNull()
 })
 
-it('calls onDone at once with reduced motion', () => {
+it('fades the room wash, then ends, with reduced motion', () => {
   useSettings.getState().update({ reducedMotion: 'on' })
   const onDone = vi.fn<() => void>()
   const { container } = render(<PageTurn age={7} newStage onDone={onDone} />)
+  expect(onDone).not.toHaveBeenCalled()
+  expect(container.querySelector('.turn-sky')).not.toBeNull()
+  expect(container.querySelector('.leaf')).toBeNull()
+  act(() => void vi.advanceTimersByTime(REDUCED_MS))
   expect(onDone).toHaveBeenCalledTimes(1)
-  expect(container.innerHTML).toBe("")
+})
+it('lights the page and the room through one day', () => {
+  const { container } = render(<PageTurn age={7} newStage={false} onDone={() => {}} />)
+  expect(container.querySelector('.turn-sky')).not.toBeNull()
+  expect(container.querySelector('.leaf .sky')).not.toBeNull()
 })

@@ -180,9 +180,18 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 .person{display:grid;gap:6px;min-width:132px}
 .people .done{display:block;font-weight:600;line-height:1.7}
 .turn{position:fixed;inset:0;z-index:30;perspective:1600px;pointer-events:auto}
-.turn .leaf{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper,#f6ecd6);transform-origin:left center;animation:turnpage .8s var(--ease) forwards;backface-visibility:hidden}
-.turn .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,35,15,.35),transparent 40%,rgba(60,35,15,.2));pointer-events:none}
-.turn .leaf b{font-family:var(--hand);font-size:min(40vh,300px);font-weight:400;color:var(--ink,#3b2a20);letter-spacing:-.05em}
+.turn .leaf{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper,#f6ecd6);transform-origin:left center;animation:turnpage .7s var(--turn-ease,cubic-bezier(.55,0,.35,1)) .2s forwards;backface-visibility:hidden}
+/* Sunset scroll: one day passes while the page turns; subuh, midday, maghrib, night (spec 2026-12-10) */
+@keyframes day{0%{background-color:#5b6fa8}30%{background-color:#f2c45a}60%{background-color:#e8743b}85%,100%{background-color:#2a2f6b}}
+@keyframes wash{0%{opacity:0}20%,75%{opacity:.25}100%{opacity:0}}
+@keyframes curl{to{opacity:1}}
+.turn-sky{position:absolute;inset:0;opacity:0;pointer-events:none;animation:day .9s linear forwards,wash .9s ease-in-out forwards}
+.turn .leaf .sky{position:absolute;inset:0;opacity:.45;mix-blend-mode:multiply;pointer-events:none;animation:day .9s linear forwards}
+.turn.calm{pointer-events:none}
+.turn-sky.fade{animation-duration:.12s}
+:root[data-motion=reduce] .turn-sky.fade{animation-duration:.12s!important}
+.turn .leaf::after{content:"";position:absolute;inset:0;opacity:.3;animation:curl .5s .4s forwards;background:linear-gradient(90deg,rgba(60,35,15,.35),transparent 40%,rgba(60,35,15,.2));pointer-events:none}
+.turn .leaf b{position:relative;animation:thump .2s ease-out both;font-family:var(--hand);font-size:min(40vh,300px);font-weight:400;color:var(--ink,#3b2a20);letter-spacing:-.05em}
 @keyframes turnpage{to{transform:rotateY(-160deg)}}
 .turn-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .turn-confetti i{position:absolute;top:-16px;width:9px;height:14px;opacity:0;animation:scrap .8s ease-in forwards}

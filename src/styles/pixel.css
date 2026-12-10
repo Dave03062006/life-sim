@@ -72,3 +72,6 @@
 [data-style=pixel] .diary-cover{border-radius:0}
 [data-style=pixel] .diary-under,[data-style=pixel] .diary-page{border-radius:0}
 [data-style=pixel] .diary-tabs button{border-radius:0}
+[data-style=pixel] :is(.turn-sky,.turn .leaf .sky){animation-timing-function:steps(1,end)} /* one hard jump per part of the day */
+[data-style=pixel] .turn .leaf{--turn-ease:var(--ease)}
+[data-style=pixel] .turn .leaf .sky{mix-blend-mode:normal;opacity:.4}

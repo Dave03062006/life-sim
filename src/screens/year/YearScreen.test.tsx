@@ -8,6 +8,7 @@ import { createSaves } from '../../engine/save/saves'
 import { memoryStore } from '../../engine/save/storage'
 import { useSettings } from '../../engine/settings'
 import { testLife } from '../../life/testLife'
+import { TURN_MS } from './PageTurn'
 
 const start = async () => {
   useSettings.getState().update({ reducedMotion: 'on' })
@@ -61,7 +62,7 @@ it('turns the page for a moment, then the new year', async () => {
   try {
     act(() => useApp.getState().ageUp())
     expect(document.querySelector('.turn')).not.toBeNull()
-    act(() => vi.advanceTimersByTime(800))
+    act(() => vi.advanceTimersByTime(TURN_MS))
     expect(document.querySelector('.turn')).toBeNull()
   } finally {
     vi.useRealTimers()

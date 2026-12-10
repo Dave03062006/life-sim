@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../../ui/useReducedMotion'
 
-export const TURN_MS = 800
+export const TURN_MS = 900
+export const REDUCED_MS = 120 // reduced motion: only the room wash fades
 
 /** The click or key release that follows a skipping tap or key must not reach the Age up button underneath. */
 function swallowFollowUp() {
@@ -21,7 +22,7 @@ function swallowFollowUp() {
 
 const SCRAPS = Array.from({ length: 24 }, (_, i) => i)
 
-/** A diary page curls over the journal showing the new age. A tap or key skips it. Reduced motion skips it at once. */
+/** A diary page curls over the journal showing the new age while the light runs through one day (the Sunset scroll). A tap or key skips it. Reduced motion shows only a short fade. */
 export function PageTurn({ age, newStage, onDone }: { age: number; newStage: boolean; onDone(): void }) {
   const reduced = useReducedMotion()
   const done = useRef(false)
@@ -34,11 +35,7 @@ export function PageTurn({ age, newStage, onDone }: { age: number; newStage: boo
     }
   })
   useEffect(() => {
-    if (reduced) {
-      finish.current()
-      return
-    }
-    const timer = setTimeout(() => finish.current(), TURN_MS)
+    const timer = setTimeout(() => finish.current(), reduced ? REDUCED_MS : TURN_MS)
     const skip = (e: Event) => {
       if (done.current) return
       e.preventDefault()
@@ -54,10 +51,18 @@ export function PageTurn({ age, newStage, onDone }: { age: number; newStage: boo
       window.removeEventListener('keydown', skip, true)
     }
   }, [reduced])
-  if (reduced) return null
+  if (reduced) {
+    return (
+      <div className="turn calm" aria-hidden="true">
+        <div className="turn-sky fade" />
+      </div>
+    )
+  }
   return (
     <div className="turn" aria-hidden="true">
+      <div className="turn-sky" />
       <div className="leaf">
+        <div className="sky" />
         <b>{age}</b>
       </div>
       {newStage && (
