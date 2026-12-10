@@ -14,15 +14,17 @@ export interface LifeSummary {
   closing: string
 }
 
-export const CLOSING_LINES: Record<'young' | 'middle' | 'old' | 'unfinished', string[]> = {
+export const CLOSING_LINES: Record<'young' | 'middle' | 'old' | 'debt' | 'unfinished', string[]> = {
   young: ['It was too short, and it still mattered.', 'A short life, and the people in it will carry it.'],
   middle: ['A life in full swing, with much done and more hoped for.', 'You left your mark on the years you had.'],
+  debt: ['A life cut short under a weight of debt.', 'The bills outlived you, and so did the people who loved you.'],
   old: ['A long life, lived all the way through.', 'So many years, and so many people who knew you.'],
   unfinished: ['This story was left for another time.', 'The rest of this life is still unwritten.'],
 }
 
 export function summaryOf(life: Life): LifeSummary {
-  const band = !life.death ? 'unfinished' : life.age < 30 ? 'young' : life.age >= 70 ? 'old' : 'middle'
+  const worth = netWorth(life, packFor(life.country))
+  const band = !life.death ? 'unfinished' : life.age < 70 && worth < 0 ? 'debt' : life.age < 30 ? 'young' : life.age >= 70 ? 'old' : 'middle'
   const lines = CLOSING_LINES[band]
   return {
     name: life.name,
@@ -31,7 +33,7 @@ export function summaryOf(life: Life): LifeSummary {
     cause: life.death?.cause ?? null,
     memories: life.memories.toSorted((a, b) => a.age - b.age),
     stats: life.stats,
-    netWorth: netWorth(life, packFor(life.country)),
+    netWorth: worth,
     leftBehind: life.people.toSorted((a, b) => b.closeness - a.closeness),
     closing: lines[Math.abs(life.rng) % lines.length]!, // stable for a given life
   }

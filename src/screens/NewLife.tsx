@@ -88,6 +88,7 @@ export function NewLife() {
             <StatBar key={stat} stat={stat} value={preview.stats[stat]} minor={stat === 'stress' || stat === 'reputation'} />
           ))}
         </div>
+        <p className="note">Stats run from 0 to 100. Health keeps you alive, high Stress wears it down, and the rest open choices along the way.</p>
         <div className="row">
           {empty && (
             <p className="why" id="start-why">

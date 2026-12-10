@@ -63,12 +63,14 @@ export function closeYear(life: Life, pack: ContentPack): Life {
 }
 
 /** The next year begins: a year older, the yearly changes, people, then school. */
+const failing = (life: Life) => life.school.at !== null && life.school.grade !== null && life.school.grade < 40
+
 export function openYear(life: Life, pack: ContentPack): Life {
   const rng = createRng(life.rng)
   const age = life.age + 1
   const { happiness, reputation } = life.stats
   const changes: Change[] = [
-    { key: 'stress', delta: life.money < 0 ? 0 : currentStep(life)?.step.hours === 'full' ? -5 : -10 }, // no calm while in debt
+    { key: 'stress', delta: life.money < 0 ? 0 : currentStep(life)?.step.hours === 'full' || failing(life) ? -5 : -10 }, // no calm while in debt, half after a failing report
     { key: 'happiness', delta: towardFifty(happiness) },
     { key: 'reputation', delta: towardFifty(reputation) },
     { key: 'health', delta: age >= 65 ? -2 : age >= 45 ? -1 : 0 },

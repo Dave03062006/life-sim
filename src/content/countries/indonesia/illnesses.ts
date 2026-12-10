@@ -33,7 +33,7 @@ export const illnesses: IllnessDef[] = [
   },
   {
     id: 'diarrhoea', name: 'Acute diarrhoea', kind: 'short', vaccine: 'vaccinated',
-    onset: [[5, 0.08], [0, 0.3]], // game figure
+    onset: [[5, 0.04], [0, 0.3]], // game figure; 0.08 from 5 gave about one bout every four years
     symptoms: 'Cramps, a dry mouth, and a lot of trips to the toilet.',
     stages: [{ death: 0, symptoms: { health: -4, happiness: -2 }, energy: 1 }],
     untreated: { die: [[5, 0.001], [0, 0.01]] }, // game figure, sized against WHO: about 443 832 under-5 deaths a year

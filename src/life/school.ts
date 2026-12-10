@@ -31,7 +31,7 @@ export function closeSchoolYear(life: Life): Life {
   let grade = life.school.grade
   if (at !== 'tk') { // too young at TK
     grade = reportCard(life)
-    log(`Your report card: ${grade}.`, grade >= 80 ? [{ key: 'happiness', delta: 3 }] : grade < 40 ? [{ key: 'happiness', delta: -3 }, { key: 'stress', delta: 3 }] : [])
+    log(`Your report card: ${grade} out of 100.`, grade >= 80 ? [{ key: 'happiness', delta: 3 }] : grade < 40 ? [{ key: 'happiness', delta: -3 }, { key: 'stress', delta: 3 }] : [])
   }
 
   const done = year + 1 >= LENGTH[at]

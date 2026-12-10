@@ -9,7 +9,7 @@ const energyText = (left: number, budget: number) => (left > 0 ? `${left} of ${b
 
 const energyTip = (left: number) =>
   left > 3
-    ? 'Rest gives energy back. Each rest this year gives less.'
+    ? 'Unused energy is gone at Age up. Rest gives some back, less each time.'
     : left > 0
       ? 'Running low. Rest, or push on.'
       : 'Out of energy. Anything more is overwork: Stress up, Health down.'

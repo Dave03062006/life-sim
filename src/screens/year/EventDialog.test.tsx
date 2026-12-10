@@ -37,7 +37,7 @@ const start = async (life = testLife({ pendingEvents: [{ eventId: 'class-trip', 
   render(<App />)
   act(() => useApp.setState({ life, screen: 'year', pendingEvent: life.pendingEvents[0] ?? null }))
 }
-const pressed = (name: string | RegExp) => screen.getByRole('button', { name }).getAttribute('aria-pressed')
+const pressed = (name: string | RegExp) => screen.getByRole('radio', { name }).getAttribute('aria-checked')
 
 it('answers an event with a what and a how', async () => {
   await start()
@@ -46,8 +46,8 @@ it('answers an event with a what and a how', async () => {
   expect(document.querySelector('.app')!.hasAttribute('inert')).toBe(true)
   expect(pressed(/Tell the teacher/)).toBe('true')
   expect(pressed('Calmly')).toBe('true')
-  await userEvent.click(screen.getByRole('button', { name: 'Ask Dimas first' }))
-  await userEvent.click(screen.getByRole('button', { name: 'Bluntly' }))
+  await userEvent.click(screen.getByRole('radio', { name: 'Ask Dimas first' }))
+  await userEvent.click(screen.getByRole('radio', { name: 'Bluntly' }))
   expect(pressed('Ask Dimas first')).toBe('true')
   expect(pressed(/Tell the teacher/)).toBe('false')
   expect(pressed('Bluntly')).toBe('true')
@@ -63,7 +63,7 @@ it('answers an event with a what and a how', async () => {
 
 it('marks options open only to you', async () => {
   await start()
-  const speak = screen.getByRole('button', { name: /Speak up for Dimas/ })
+  const speak = screen.getByRole('radio', { name: /Speak up for Dimas/ })
   expect(speak.querySelector('small')!.textContent).toBe('Open to you: Reputation 60+')
   act(() => useApp.setState({ life: { ...useApp.getState().life!, stats: { ...useApp.getState().life!.stats, reputation: 40 } } }))
   expect(screen.queryByRole('button', { name: /Speak up for Dimas/ })).toBeNull()
@@ -71,23 +71,23 @@ it('marks options open only to you', async () => {
 
 it('plays an event by keyboard alone', async () => {
   await start(testLife({ pendingEvents: [{ eventId: 'class-trip', cast: { friend: 'p-3' } }, { eventId: 'second', cast: {} }] }))
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Tell the teacher' }))
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Tell the teacher' }))
   await userEvent.keyboard('3')
   expect(pressed(/Speak up for Dimas/)).toBe('true')
   await userEvent.keyboard('2')
   expect(pressed('Ask Dimas first')).toBe('true')
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Ask Dimas first' }))
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Ask Dimas first' }))
   expect(useApp.getState().openCategory).toBeNull() // digits are the dialog's, not the dock's
   await userEvent.tab()
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Calmly' }))
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Calmly' }))
   await userEvent.keyboard('{ArrowRight}')
   expect(pressed('Bluntly')).toBe('true')
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Bluntly' }))
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Bluntly' }))
   await userEvent.keyboard('{Enter}')
   expect(screen.getByText('Dimas +6', { selector: '.res .chg' })).toBeTruthy()
   await userEvent.keyboard('{Enter}') // Back to your year has focus
   expect(screen.getByRole('dialog', { name: 'Another thing' })).toBeTruthy()
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Tell the teacher' }))
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Tell the teacher' }))
   await userEvent.keyboard('{Enter}')
   await userEvent.keyboard('{Escape}')
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())

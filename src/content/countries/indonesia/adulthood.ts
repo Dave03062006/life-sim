@@ -210,7 +210,7 @@ const young: EventDef[] = [
   {
     id: 'ya-flood-kos', kind: 'choice', stages: YA, weight: 3, when: SOLO,
     title: 'Flood season',
-    text: 'The rains have been heavy for days, and the water is creeping up the lane toward your kos. Everyone on the ground floor is looking nervous.',
+    text: 'The rains have been heavy for days, and the water is creeping up the lane toward your place. Everyone on the ground floor is looking nervous.',
     actions: [
       act('lift', 'Move everything to the top shelf', 80, [
         o('You stacked your books, laptop and noodles high. The water came and went, and it all stayed dry.', { effects: { smarts: 1, stress: -1 } }),

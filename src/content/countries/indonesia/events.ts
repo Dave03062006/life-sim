@@ -872,9 +872,9 @@ const earlyChild: EventDef[] = [
     text: 'The neighbour came back from the bidan with a small bundle. {mother} brought you along to visit, and everyone is cooing at it. Nobody has looked at you in an hour.',
     actions: [
       act('help', 'Offer to help hold the baby', 70, [
-        o('You held its tiny foot very carefully. {mother} said you were the best big helper, and you stood up taller.', { effects: { happiness: 4, reputation: 1 }, closeness: { mother: 4 } }),
-        o('You were allowed one finger-hold. It gripped back.', { effects: { happiness: 3 }, closeness: { mother: 3 } }),
-        o('You tried to lift it up and a cousin rescued everyone.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
+        o('You held the baby\'s tiny foot very carefully. {mother} said you were the best big helper, and you stood up taller.', { effects: { happiness: 4, reputation: 1 }, closeness: { mother: 4 } }),
+        o('You were allowed one finger-hold. The baby gripped back.', { effects: { happiness: 3 }, closeness: { mother: 3 } }),
+        o('You tried to lift the baby up and a cousin rescued everyone.', { effects: { stress: 2 }, closeness: { mother: 1 } }),
       ], { open: { condition: { kind: 'stat', key: 'happiness', min: 60 }, note: 'Open to you: Happiness 60+' } }),
       act('sulk', 'Sulk under the table', 80, [
         o('You sulked until a plate of kue was slid under the table. Then you came out.', { effects: { happiness: 1 }, closeness: { mother: 2 } }),
@@ -944,9 +944,9 @@ const earlyChildNews: EventDef[] = [
 
 const lifeChoices: EventDef[] = [
   {
-    id: 'et-lunch-alone', kind: 'choice', stages: ['early-teen'], weight: 3,
+    id: 'et-lunch-alone', kind: 'choice', stages: ['early-teen'], weight: 3, cast: { friend: 'friend' },
     title: 'Lunch alone',
-    text: 'Your usual group is busy today, and the kantin is loud. You hold your tray and look for a seat.',
+    text: '{friend} and the others are busy today, and the kantin is loud. You hold your tray and look for a seat.',
     actions: [
       act('join', 'Ask to join a table', 60, [
         o('They made room at once, and someone shared their kerupuk.', { effects: { happiness: 3, reputation: 1 } }),

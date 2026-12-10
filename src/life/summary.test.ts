@@ -35,6 +35,7 @@ it('sums up an unfinished life', () => {
 
 it('picks the same closing line every time, by age band', () => {
   expect(summaryOf(dead).closing).toBe(summaryOf(dead).closing)
+  expect(CLOSING_LINES.debt).toContain(summaryOf(testLife({ age: 36, money: -318_000_000, death: { age: 36, cause: 'Health gave out' } })).closing)
   expect(CLOSING_LINES.young).toContain(summaryOf(testLife({ age: 29, death: { age: 29, cause: 'An accident' } })).closing)
   expect(CLOSING_LINES.middle).toContain(summaryOf(testLife({ age: 30, death: { age: 30, cause: 'An accident' } })).closing)
   expect(CLOSING_LINES.old).toContain(summaryOf(testLife({ age: 70, death: { age: 70, cause: 'Old age' } })).closing)

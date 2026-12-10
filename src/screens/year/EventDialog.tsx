@@ -130,9 +130,9 @@ function Options({ label, id, items, chosen, onChoose }: OptionsProps) {
         {label}
       </span>
       {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset would bring its own border and padding */}
-      <div className="opts" role="group" aria-labelledby={id}>
+      <div className="opts" role="radiogroup" aria-labelledby={id}>
         {items.map((o, i) => (
-          <button key={o.id} className="opt" aria-pressed={i === chosen} tabIndex={i === chosen ? 0 : -1} onClick={(e) => choose(i, e.currentTarget)} onKeyDown={(e) => onKey(e, i)}>
+          <button key={o.id} className="opt" role="radio" aria-checked={i === chosen} tabIndex={i === chosen ? 0 : -1} onClick={(e) => choose(i, e.currentTarget)} onKeyDown={(e) => onKey(e, i)}>
             {o.label}
             {o.note && <small>{o.note}</small>}
           </button>

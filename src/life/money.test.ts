@@ -152,6 +152,8 @@ describe('money', () => {
     const calm = (money: number) => openYear(testLife({ ...grown, money, stats: { ...testLife().stats, stress: 30 } }), pack).stats.stress
     expect(calm(0)).toBe(20)
     expect(calm(-1)).toBe(30)
+    const pupil = (grade: number) => openYear(testLife({ age: 10, school: { ...testLife().school, at: 'sd', grade }, stats: { ...testLife().stats, stress: 30 } }), pack).stats.stress
+    expect([pupil(70), pupil(29)]).toEqual([20, 25]) // a failing report halves the calm
   })
 })
 

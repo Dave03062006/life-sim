@@ -224,7 +224,7 @@ const child: EventDef[] = [
   {
     id: 'ch-ketua-kelas', kind: 'choice', stages: CH, weight: 3, when: [{ kind: 'age', min: 8 }],
     title: 'Ketua kelas',
-    text: 'Bu Ani is holding a vote for ketua kelas. Names are going up on the board, and a few friends are looking at you.',
+    text: 'Bu Ani is holding a vote for ketua kelas, the class captain. Names are going up on the board, and a few friends are looking at you.',
     actions: [
       act('stand', 'Put your own name up', 60, [
         o('You won by four votes. Writing the names of the noisy ones on the board is secretly your favourite part.', { effects: { reputation: 4, happiness: 3 } }),
@@ -232,7 +232,7 @@ const child: EventDef[] = [
         o('You got only two votes. One was yours.', { effects: { happiness: -2, reputation: -1 } }),
       ], { open: stat('reputation', 60) }),
       act('friend', 'Nominate a friend instead', 75, [
-        o('Your friend won, and you became the one who whispered answers to the new ketua.', { effects: { happiness: 2, reputation: 1 } }),
+        o('Your friend won and made you their helper. You carry the attendance book now.', { effects: { happiness: 2, reputation: 1 } }),
         o('Your friend lost, but thanked you for believing in them.', { effects: { happiness: 1 } }),
         o('Your friend wanted the job less than you thought, and took it out on you at break.', { effects: { stress: 2 } }),
       ]),

@@ -37,7 +37,7 @@ describe('school', () => {
 
   it('writes the report card and its effects', () => {
     const high = closeSchoolYear(testLife({ stats: { ...testLife().stats, smarts: 100 }, school: school({ effort: 3 }) }))
-    expect(high.journal[0]?.text).toBe('Your report card: 100.')
+    expect(high.journal[0]?.text).toBe('Your report card: 100 out of 100.')
     expect(high.stats.happiness).toBe(74)
     expect(high.school).toMatchObject({ year: 2, effort: 0, grade: 100 })
     const low = closeSchoolYear(testLife({ stats: { ...testLife().stats, smarts: 20 } }))

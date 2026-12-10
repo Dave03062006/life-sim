@@ -163,8 +163,8 @@ kbd{font:inherit;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6p
 .opt{padding:9px 14px;border-radius:14px;background:var(--track);font-weight:700;font-size:14px;transition:background var(--dur),color var(--dur)}
 .opt small{display:block;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .opt small.why{color:var(--warn)}
-.opt[aria-pressed=true]{background:var(--ink);color:var(--solid)}
-.opt[aria-pressed=true] small{color:var(--note-on)}
+.opt:is([aria-pressed=true],[aria-checked=true]){background:var(--ink);color:var(--solid)}
+.opt:is([aria-pressed=true],[aria-checked=true]) small{color:var(--note-on)}
 .ev-pick{font-weight:700;font-size:14px;color:var(--ink2);text-align:center}
 .opt:disabled{cursor:not-allowed;color:var(--ink2)}
 .opts .opt{text-align:left}
