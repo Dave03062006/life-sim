@@ -71,7 +71,7 @@ export function Rail({ life }: { life: Life }) {
         {bar('looks')}
         <div className="rule" />
         <div className="money">
-          <span>Pocket money</span>
+          <span>{life.ownWay || life.job ? 'Money' : 'Pocket money'}</span>
           <b>{formatRupiah(life.money)}</b>
           {delta('money')}
         </div>

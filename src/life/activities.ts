@@ -17,7 +17,8 @@ export const SKIP_SCORE = 0.3
 export const TIER_SCALE: Record<ResultTier, number> = { fail: 0, weak: 0.5, good: 1, great: 1.5 }
 
 export function tierOf(score: number): ResultTier {
-  return score < 0.25 ? 'fail' : score < 0.5 ? 'weak' : score < 0.85 ? 'good' : 'great'
+  return !(score >= 0.25) ? 'fail' : // NaN or junk scores fail, never 'great'
+     score < 0.5 ? 'weak' : score < 0.85 ? 'good' : 'great'
 }
 
 export interface ActivityOffer {

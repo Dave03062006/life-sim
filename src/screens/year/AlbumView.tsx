@@ -94,6 +94,7 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
           <button key={p.id} type="button" className="polaroid" aria-label={`${p.name}, ${relationLabel(p)}, ${closenessStamp(p.closeness)}`} onClick={() => setOpenId(p.id)}>
             <i style={{ background: frameOf(p.id) }}>{p.name[0]}</i>
             <b>{p.name}</b>
+            <small>{relationLabel(p)}</small>
             <u className="album-stamp">{closenessStamp(p.closeness)}</u>
           </button>
         ))}
@@ -146,9 +147,9 @@ export function Album({ life, ill }: { life: Life; ill: boolean }) {
       </motion.div>
       <output className="album-sr">{react?.line ?? ''}</output>
       <div className="flip">
-        <button type="button" aria-label="Previous page" aria-disabled={index === 0} onClick={() => go(index - 1)}>‹</button>
+        <button type="button" aria-label="Previous page" title="Back toward today" aria-disabled={index === 0} onClick={() => go(index - 1)}>‹</button>
         <button type="button" className="today" onClick={() => go(0)}>Today</button>
-        <button type="button" aria-label="Next page" aria-disabled={index === pages.length - 1} onClick={() => go(index + 1)}>›</button>
+        <button type="button" aria-label="Next page" title="Earlier years, then your family" aria-disabled={index === pages.length - 1} onClick={() => go(index + 1)}>›</button>
       </div>
     </div>
   )

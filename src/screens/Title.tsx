@@ -61,6 +61,7 @@ export function Title() {
           <div className="diary-batik" aria-hidden="true" />
           <div className="diary-label paper">
             <h1>{GAME_NAME}</h1>
+            {!life && <p className="note">Live one life, a year at a time. Spend each year's energy, play the moments, and see who you become.</p>}
             {life && (
               <p className="note">
                 {life.name}, aged {life.age}

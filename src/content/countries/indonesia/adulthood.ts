@@ -690,10 +690,10 @@ const collector: EventDef = {
   title: 'A knock about the debt',
   text: 'A man in a leather jacket is at the gate with a clipboard and your name on it. He says he will wait, and he looks like he means it.',
   actions: [
-    act('pawn', 'Pawn your valuables at Pegadaian', 80, [
-      o('The pawnshop gave a fair price. The man ticked a box, nodded once and left.', { effects: { stress: -3, happiness: -2 }, money: 6_000_000 }),
-      o('The pawnshop offered less than you hoped. It covered part of it, and he said he would be back.', { effects: { stress: -1, happiness: -2 }, money: 3_000_000 }),
-      o('They only took the old watch. He looked at the amount, then at you, and wrote something down.', { effects: { stress: 2, happiness: -2 }, money: 1_000_000 }),
+    act('pawn', 'Pawn your phone and watch at Pegadaian', 80, [
+      o('The pawnshop gave a fair price for both. The man ticked a box, nodded once and left.', { effects: { stress: -3, happiness: -2 }, money: 2_000_000 }),
+      o('The pawnshop offered less than you hoped. It covered part of it, and he said he would be back.', { effects: { stress: -1, happiness: -2 }, money: 1_000_000 }),
+      o('They only took the watch. He looked at the amount, then at you, and wrote something down.', { effects: { stress: 2, happiness: -2 }, money: 400_000 }),
     ]),
     act('pinjol', 'Borrow from a loan app to pay him', 60, [
       o('The loan app paid him in minutes and the man left happy. You owe the app instead, and it sends a reminder every morning.', { effects: { stress: -2 } }),

@@ -12,6 +12,7 @@ const offer = (life: Life, id: string) => offersFor(life, act(id).category, pack
 describe('activities', () => {
   it('turns a score into a result', () => {
     expect([0, 0.24, 0.25, 0.49, 0.5, 0.84, 0.85, 1].map(tierOf)).toEqual(['fail', 'fail', 'weak', 'weak', 'good', 'good', 'great', 'great'])
+    expect(tierOf(NaN)).toBe('fail')
   })
   it('scales benefits by the result and leaves costs alone', () => {
     const stats = (score: number) => finishActivity(testLife(), act('jog'), score).life.stats

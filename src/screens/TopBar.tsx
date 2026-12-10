@@ -33,7 +33,7 @@ export function TopBar({ inert = false }: { inert?: boolean }) {
       <header className="top" inert={settings || confirming || inert}>
         <div className="brand">
           <i />
-          {GAME_NAME} <em>working title</em>
+          {GAME_NAME} {import.meta.env.DEV && <em>working title</em>}
         </div>
         <div className="hint" />
         <div className="tools">

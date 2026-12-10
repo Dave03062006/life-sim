@@ -8,7 +8,7 @@ import type { CategoryId, Life } from '../../life/types'
 import { Icon } from '../../ui/Icon'
 import { panelMotion } from '../../ui/motion'
 import { useReducedMotion } from '../../ui/useReducedMotion'
-import { CATEGORY, categoryLabel } from './labels'
+import { categoryBlurb, categoryLabel } from './labels'
 import { HealthPanel } from './HealthPanel'
 import { MoneyPanel } from './MoneyPanel'
 import { PathPanel } from './PathPanel'
@@ -72,7 +72,7 @@ export function ActivitySheet({ life, category, onBegin, onClose, onHeight }: Sh
   const sheet = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const offers = offersFor(life, category, packFor(life.country))
-  const { blurb } = CATEGORY[category]
+  const blurb = categoryBlurb(life, category)
   const label = categoryLabel(life, category)
 
   const measure = useCallback(() => onHeight(sheet.current?.offsetHeight ?? 0), [onHeight])

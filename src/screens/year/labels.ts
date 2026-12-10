@@ -11,9 +11,12 @@ export const CATEGORY: Record<CategoryId, { label: string; blurb: string }> = {
   rest: { label: 'Rest', blurb: 'Rest gives energy back. Each rest this year restores less than the one before.' },
 }
 
+const WORK = { label: 'Work', blurb: 'Jobs, promotions and side gigs. Where your days go now.' }
+const shown = (life: Life, category: CategoryId) => (category === 'school' && life.school.at === null ? WORK : CATEGORY[category])
+
 /** School becomes Work once you leave it. */
-export const categoryLabel = (life: Life, category: CategoryId): string =>
-  category === 'school' && life.school.at === null ? 'Work' : CATEGORY[category].label
+export const categoryLabel = (life: Life, category: CategoryId): string => shown(life, category).label
+export const categoryBlurb = (life: Life, category: CategoryId): string => shown(life, category).blurb
 
 // shortcut: Indonesian school names for every country; move into the content pack when a second country arrives.
 export const STAGE_LABEL: Record<StageId, string> = {
