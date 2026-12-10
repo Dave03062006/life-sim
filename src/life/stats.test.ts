@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { applyChanges, isBenefit, roundAway } from './stats'
 import { testLife } from './testLife'
 
+it('keeps money finite and inside the limit', () => {
+  expect(applyChanges(testLife(), [{ key: 'money', delta: Infinity }]).money).toBe(testLife().money)
+  expect(applyChanges(testLife(), [{ key: 'money', delta: 1e20 }]).money).toBe(1e13)
+})
+
 describe('stats', () => {
   it('keeps stats within 0 and 100 and lets money go negative', () => {
     const life = applyChanges(testLife({ stats: { ...testLife().stats, health: 98, stress: 2 } }), [

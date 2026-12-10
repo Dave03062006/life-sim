@@ -75,6 +75,8 @@ const localSaves = (): Saves => {
     return createSaves(memoryStore()) // no browser storage: play on, unsaved
   }
 }
+/** After a crash: keep the save as save-damaged and start clean. */
+export const setAsideSave = (): Promise<void> => localSaves().setAside()
 /** A dialog is up or a turn is under way: nothing else may start. */
 const busy = (s: AppState) =>
   !s.life || s.playing !== null || s.lastResult !== null || s.birthday !== null || s.pendingEvent !== null || s.lastEvent !== null || s.askingInterest

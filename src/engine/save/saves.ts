@@ -1,7 +1,7 @@
 import { NAMES } from '../../content/countries/indonesia/names'
 import { startingPeople } from '../../life/people'
 import { schoolForAge } from '../../life/requirements'
-import { STAT_KEYS } from '../../life/stats'
+import { MONEY_LIMIT, STAT_KEYS } from '../../life/stats'
 import { packFor } from '../../content'
 import type { Gender, Life, Person } from '../../life/types'
 import { createRng } from '../random'
@@ -11,7 +11,7 @@ import type { KeyValueStore } from './storage'
 export const SAVE_VERSION = 5
 export interface SaveFile { version: 5; active: Life | null; past: Life[] }
 export const EMPTY_SAVE: SaveFile = { version: 5, active: null, past: [] }
-export interface Saves { load(): Promise<SaveFile>; store(file: SaveFile): Promise<void> }
+export interface Saves { load(): Promise<SaveFile>; store(file: SaveFile): Promise<void>; setAside(): Promise<void> }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
 
@@ -62,7 +62,10 @@ const FIELDS = ['engineering', 'health', 'education', 'business', 'arts']
 const RELATIONS = ['mother', 'father', 'sibling', 'grandparent', 'friend', 'crush', 'partner', 'spouse', 'child']
 const stat = num(0, 100)
 const isPerson = shape({ id: str, name: str, relation: oneOf(...RELATIONS), gender: oneOf('female', 'male'), age: num(0, 200), closeness: stat })
-const isEntry = shape({ age: num(0, 130), kind: oneOf('milestone', 'activity', 'event', 'memory'), text: str, changes: listOf(shape({ key: str, delta: num(-1e15, 1e15) })) })
+const isEntry = shape({
+  age: num(0, 130), kind: oneOf('milestone', 'activity', 'event', 'memory'), text: str, changes: listOf(shape({ key: str, delta: num(-1e15, 1e15) })),
+  people: (v) => v === undefined || listOf(shape({ id: str, delta: num(-100, 100) }))(v),
+})
 const isMemory = shape({ id: str, age: num(0, 130), text: str, people: listOf(str) })
 const isSchooling = shape({
   at: orNull(oneOf(...LEVELS)), year: num(0, 20, true), effort: num(0, 1000), grade: orNull(stat), done: listOf(oneOf(...LEVELS)),
@@ -71,8 +74,8 @@ const isSchooling = shape({
 const isIllness = shape({ id: str, since: num(0, 130), stage: num(0, 20, true), known: bool, treated: orNull(oneOf('cured', 'controlled', 'eased')) })
 const isLifeShape = shape({
   id: str, name: str, city: str, country: (v) => v === 'indonesia', gender: oneOf('female', 'male'),
-  rng: num(0, 2 ** 32, true), age: num(0, 130, true), money: num(-1e13, 1e13), energySpent: num(0, 1000), restsThisYear: num(0, 1000, true),
-  stats: shape(Object.fromEntries(STAT_KEYS.map((k) => [k, stat]))), doneThisYear: isObject,
+  rng: num(0, 2 ** 32, true), age: num(0, 130, true), money: num(-MONEY_LIMIT, MONEY_LIMIT), energySpent: num(0, 1000), restsThisYear: num(0, 1000, true),
+  stats: shape(Object.fromEntries(STAT_KEYS.map((k) => [k, stat]))), doneThisYear: (v) => isObject(v) && Object.values(v).every(num(0, 1000, true)),
   journal: listOf(isEntry), people: listOf(isPerson), memories: listOf(isMemory),
   interest: orNull(oneOf('women', 'men', 'both', 'none')), pendingEvents: listOf(shape({ eventId: str, cast: isObject })),
   seenEvents: listOf(str), spentWith: listOf(str), flags: listOf(str), belongings: listOf(str), illnesses: listOf(isIllness),
@@ -81,10 +84,18 @@ const isLifeShape = shape({
   job: orNull(shape({ careerId: str, step: num(0, 50, true), performance: stat, years: num(0, 130, true) })),
 })
 
+const unique = (ids: string[]) => new Set(ids).size === ids.length
+
 function isSound(life: Life): boolean {
   if (!isLifeShape(life)) return false
   const pack = packFor(life.country)
-  return life.job === null || (pack.careers.find((c) => c.id === life.job!.careerId)?.steps[life.job.step] !== undefined)
+  return (
+    (life.job === null || pack.careers.find((c) => c.id === life.job!.careerId)?.steps[life.job.step] !== undefined) &&
+    unique(life.people.map((p) => p.id)) &&
+    life.people.filter((p) => p.relation === 'spouse').length <= 1 &&
+    unique(life.belongings) && life.belongings.every((id) => pack.belongings.some((b) => b.id === id)) &&
+    life.illnesses.every((i) => pack.illnesses.some((d) => d.id === i.id))
+  )
 }
 
 /** Checks the checksum and version, then upgrades; null when the data is not a usable save. */
@@ -114,6 +125,11 @@ export function createSaves(store: KeyValueStore): Saves {
     },
     async store(file) {
       await store.set('save', { checksum: checksumOf(file), file })
+    },
+    async setAside() {
+      const raw = await store.get<unknown>('save')
+      if (raw !== undefined) await store.set('save-damaged', raw)
+      await store.del('save')
     },
   }
 }

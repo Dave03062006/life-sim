@@ -33,6 +33,17 @@ describe('activities', () => {
     const s = finishActivity(once, act('jog'), 0.6).life
     expect([s.stats.health, s.stats.stress, s.doneThisYear.jog]).toEqual([60, 34, 2])
   })
+  it('lets a free activity fade to nothing when repeated', () => {
+    let life = testLife({ age: 40, stats: { ...testLife().stats, happiness: 10 } })
+    for (let i = 0; i < 30; i++) life = finishActivity(life, act('call-relative'), 1).life
+    expect(life.stats.happiness).toBeLessThan(20)
+    const before = life.stats.happiness
+    expect(finishActivity(life, act('call-relative'), 1).life.stats.happiness).toBe(before)
+  })
+  it('gives a purchase its lift only once a year', () => {
+    const rich = testLife({ age: 40, money: 1e9, doneThisYear: { 'buy-house': 1 } })
+    expect(finishActivity(rich, act('buy-house'), 1).life.stats).toEqual(rich.stats)
+  })
   it('charges overwork for points below zero, however far below', () => {
     const tired = finishActivity(testLife({ energySpent: 9 }), act('gym'), 0.6)
     expect([tired.life.stats.health, tired.life.stats.looks, tired.life.stats.stress, tired.life.money, tired.life.energySpent]).toEqual([60, 52, 39, 185000, 11])

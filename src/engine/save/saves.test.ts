@@ -135,6 +135,13 @@ describe('saves', () => {
     ['a person has a bogus relation', { people: [{ ...testLife().people[0], relation: 'boss' }] }],
     ['the job is in no career', { job: { careerId: 'astronaut', step: 0, performance: 50, years: 0 } }],
     ['money is absurd', { money: 1e14 }],
+    ['a journal entry names a null person', { journal: [{ age: 0, kind: 'event', text: 'x', changes: [], people: [null] }] }],
+    ['a repeat count is negative', { doneThisYear: { jog: -1 } }],
+    ['two people share an id', { people: [testLife().people[0], testLife().people[0]] }],
+    ['there are two spouses', { people: ['a', 'b'].map((id) => ({ ...testLife().people[0], id, relation: 'spouse' })) }],
+    ['a belonging is unknown', { belongings: ['rocket'] }],
+    ['a belonging is held twice', { belongings: ['house', 'house'] }],
+    ['an illness is unknown', { illnesses: [{ id: 'space-flu', since: 1, stage: 0, known: true, treated: null }] }],
   ])('rejects a forged life when %s', (_why, patch) => {
     const file = { version: 5, active: { ...testLife(), ...patch }, past: [] }
     expect(parseSave({ checksum: checksumOf(file), file })).toBeNull()

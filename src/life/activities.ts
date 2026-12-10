@@ -95,7 +95,9 @@ export function finishActivity(life: Life, plain: ActivityDef, score: number, pe
   if (blocked) throw new Error(`${def.id} is blocked: ${blocked}`)
   const tier = tierOf(score)
   const timesDone = life.doneThisYear[def.id] ?? 0
-  const scale = TIER_SCALE[tier] * repeatScale(timesDone)
+  // a repeat of a purchase (buy, sell, buy again) gives nothing new, and other repeats may fade to nothing
+  const scale = def.buys && timesDone > 0 ? 0 : TIER_SCALE[tier] * repeatScale(timesDone)
+  const floor = timesDone === 0 ? 1 : 0
 
   const over = overworkPoints(life, def.energy)
   const gain = gainOf(life, def)
@@ -105,10 +107,10 @@ export function finishActivity(life: Life, plain: ActivityDef, score: number, pe
   const add = (key: StatKey, delta: number) => merged.set(key, (merged.get(key) ?? 0) + delta)
   for (const [key, delta] of Object.entries(def.effects) as [StatKey, number][]) {
     if (!isBenefit(key, delta)) add(key, delta)
-    else if (tier !== 'fail') add(key, Math.sign(delta) * Math.max(1, Math.abs(roundAway(delta * scale))))
+    else if (tier !== 'fail') add(key, Math.sign(delta) * Math.max(floor, Math.abs(roundAway(delta * scale))))
   }
   const perf = def.performance ?? 0
-  const perfDelta = perf < 0 ? perf : tier === 'fail' ? 0 : Math.max(1, Math.round(perf * scale))
+  const perfDelta = perf < 0 ? perf : tier === 'fail' ? 0 : Math.max(floor, Math.round(perf * scale))
   if (tier === 'fail') for (const [key, delta] of Object.entries(def.failPenalty ?? {}) as [StatKey, number][]) add(key, delta)
   if (over > 0) {
     add('stress', OVERWORK_STRESS * over)

@@ -297,3 +297,4 @@ label.opt:has(:checked){background:var(--ink);color:var(--solid)}label.opt:has(:
 @media (max-width:720px){.diary-tabs{position:static;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:14px 12px 0}.diary-tabs button{border-radius:8px}}
 .diary-page{margin:0;border-radius:3px 12px 12px 3px;border-left:10px solid var(--cloth);box-shadow:0 12px 30px rgba(40,20,5,.45)}
 @media (prefers-reduced-motion:reduce){.screen.diary-cover{transition:none}}
+.crash{max-width:420px;margin:15vh auto;padding:24px;display:grid;gap:12px;background:var(--paper);color:var(--ink);border-radius:14px}
